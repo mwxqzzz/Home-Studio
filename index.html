@@ -15,61 +15,38 @@
   <header class="header">
     <div class="wrap header-inner">
       <a class="brand" href="#top" aria-label="Home Studio, на главную"><img src="assets/logo.png" width="600" height="300" alt=""><span>Home Studio</span></a>
-      <nav class="desktop-nav" aria-label="Основное меню">
-        <a href="#works">Работы</a>
-        <a href="#services">Услуги</a>
-        <a href="#choose">Цены</a>
-        <a href="#certificate">Сертификаты</a>
-        <a href="#team">Мастера</a>
-        <a href="#contacts">Контакты</a>
-      </nav>
+      <nav class="desktop-nav" aria-label="Основное меню"><a href="#services">Услуги</a><a href="#choose">Цены</a><a href="#studio">Студия</a><a href="#certificate">Сертификаты</a><a href="#team">Мастера</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a></nav>
       <a class="button header-book" href="https://dikidi.ru/1066158">Записаться</a>
       <button class="icon-button menu-open" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-menu"><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
     </div>
+    <span class="mobile-section wrap" aria-hidden="true" hidden></span>
   </header>
-
   <dialog class="drawer" id="site-menu" aria-labelledby="menu-title">
     <div class="drawer-top"><span id="menu-title">Home Studio</span><button class="icon-button dismiss" type="button" aria-label="Закрыть меню" autofocus>×</button></div>
-    <nav aria-label="Разделы сайта">
-      <a href="#works">Работы</a><a href="#services">Услуги</a><a href="#choose">Цены</a><a href="#certificate">Сертификаты</a><a href="#team">Мастера</a><a href="#contacts">Контакты</a>
-    </nav>
+    <nav aria-label="Разделы сайта"><a href="#services">Услуги</a><a href="#choose">Цены</a><a href="#studio">Студия</a><a href="#certificate">Сертификаты</a><a href="#team">Мастера</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a></nav>
     <a class="button" href="https://dikidi.ru/1066158">Записаться онлайн</a>
   </dialog>
-
   <main id="main">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-content reveal">
-        <p class="label"><span class="number">01</span> СТУДИЯ КРАСОТЫ · МИНСК</p>
-        <h1 id="hero-title">Уход <em>за собой</em><br>в Home Studio</h1>
-        <p>Стрижки и окрашивание, маникюр, педикюр, оформление бровей и ресниц</p>
-        <a class="button" href="https://dikidi.ru/1066158">Записаться онлайн</a>
-      </div>
-      <figure class="hero-photo media reveal"><img src="assets/hero.jpg" alt="Парикмахерский зал Home Studio" fetchpriority="high"><figcaption>HOME STUDIO / МИНСК</figcaption></figure>
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-image" src="assets/gallery/room-3.jpg" alt="" fetchpriority="high">
+      <div class="wrap hero-layout"><div class="hero-content reveal">
+        <p class="label">СТУДИЯ КРАСОТЫ В МИНСКЕ</p>
+        <h1 id="hero-title">Время <em>для себя</em><br>в&nbsp;Home Studio</h1>
+        <p>Стрижки, окрашивание, маникюр, педикюр, оформление бровей и&nbsp;ресниц</p>
+        <a class="button light" href="https://dikidi.ru/1066158">Записаться онлайн</a>
+      </div></div>
     </section>
-
-    <section class="wrap section" id="works" aria-labelledby="works-title">
-      <div class="section-head reveal"><div><p class="label"><span class="number">02</span> ПОРТФОЛИО</p><h2 id="works-title">Работы <em>мастеров</em></h2></div><p>От формы стрижки до оттенка покрытия</p></div>
-      <div class="gallery stagger">
-        <figure class="media reveal"><img src="assets/hair.jpg" loading="lazy" alt="Окрашивание волос, работа Елены"><figcaption>01 / Окрашивание</figcaption></figure>
-        <figure class="media reveal"><img src="assets/nails.jpg" loading="lazy" alt="Маникюр со светлым покрытием, работа Наталии"><figcaption>02 / Маникюр</figcaption></figure>
-        <figure class="media reveal"><img class="brow-photo" src="assets/brows.jpg" loading="lazy" alt="Брови до и после оформления, работа Ольги"><figcaption>03 / Брови</figcaption></figure>
-        <figure class="media reveal"><img src="assets/work4.jpg" loading="lazy" alt="Работа Ольги Томашевой с волосами"><figcaption>04 / Волосы</figcaption></figure>
-      </div>
-    </section>
-
     <section class="wrap section" id="services" aria-labelledby="services-title">
-      <div class="section-head reveal"><div><p class="label"><span class="number">03</span> УСЛУГИ</p><h2 id="services-title">Волосы, ногти <em>и брови</em></h2></div></div>
+      <div class="section-head reveal"><h2 id="services-title">Волосы, ногти <em>и&nbsp;брови</em></h2></div>
       <div class="services stagger">
-        <a class="service reveal" href="#choose" data-group-link="hair"><div class="media service-image"><img src="assets/hair.jpg" alt="" loading="lazy"><span class="service-number">01</span></div><h3>Волосы</h3><p>Стрижки, окрашивание, укладки и уход</p><span class="service-cta">Цены на услуги для волос <span aria-hidden="true">↗</span></span></a>
-        <a class="service reveal" href="#choose" data-group-link="nails"><div class="media service-image"><img src="assets/nails.jpg" alt="" loading="lazy"><span class="service-number">02</span></div><h3>Маникюр и педикюр</h3><p>С покрытием и без, а также наращивание</p><span class="service-cta">Цены на уход за ногтями <span aria-hidden="true">↗</span></span></a>
-        <a class="service reveal" href="#choose" data-group-link="brows"><div class="media service-image"><img src="assets/brows.jpg" alt="" loading="lazy"><span class="service-number">03</span></div><h3>Брови и ресницы</h3><p>Оформление, коррекция и окрашивание</p><span class="service-cta">Цены на брови и ресницы <span aria-hidden="true">↗</span></span></a>
+        <article class="service reveal"><h3>Волосы</h3><p>Женские, мужские и детские стрижки, укладки и причёски, тонирование, окрашивание и восстановление</p><button class="button outline " type="button" data-gallery="hair">Посмотреть работы</button></article>
+        <article class="service reveal"><h3>Маникюр и педикюр</h3><p>Маникюр и педикюр с покрытием и без, снятие покрытия, ремонт и наращивание ногтей</p><button class="button outline " type="button" data-gallery="nails">Посмотреть работы</button></article>
+        <article class="service reveal"><h3>Брови и ресницы</h3><p>Коррекция формы бровей, окрашивание бровей и ресниц, комплексы процедур</p><button class="button outline " type="button" data-gallery="brows">Посмотреть работы</button></article>
       </div>
     </section>
-
     <section class="wrap section" id="choose" aria-labelledby="prices-title">
       <div class="price-panel reveal">
         <div>
-          <p class="label"><span class="number">04</span> СТОИМОСТЬ</p>
           <h2 id="prices-title">Калькулятор <em>стоимости услуг</em></h2>
           <p>Выберите услуги и получите ориентир по стоимости визита</p>
           <a class="text-link" href="https://dikidi.ru/1066158">Прайс и запись в DIKIDI <span aria-hidden="true">↗</span></a>
@@ -88,56 +65,92 @@
         </form>
       </div>
     </section>
-
     <section class="wrap section" id="booking" aria-labelledby="booking-title">
-      <div class="section-head reveal"><div><p class="label"><span class="number">05</span> ОНЛАЙН-ЗАПИСЬ</p><h2 id="booking-title">Как записаться <em>на визит</em></h2></div></div>
-      <ol class="steps stagger"><li class="reveal"><span>01</span>Откройте DIKIDI</li><li class="reveal"><span>02</span>Выберите услугу и мастера</li><li class="reveal"><span>03</span>Выберите время и подтвердите запись</li></ol>
+      <div class="booking-strip reveal"><h2 id="booking-title">Выберите время <em>для&nbsp;визита</em></h2><a class="button" href="https://dikidi.ru/1066158">Записаться в DIKIDI</a></div>
     </section>
-
     <section class="wrap section split" id="studio" aria-labelledby="studio-title">
-      <figure class="media studio-photo reveal"><img src="assets/interior.jpg" loading="lazy" alt="Зона ожидания в Home Studio"></figure>
-      <div class="split-content reveal"><p class="label"><span class="number">06</span> ПРОСТРАНСТВО</p><h2 id="studio-title">В студии <em>Home Studio</em></h2><p>На Полевой, 10 можно обновить стрижку, сделать маникюр и оформить брови</p><a class="button outline" href="https://yandex.by/maps/org/home_studio/161686641314/">Проложить маршрут</a></div>
+      <button class="studio-photo reveal" type="button" data-gallery="interior" aria-label="Посмотреть все фотографии интерьера"><img src="assets/gallery/room-2.jpg" alt="Парикмахерский зал Home Studio" loading="lazy"><span>Смотреть интерьер</span></button>
+      <div class="split-content reveal"><h2 id="studio-title">Загляните <em>в&nbsp;студию</em></h2><p>Парикмахерский зал, место для маникюра и спокойная зона ожидания на&nbsp;Полевой, 10</p><button class="button outline " type="button" data-gallery="interior">Все фото студии</button></div>
     </section>
-
     <section class="wrap section" id="certificate" aria-labelledby="gift-title">
       <div class="gift reveal">
-        <div><p class="label"><span class="number">07</span> ПОДАРОК</p><h2 id="gift-title">Подарочные <em>сертификаты</em></h2><p>Уточните в студии, какие сертификаты доступны и как их получить</p><a class="button outline" href="tel:+375447936762">Узнать о сертификатах</a></div>
-        <div class="gift-art" aria-hidden="true"><div class="gift-paper"><img src="assets/logo.png" alt="" loading="lazy"><span>HOME STUDIO</span><em>Подарочный сертификат</em></div></div>
+        <div class="section-head"><div><h2 id="gift-title">Подарочные <em>сертификаты</em></h2><p>Варианты оформления для согласования</p></div><a class="button outline" href="tel:+375447936762">Узнать о&nbsp;сертификатах</a></div>
+        <div class="gift-grid" aria-label="Четыре образца оформления"><div class="gift-paper" aria-hidden="true"><img src="assets/logo.png" alt="" loading="lazy"></div><div class="gift-paper" aria-hidden="true"><img src="assets/logo.png" alt="" loading="lazy"></div><div class="gift-paper" aria-hidden="true"><img src="assets/logo.png" alt="" loading="lazy"></div><div class="gift-paper" aria-hidden="true"><img src="assets/logo.png" alt="" loading="lazy"></div></div>
       </div>
     </section>
-
     <section class="wrap section" id="team" aria-labelledby="team-title">
-      <div class="section-head reveal"><div><p class="label"><span class="number">08</span> КОМАНДА</p><h2 id="team-title">Мастера <em>Home Studio</em></h2></div></div>
+      <div class="section-head reveal"><h2 id="team-title">Мастера <em>Home Studio</em></h2></div>
       <div class="team stagger">
-        <article class="person reveal"><div class="media"><img src="assets/elena.jpg" loading="lazy" alt="Елена"></div><h3>Елена</h3><p>Парикмахер-универсал</p></article>
-        <article class="person reveal"><div class="media"><img src="assets/natalia.jpg" loading="lazy" alt="Наталия"></div><h3>Наталия</h3><p>Мастер маникюра и педикюра</p></article>
-        <article class="person reveal"><div class="media"><img src="assets/olga.jpg" loading="lazy" alt="Ольга"></div><h3>Ольга</h3><p>Парикмахер и бровист</p></article>
-        <article class="person reveal"><div class="media"><img src="assets/tomasheva.jpg" loading="lazy" alt="Ольга Томашева"></div><h3>Ольга Томашева</h3><p>Парикмахер</p></article>
+        <article class="person reveal"><div class="person-photo"><img src="assets/elena.jpg" loading="lazy" alt=""></div><div class="person-content"><h3>Елена</h3><p>Парикмахер-универсал</p><button class="button outline " type="button" data-gallery="elena">Посмотреть работы</button></div></article>
+        <article class="person reveal"><div class="person-photo"><img src="assets/natalia.jpg" loading="lazy" alt=""></div><div class="person-content"><h3>Наталия</h3><p>Мастер маникюра и педикюра</p><button class="button outline " type="button" data-gallery="natalia">Посмотреть работы</button></div></article>
+        <article class="person reveal"><div class="person-photo"><img src="assets/olga.jpg" loading="lazy" alt=""></div><div class="person-content"><h3>Ольга</h3><p>Парикмахер и бровист</p><button class="button outline " type="button" data-gallery="olga">Посмотреть работы</button></div></article>
+        <article class="person reveal"><div class="person-photo"><img src="assets/tomasheva.jpg" loading="lazy" alt=""></div><div class="person-content"><h3>Ольга Томашева</h3><p>Парикмахер</p><button class="button outline " type="button" data-gallery="tomasheva">Посмотреть работы</button></div></article>
       </div>
     </section>
-
-    <section class="wrap section" id="reviews" aria-labelledby="reviews-title">
-      <div class="section-head reveal"><div><p class="label"><span class="number">09</span> ОТЗЫВЫ</p><h2 id="reviews-title">Что говорят <em>о студии</em></h2></div></div>
-      <div class="reviews stagger"><a class="review-link reveal" href="https://dikidi.ru/ru/profile/studiya_krasotyhomestudio_1066158/reviews/">Отзывы в DIKIDI <span aria-hidden="true">↗</span></a><a class="review-link reveal" href="https://yandex.by/maps/org/home_studio/161686641314/">Отзывы на Яндекс Картах <span aria-hidden="true">↗</span></a></div>
+    <section class="section review-section" id="reviews" aria-labelledby="reviews-title">
+      <div class="wrap section-head reveal"><h2 id="reviews-title">Отзывы <em>наших клиентов</em></h2><button class="button outline review-toggle" type="button" aria-pressed="false">Остановить движение</button></div>
+      <div class="review-rows reveal">
+        <div class="review-row" aria-label="Первая лента отзывов"><div class="review-track"><div class="review-group">
+          <button class="review-card" type="button" data-review="Светлана благодарит Ольгу Томашеву за микромелирование и советы по уходу. Пишет, что ей понравилось общение с мастером и результат"><span class="review-quote">«Мои волосы благодаря вам стали лучше»</span><strong>Светлана Р.</strong><span class="review-source">DIKIDI</span></button>
+          <button class="review-card" type="button" data-review="Надежде понравились стрижка, отношение мастера и атмосфера в салоне. Она выбрала студию по отзывам и осталась довольна"><span class="review-quote">«Мастер очень аккуратно сделала свою работу»</span><strong>Надежда</strong><span class="review-source">Яндекс Карты</span></button>
+          <button class="review-card" type="button" data-review="Екатерина описывает визит на окрашивание к Ольге Томашевой. Ей было комфортно, и результат оправдал ожидания"><span class="review-quote">«мастер внимательно отнеслась к пожеланиям»</span><strong>Екатерина</strong><span class="review-source">DIKIDI</span></button>
+          <button class="review-card" type="button" data-review="Наталье понравился маникюр у мастера Натальи. Она пишет, что собирается вернуться"><span class="review-quote">«Сделала все аккуратно и быстро»</span><strong>Наталья К.</strong><span class="review-source">Яндекс Карты</span></button>
+        </div></div></div>
+        <div class="review-row reverse" aria-label="Вторая лента отзывов"><div class="review-track"><div class="review-group">
+          <button class="review-card" type="button" data-review="После короткой модельной стрижки у Елены Екатерина отметила чистоту салона и доброжелательное отношение мастеров"><span class="review-quote">«всегда чисто и приятно находиться»</span><strong>Екатерина</strong><span class="review-source">DIKIDI</span></button>
+          <button class="review-card" type="button" data-review="Дмитрий отметил стрижку и внимательное отношение сотрудников. По его словам, он придёт снова"><span class="review-quote">«Отличная стрижка. Мне очень понравилось»</span><strong>Dmitry N.</strong><span class="review-source">Яндекс Карты</span></button>
+          <button class="review-card" type="button" data-review="Ирина осталась довольна микромелированием у Ольги Томашевой и рекомендует мастера"><span class="review-quote">«преобразиться под её чутким контролем»</span><strong>Ирина</strong><span class="review-source">DIKIDI</span></button>
+          <button class="review-card" type="button" data-review="Наталья положительно отозвалась о том, как её обслужили и подстригли"><span class="review-quote">«Хорошее обслуживание.Красивая стрижка»</span><strong>Наталья Б.</strong><span class="review-source">Яндекс Карты</span></button>
+        </div></div></div>
+      </div>
     </section>
-
     <section class="wrap section" id="faq" aria-labelledby="faq-title">
-      <div class="section-head reveal"><div><p class="label"><span class="number">10</span> ПЕРЕД ВИЗИТОМ</p><h2 id="faq-title">Вопросы <em>и ответы</em></h2></div></div>
+      <div class="section-head reveal"><h2 id="faq-title">Вопросы <em>и&nbsp;ответы</em></h2></div>
       <div class="faq reveal">
-        <details><summary>Где посмотреть цены?</summary><p>На сайте можно прикинуть стоимость визита. Актуальный прайс и доступные услуги смотрите в <a href="https://dikidi.ru/1066158">DIKIDI</a>.</p></details>
-        <details><summary>Можно ли выбрать мастера?</summary><p>При записи в DIKIDI можно посмотреть, кто выполняет нужную услугу, и выбрать свободное время.</p></details>
-        <details><summary>Как узнать о подарочном сертификате?</summary><p>Позвоните в студию по номеру <a href="tel:+375447936762">+375 44 793-67-62</a> и уточните доступные варианты.</p></details>
+        <details><summary>Можно ли выбрать мастера?</summary><p>Да, в DIKIDI видно, кто выполняет нужную услугу и у кого есть свободное время</p></details>
+        <details><summary>Делаете ли вы мужские и детские стрижки?</summary><p>Да, в прайсе есть мужские стрижки, детские стрижки до пяти лет и подростковые с шести до двенадцати лет</p></details>
+        <details><summary>Можно ли сделать маникюр или педикюр без покрытия?</summary><p>Да, оба варианта есть в прайсе студии</p></details>
+        <details><summary>Можно ли записаться на консультацию по окрашиванию?</summary><p>Да, в прайсе есть бесплатная консультация по окрашиванию. Доступное время уточняйте в DIKIDI или по телефону</p></details>
+        <details><summary>Можно ли сделать коррекцию и окрашивание бровей за один визит?</summary><p>Да, в прайсе есть комплексы с коррекцией и окрашиванием бровей. Один из вариантов включает окрашивание ресниц</p></details>
+        <details><summary>Где посмотреть актуальную стоимость?</summary><p>Уточнить цены и доступность услуги можно в DIKIDI. Калькулятор на сайте показывает ориентир по сохранённому прайсу</p></details>
+        <details><summary>Как узнать условия подарочного сертификата?</summary><p>Позвоните в студию по номеру +375 44 793-67-62 и уточните, какие варианты доступны</p></details>
+        <details><summary>Как найти студию?</summary><p>Мы находимся в Минске по адресу ул. Полевая, 10. Внизу страницы есть схема и ссылка с точкой на Яндекс Картах</p></details>
       </div>
     </section>
-
-    <section class="wrap section" id="contacts" aria-labelledby="contacts-title">
-      <div class="contact reveal">
-        <div><p class="label"><span class="number">11</span> КОНТАКТЫ</p><h2 id="contacts-title">До встречи <em>в Home Studio</em></h2><address>Минск, ул. Полевая, 10<br><a href="tel:+375447936762">+375 44 793-67-62</a></address><p class="hours">Пн-сб 10:00-21:00 по расписанию DIKIDI</p><a class="button light" href="https://dikidi.ru/1066158">Записаться онлайн</a></div>
-        <a class="map-card" href="https://yandex.by/maps/org/home_studio/161686641314/"><span class="map-dot" aria-hidden="true"></span><strong>Полевая, 10</strong><span>Открыть Яндекс Карты ↗</span></a>
+    <section class="section contact-section" id="contacts" aria-labelledby="contacts-title">
+      <div class="wrap contact">
+        <div class="reveal"><h2 id="contacts-title">До встречи <em>в&nbsp;Home Studio</em></h2><address>Минск, ул. Полевая, 10<br><a href="tel:+375447936762">+375 44 793-67-62</a></address><p class="hours">Пн-сб, 10:00-21:00</p><a class="button light" href="https://dikidi.ru/1066158">Записаться онлайн</a></div>
+        <a class="map-card reveal" href="https://yandex.by/maps/org/home_studio/161686641314/" aria-label="Home Studio, Полевая, 10. Открыть Яндекс Карты">
+          <span class="map-context">Схема района</span>
+          <span class="map-street">ул. Полевая</span>
+          <span class="map-stop">Остановка «Козыревская»</span>
+          <span class="map-pin"><strong>Home Studio</strong><span>Полевая, 10</span></span>
+          <span class="map-nearby">В этом же здании<br>магазин «Цветочка. бел»</span>
+          <span class="map-action">Открыть Яндекс Карты ↗</span>
+        </a>
       </div>
     </section>
   </main>
-
-  <footer class="wrap footer"><a class="brand" href="#top"><img src="assets/logo.png" width="600" height="300" alt=""><span>Home Studio</span></a><a href="https://instagram.com/home_studio2021">Instagram</a><a href="privacy.html">Конфиденциальность и условия</a></footer>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div><a class="brand" href="#top"><img src="assets/logo.png" width="600" height="300" alt=""><span>Home Studio</span></a><p>Студия красоты в&nbsp;Минске</p></div>
+      <nav aria-label="Навигация в подвале"><strong>Разделы</strong><a href="#services">Услуги</a><a href="#team">Мастера</a><a href="#certificate">Сертификаты</a><a href="#reviews">Отзывы</a></nav>
+      <div><strong>Контакты</strong><a href="tel:+375447936762">+375 44 793-67-62</a><a href="#contacts">Минск, ул. Полевая, 10</a><a href="https://instagram.com/home_studio2021">Instagram</a></div>
+    </div>
+    <div class="wrap footer-bottom"><span>© Home Studio</span><a href="privacy.html">Конфиденциальность и условия</a></div>
+  </footer>
+  <dialog class="viewer" id="gallery-dialog" aria-labelledby="gallery-title">
+    <div class="viewer-header"><h2 id="gallery-title"></h2><button class="icon-button viewer-close" type="button" aria-label="Закрыть галерею" autofocus>×</button></div>
+    <div class="gallery-grid"></div>
+    <div class="full-photo" hidden>
+      <div class="photo-toolbar"><button class="button light photo-back" type="button">К подборке</button><span class="photo-position" aria-live="polite"></span></div>
+      <figure><img alt=""></figure>
+      <div class="photo-controls"><button class="icon-button photo-prev" type="button" aria-label="Предыдущая фотография">←</button><button class="icon-button photo-next" type="button" aria-label="Следующая фотография">→</button></div>
+    </div>
+  </dialog>
+  <dialog class="review-dialog" id="review-dialog" aria-labelledby="review-title">
+    <div class="viewer-header"><h2 id="review-title"></h2><button class="icon-button review-close" type="button" aria-label="Закрыть отзыв" autofocus>×</button></div>
+    <p class="review-dialog-source"></p><blockquote></blockquote><p class="review-context"></p>
+  </dialog>
 </body>
 </html>

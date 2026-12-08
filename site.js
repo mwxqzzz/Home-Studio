@@ -342,7 +342,7 @@ drawer.addEventListener('click', event => {
     });
   }
 });
-matchMedia('(max-width: 1000px)').addEventListener('change', event => {
+matchMedia('(max-width: 1050px)').addEventListener('change', event => {
   if (!event.matches && drawer.open) closeMenu();
 });
 
@@ -405,10 +405,159 @@ document.querySelector('#calculator').addEventListener('submit', event => {
     serviceSelect.focus();
   }
 });
-document.querySelectorAll('[data-group-link]').forEach(link => {
-  link.addEventListener('click', () => {
-    category.value = link.dataset.groupLink;
-    renderServices();
+
+renderServices();
+
+const header = document.querySelector('.header');
+const mobileSection = document.querySelector('.mobile-section');
+const sectionLinks = Array.from(document.querySelectorAll('.desktop-nav a, .drawer nav a'));
+const sections = Array.from(document.querySelectorAll('main > section[id]'));
+let activeSection;
+let scrollFrame;
+function updateActiveSection() {
+  const readingLine = header.getBoundingClientRect().bottom + Math.min(innerHeight * 0.24, 135);
+  const current = sections.findLast(section => section.getBoundingClientRect().top <= readingLine);
+  const id = current?.id || '';
+  if (id === activeSection) return;
+  activeSection = id;
+  let name = id === 'booking' ? 'Онлайн-запись' : '';
+  sectionLinks.forEach(link => {
+    if (id && link.hash === '#' + id) {
+      link.setAttribute('aria-current', 'location');
+      name = link.textContent;
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+  document.querySelector('.header-book').classList.toggle('is-current', id === 'booking');
+  mobileSection.hidden = true;
+  mobileSection.textContent = name;
+  if (name) requestAnimationFrame(() => { mobileSection.hidden = !mobileSection.textContent; });
+}
+function scheduleSectionUpdate() {
+  cancelAnimationFrame(scrollFrame);
+  scrollFrame = requestAnimationFrame(updateActiveSection);
+}
+addEventListener('scroll', scheduleSectionUpdate, { passive: true });
+addEventListener('resize', scheduleSectionUpdate);
+updateActiveSection();
+
+const photosFor = (key, amount, title) => Array.from({ length: amount }, (_, i) => ({
+  src: 'assets/gallery/' + key + '-' + (i + 1) + '.jpg',
+  alt: title + ', фото ' + (i + 1)
+}));
+const elenaPhotos = photosFor('elena', 5, 'Работа Елены');
+const nataliaPhotos = photosFor('natalia', 10, 'Работа Наталии');
+const olgaPhotos = photosFor('olga', 5, 'Работа Ольги');
+const tomashevaPhotos = photosFor('tomasheva', 7, 'Работа Ольги Томашевой');
+const galleries = {
+  hair: ['Работы с волосами', [...elenaPhotos, ...olgaPhotos.slice(1), ...tomashevaPhotos]],
+  nails: ['Маникюр и педикюр', nataliaPhotos],
+  brows: ['Работы с бровями', olgaPhotos.slice(0, 1)],
+  elena: ['Работы Елены', elenaPhotos],
+  natalia: ['Работы Наталии', nataliaPhotos],
+  olga: ['Работы Ольги', olgaPhotos],
+  tomasheva: ['Работы Ольги Томашевой', tomashevaPhotos],
+  interior: ['Интерьер Home Studio', photosFor('room', 7, 'Интерьер студии')]
+};
+const gallery = document.querySelector('#gallery-dialog');
+const galleryTitle = gallery.querySelector('#gallery-title');
+const thumbnails = gallery.querySelector('.gallery-grid');
+const fullPhoto = gallery.querySelector('.full-photo');
+const fullImage = fullPhoto.querySelector('img');
+const photoBack = fullPhoto.querySelector('.photo-back');
+const prevPhoto = fullPhoto.querySelector('.photo-prev');
+const nextPhoto = fullPhoto.querySelector('.photo-next');
+let galleryPhotos = [];
+let photoIndex = 0;
+function showPhoto(index) {
+  photoIndex = (index + galleryPhotos.length) % galleryPhotos.length;
+  const photo = galleryPhotos[photoIndex];
+  fullImage.src = photo.src;
+  fullImage.alt = photo.alt;
+  fullPhoto.querySelector('.photo-position').textContent = (photoIndex + 1) + ' / ' + galleryPhotos.length;
+  thumbnails.hidden = true;
+  fullPhoto.hidden = false;
+  prevPhoto.hidden = nextPhoto.hidden = galleryPhotos.length < 2;
+}
+function showThumbnails() {
+  fullPhoto.hidden = true;
+  thumbnails.hidden = false;
+  thumbnails.children[photoIndex]?.focus();
+}
+document.querySelectorAll('[data-gallery]').forEach(button => {
+  button.addEventListener('click', () => {
+    const [title, photos] = galleries[button.dataset.gallery];
+    galleryTitle.textContent = title;
+    galleryPhotos = photos;
+    photoIndex = 0;
+    thumbnails.hidden = false;
+    fullPhoto.hidden = true;
+    thumbnails.replaceChildren(...photos.map((photo, i) => {
+      const thumb = document.createElement('button');
+      thumb.type = 'button';
+      const image = document.createElement('img');
+      image.src = photo.src;
+      image.alt = photo.alt;
+      image.loading = 'lazy';
+      thumb.append(image);
+      thumb.addEventListener('click', () => { showPhoto(i); photoBack.focus(); });
+      return thumb;
+    }));
+    gallery.showModal();
+    gallery.scrollTop = 0;
+    if (photos.length === 1) showPhoto(0);
   });
 });
-renderServices();
+photoBack.addEventListener('click', showThumbnails);
+prevPhoto.addEventListener('click', () => showPhoto(photoIndex - 1));
+nextPhoto.addEventListener('click', () => showPhoto(photoIndex + 1));
+gallery.querySelector('.viewer-close').addEventListener('click', () => gallery.close());
+gallery.addEventListener('cancel', event => {
+  if (!fullPhoto.hidden && galleryPhotos.length > 1) {
+    event.preventDefault();
+    showThumbnails();
+  }
+});
+gallery.addEventListener('keydown', event => {
+  if (fullPhoto.hidden || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  showPhoto(photoIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+});
+
+const reviewRows = document.querySelector('.review-rows');
+const reviewDialog = document.querySelector('#review-dialog');
+const reviewToggle = document.querySelector('.review-toggle');
+let pauseReviews = false;
+reviewRows.querySelectorAll('.review-group').forEach(group => {
+  const duplicate = group.cloneNode(true);
+  duplicate.setAttribute('aria-hidden', 'true');
+  duplicate.querySelectorAll('button').forEach(button => { button.tabIndex = -1; });
+  duplicate.classList.add('review-duplicate');
+  group.after(duplicate);
+});
+function updateReviewMotion() {
+  const moving = !pauseReviews && !reduceMotion.matches;
+  reviewRows.classList.toggle('moving', moving);
+  reviewToggle.hidden = reduceMotion.matches;
+  reviewToggle.setAttribute('aria-pressed', String(pauseReviews));
+  reviewToggle.textContent = moving ? 'Остановить движение' : 'Возобновить движение';
+  reviewRows.querySelectorAll('.review-duplicate').forEach(group => { group.hidden = !moving; });
+}
+reviewToggle.addEventListener('click', () => {
+  pauseReviews = !pauseReviews;
+  updateReviewMotion();
+});
+reduceMotion.addEventListener('change', updateReviewMotion);
+updateReviewMotion();
+reviewRows.addEventListener('click', event => {
+  const card = event.target.closest('[data-review]');
+  if (!card) return;
+  reviewDialog.querySelector('#review-title').textContent = card.querySelector('strong').textContent;
+  reviewDialog.querySelector('.review-dialog-source').textContent = card.querySelector('.review-source').textContent;
+  reviewDialog.querySelector('blockquote').textContent = card.querySelector('.review-quote').textContent;
+  reviewDialog.querySelector('.review-context').textContent = card.dataset.review;
+  reviewDialog.showModal();
+});
+reviewDialog.querySelector('.review-close').addEventListener('click', () => reviewDialog.close());
+
