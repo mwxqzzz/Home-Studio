@@ -1,3 +1,26 @@
+
+const heroLogo = document.querySelector('.hero-logo');
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+if (heroLogo && !motionPreference.matches) {
+  heroLogo.classList.add('logo-preparing');
+  const original = new Image();
+  original.src = heroLogo.querySelector('#brand-original').getAttribute('href');
+  original.decode().then(() => {
+    heroLogo.classList.remove('logo-preparing');
+    if (motionPreference.matches || heroLogo.getBoundingClientRect().bottom <= 0) return;
+    const form = heroLogo.querySelector('.logo-flow animate');
+    const drop = heroLogo.querySelector('.logo-drop animateMotion');
+    if (!form?.beginElement || !drop?.beginElement) return;
+    heroLogo.classList.add('logo-playing');
+    form.beginElement();
+    drop.beginElementAt(2.53);
+    const finish = () => heroLogo.classList.remove('logo-playing');
+    heroLogo.querySelector('.logo-final').addEventListener('animationend', finish, { once: true });
+    // If the user switches motion off mid-sequence, show the original immediately.
+    motionPreference.addEventListener('change', finish, { once: true });
+  }).catch(() => heroLogo.classList.remove('logo-preparing'));
+}
+
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 if ('IntersectionObserver' in window && !reduceMotion.matches) {
   const observer = new IntersectionObserver(entries => {
@@ -121,38 +144,95 @@ const priceQuery = document.querySelector('#price-query');
 const priceCategory = document.querySelector('#price-category');
 const priceGroups = Array.from(document.querySelectorAll('[data-price-group]'));
 const priceEmpty = document.querySelector('.price-empty');
-const normalize = value => value.toLocaleLowerCase('ru').replaceAll('ё', 'е').replace(/[^a-zа-я0-9]+/g, ' ').trim();
+
+const priceCount = document.querySelector('.price-count');
+const priceClear = document.querySelector('.price-clear');
+const normalize = value => value.toLocaleLowerCase('ru').replaceAll('ё', 'е')
+  .replace(/air[ -]+touch|аир[ -]*тач|эйр[ -]*тач/g, 'airtouch')
+  .replace(/гель[ -]*лак/g, 'гельлак')
+  .replace(/[^a-zа-я0-9]+/g, ' ').trim();
 const priceRows = priceGroups.map(group => ({
   group,
   subgroups: Array.from(group.querySelectorAll('.price-sub'), subgroup => ({
     subgroup,
-    rows: Array.from(subgroup.querySelectorAll('li'), row => ({
-      row, name: normalize(row.querySelector('span').textContent)
-    }))
+    rows: Array.from(subgroup.querySelectorAll('li'), row => {
+      const label = row.querySelector('span');
+      const name = label.textContent;
+      const terms = normalize(name + ' ' + subgroup.querySelector('h3').textContent);
+      return { row, label, name, terms: terms.split(' ') };
+    })
   }))
 }));
+const priceIndex = priceRows.flatMap(({ group, subgroups }) =>
+  subgroups.flatMap(({ rows }) => rows.map(item => ({ ...item, category: group.dataset.priceGroup })))
+);
+const queryAliases = new Map([
+  ['челка', 'челк'], ['карэ', 'каре'], ['бровь', 'бров'], ['брови', 'бров'],
+  ['ресницы', 'ресниц'], ['машинкой', 'машинк'], ['ножницами', 'ножниц'],
+  ['мужская', 'мужск'], ['женская', 'женск'], ['детская', 'детск'], ['волосы', 'волос'],
+  ['маник', 'маникюр'], ['педик', 'педикюр'], ['балаяж', 'balayage'], ['шатуш', 'shatush']
+]);
+
+function oneEditAway(needle, word) {
+  if (needle.length < 5 || Math.abs(needle.length - word.length) > 1) return false;
+  let i = 0;
+  while (i < needle.length && needle[i] === word[i]) i += 1;
+  const a = needle.slice(i);
+  const b = word.slice(i);
+  if (needle.length > word.length) return a.slice(1) === b;
+  if (needle.length < word.length) return a === b.slice(1);
+  return a.slice(1) === b.slice(1) ||
+    (a[0] === b[1] && a[1] === b[0] && a.slice(2) === b.slice(2));
+}
+
+function highlightPrice(item, terms) {
+  const parts = item.name.split(/([a-zа-яё0-9]+)/gi);
+  item.label.replaceChildren(...parts.map(part => {
+    const token = normalize(part);
+    if (!token || !terms.some(term => token.startsWith(term))) return part;
+    const mark = document.createElement('mark');
+    mark.textContent = part;
+    return mark;
+  }));
+}
 
 function filterPrice() {
-  const terms = normalize(priceQuery.value).split(' ').filter(Boolean);
-  let count = 0;
+  const terms = normalize(priceQuery.value).split(' ').filter(Boolean)
+    .map(term => queryAliases.get(term) ?? term);
+  const candidates = priceIndex.filter(item =>
+    priceCategory.value === 'all' || item.category === priceCategory.value
+  );
+  const matches = candidates.filter(item =>
+    terms.every(term => item.terms.some(token => token.startsWith(term)))
+  );
+  const suggested = !matches.length && terms.some(term => term.length >= 5);
+  const results = suggested ? candidates.filter(item =>
+    terms.every(term => item.terms.some(token => token.startsWith(term) || oneEditAway(term, token)))
+  ) : matches;
+  const visible = new Set(results.map(item => item.row));
   priceRows.forEach(({ group, subgroups }) => {
-    const relevant = priceCategory.value === 'all' || group.dataset.priceGroup === priceCategory.value;
-    let groupCount = 0;
     subgroups.forEach(({ subgroup, rows }) => {
-      let subCount = 0;
-      rows.forEach(({ row, name }) => {
-        const matches = relevant && terms.every(term => name.includes(term));
-        row.hidden = !matches;
-        if (matches) subCount += 1;
+      rows.forEach(item => {
+        item.row.hidden = !visible.has(item.row);
+        if (!item.row.hidden) highlightPrice(item, terms);
       });
-      subgroup.hidden = !subCount;
-      groupCount += subCount;
+      subgroup.hidden = rows.every(item => item.row.hidden);
     });
-    group.hidden = !groupCount;
-    count += groupCount;
+    group.hidden = subgroups.every(item => item.subgroup.hidden);
   });
+  const count = results.length;
+  priceCount.textContent = count
+    ? (suggested ? 'Похожие услуги: ' : 'Найдено: ') + count
+    : 'Услуги не найдены';
   priceEmpty.hidden = count > 0;
+  priceClear.hidden = !priceQuery.value;
 }
+priceClear.addEventListener('click', () => {
+  priceQuery.value = '';
+  filterPrice();
+  priceQuery.focus();
+});
+filterPrice();
 priceQuery.addEventListener('input', filterPrice);
 priceCategory.addEventListener('change', filterPrice);
 fullPrice.addEventListener('toggle', () => {
