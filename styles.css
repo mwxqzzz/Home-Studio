@@ -361,12 +361,38 @@ h2 { font-size: clamp(2.05rem, 4.3vw, 4.4rem); }
   *,*::before,*::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
   .motion .reveal { opacity: 1; translate: none; }
 }
-/* The arcs span both columns and frame the studio mark. */
+/* Decorative curves are separate from the animated studio mark. */
 .hero {
   color: var(--ink);
   background:
-    radial-gradient(ellipse at 75% 43%, var(--paper), transparent 43%),
-    linear-gradient(126deg, var(--paper), var(--cream) 47%, #e9cccd 100%);
+    radial-gradient(ellipse at 73% 45%, #fff9f3 4%, #fff6ef70 24%, transparent 52%),
+    radial-gradient(ellipse at 92% 10%, #dcb2a866, transparent 57%),
+    radial-gradient(ellipse at 67% 80%, #d3a29a44, transparent 43%),
+    linear-gradient(126deg, #faf0e9, #faf1eb 40%, #eed9d4 100%);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 18%;
+  right: 7%;
+  width: 56px;
+  height: 48px;
+  background: radial-gradient(circle, #b27d62 1.35px, transparent 1.8px) 0 0 / 14px 16px;
+  opacity: .65;
+}
+.hero-ornament {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  animation: hero-ornament-in 1.8s var(--ease) both;
+}
+@keyframes hero-ornament-in { from { opacity: .28; } }
+@media (max-width: 930px) {
+  .hero-ribbon-top { opacity: .55; }
 }
 .hero-layout {
   grid-template-columns: minmax(0, 1fr) minmax(0, .84fr);
@@ -388,31 +414,6 @@ h2 { font-size: clamp(2.05rem, 4.3vw, 4.4rem); }
   min-width: 0;
   pointer-events: none;
 }
-.hero-ornament {
-  position: absolute;
-  width: clamp(560px, 82vw, 1230px);
-  aspect-ratio: 1.42;
-  top: 50%;
-  left: 43%;
-  transform: translate(-50%, -50%) rotate(-28deg);
-  border-radius: 50%;
-  background: radial-gradient(ellipse at 53% 54%, #fffaf5dc, #f6e5db55 42%, #ac647216 61%, transparent 73%);
-  animation: hero-ornament-in 1.8s var(--ease) both;
-}
-.hero-ornament::before,
-.hero-ornament::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  border: 1px solid #ae77836e;
-  border-left-color: transparent;
-  border-top-color: #fffaf4e8;
-}
-.hero-ornament::before {
-  inset: 9% 1%;
-  box-shadow: inset 0 -18px 35px #ba8c861c;
-}
-.hero-ornament::after { inset: 16% 6% 13% -5%; }
 .hero-logo {
   position: relative;
   display: block;
@@ -421,9 +422,7 @@ h2 { font-size: clamp(2.05rem, 4.3vw, 4.4rem); }
   height: auto;
   filter: drop-shadow(0 13px 19px #64433526);
 }
-@keyframes hero-ornament-in {
-  from { opacity: .4; transform: translate(-50%, -47%) rotate(-25deg) scale(1.04); }
-}
+
 .logo-pieces { visibility: hidden; }
 .logo-flow { opacity: 0; }
 .logo-drop { opacity: 0; }
@@ -483,7 +482,9 @@ h2 { font-size: clamp(2.05rem, 4.3vw, 4.4rem); }
   .hero h1 { font-size: clamp(2.42rem, 10vw, 4rem); }
   .hero-content > p:not(.label) { margin-top: 12px; font-size: .94rem; }
   .hero-emblem { min-height: clamp(183px, 49vw, 265px); margin-block: 8px 12px; }
-  .hero-ornament { left: 53%; width: clamp(465px, 125vw, 740px); }
+  .hero-ornament { inset: auto -18% 0 auto; width: 170%; height: 55%; }
+  .hero-ribbon-top { display: none; }
+  .hero::before { top: 60%; right: 5%; opacity: .48; }
   .hero-logo { width: clamp(138px, 43vw, 240px); }
 }
 @media (prefers-reduced-motion: reduce) {

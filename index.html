@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <title>Home Studio | Студия красоты в Минске</title>
   <link rel="icon" href="assets/logo.png">
-  <link rel="stylesheet" href="styles.css?v=price-balance">
+  <link rel="stylesheet" href="styles.css?v=hero-curves">
   <script src="site.js?v=price-balance" defer></script>
 </head>
 <body id="top">
@@ -28,9 +28,36 @@
   </dialog>
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
+      <svg class="hero-ornament" viewBox="0 0 1600 700" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="hero-ribbon-fill" x2=".82" y2="1">
+            <stop stop-color="#fff9f4" stop-opacity=".12"/>
+            <stop offset=".57" stop-color="#d4a191" stop-opacity=".36"/>
+            <stop offset="1" stop-color="#b8826e" stop-opacity=".18"/>
+          </linearGradient>
+          <linearGradient id="hero-arc-stroke" x2="1" y2=".1">
+            <stop stop-color="#b8806a" stop-opacity="0"/>
+            <stop offset=".23" stop-color="#fffaf6" stop-opacity=".95"/>
+            <stop offset=".52" stop-color="#b8806a" stop-opacity=".65"/>
+            <stop offset="1" stop-color="#b8806a" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="hero-ribbon-edge">
+            <stop stop-color="#b8806a" stop-opacity=".55"/>
+            <stop offset=".46" stop-color="#fffaf6"/>
+            <stop offset="1" stop-color="#fffaf6" stop-opacity=".48"/>
+          </linearGradient>
+        </defs>
+        <g class="hero-ribbon-top">
+          <path d="M0 0H452C377 83 290 66 188 99C92 131 41 218 0 252Z" fill="url(#hero-ribbon-fill)"/>
+          <path d="M0 148C147 57 285 98 392 0M0 252C41 218 92 131 188 99C290 66 377 83 452 0" fill="none" stroke="url(#hero-ribbon-edge)" stroke-width="1.3"/>
+          <path d="M99 82Q105 48 142 48Q136 81 99 82Z" fill="none" stroke="#bd896f" stroke-width="1.2"/>
+        </g>
+        <path class="hero-arc" d="M875 492C938 245 1198 -43 1600 84" fill="none" stroke="url(#hero-arc-stroke)" stroke-width="1.4"/>
+        <path d="M922 700C1096 560 1197 571 1326 573C1504 577 1539 412 1600 355V700Z" fill="url(#hero-ribbon-fill)"/>
+        <path d="M922 700C1096 560 1197 571 1326 573C1504 577 1539 412 1600 355M1176 700C1306 593 1463 620 1600 497" fill="none" stroke="url(#hero-ribbon-edge)" stroke-width="1.4"/>
+      </svg>
       <div class="wrap hero-layout"><div class="hero-content"><h1 id="hero-title">Студия красоты<br>в&nbsp;Минске</h1><p>Стрижки и&nbsp;окрашивание, маникюр, педикюр, брови и&nbsp;ресницы в&nbsp;Home Studio</p><div class="hero-actions"><a class="button" href="https://dikidi.ru/1066158">Записаться онлайн</a><a class="button secondary" href="#services">Выбрать услугу</a></div></div>
       <div class="hero-emblem">
-        <div class="hero-ornament" aria-hidden="true"></div>
         <svg class="hero-logo" viewBox="143 36 610 390" role="img" aria-labelledby="hero-logo-title">
           <title id="hero-logo-title">Логотип Home Studio</title>
           <defs>
