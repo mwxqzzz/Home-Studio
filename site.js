@@ -138,8 +138,8 @@ addEventListener('resize', () => {
 document.fonts?.ready.then(positionIndicator);
 updateActiveSection();
 
-const fullPrice = document.querySelector('.full-price');
-const priceSummary = fullPrice.querySelector('summary');
+const priceMore = document.querySelector('#price-more');
+let priceExpanded = false;
 const priceQuery = document.querySelector('#price-query');
 const priceCategory = document.querySelector('#price-category');
 const priceGroups = Array.from(document.querySelectorAll('[data-price-group]'));
@@ -209,7 +209,14 @@ function filterPrice() {
   const results = suggested ? candidates.filter(item =>
     terms.every(term => item.terms.some(token => token.startsWith(term) || oneEditAway(term, token)))
   ) : matches;
-  const visible = new Set(results.map(item => item.row));
+  const showByCategory = !terms.length && priceCategory.value === 'all';
+  let shown = results;
+  if (!priceExpanded) {
+    shown = showByCategory
+      ? priceGroups.flatMap(group => results.filter(item => item.category === group.dataset.priceGroup).slice(0, 2))
+      : results.slice(0, 8);
+  }
+  const visible = new Set(shown.map(item => item.row));
   priceRows.forEach(({ group, subgroups }) => {
     subgroups.forEach(({ subgroup, rows }) => {
       rows.forEach(item => {
@@ -221,29 +228,47 @@ function filterPrice() {
     group.hidden = subgroups.every(item => item.subgroup.hidden);
   });
   const count = results.length;
+  const limited = shown.length < count;
+  const countLabel = suggested ? 'Похожие услуги' : terms.length ? 'Найдено' : 'Услуг';
   priceCount.textContent = count
-    ? (suggested ? 'Похожие услуги: ' : 'Найдено: ') + count
+    ? countLabel + ': ' + (limited ? shown.length + ' из ' + count : count)
     : 'Услуги не найдены';
+  priceMore.hidden = !limited && !priceExpanded;
+  priceMore.setAttribute('aria-expanded', String(priceExpanded));
+  priceMore.textContent = priceExpanded ? 'Свернуть список' : 'Показать все услуги (' + count + ')';
   priceEmpty.hidden = count > 0;
   priceClear.hidden = !priceQuery.value;
 }
+function resetPricePreview() {
+  priceExpanded = false;
+  filterPrice();
+}
 priceClear.addEventListener('click', () => {
   priceQuery.value = '';
-  filterPrice();
+  resetPricePreview();
   priceQuery.focus();
 });
 filterPrice();
-priceQuery.addEventListener('input', filterPrice);
-priceCategory.addEventListener('change', filterPrice);
-fullPrice.addEventListener('toggle', () => {
-  priceSummary.textContent = fullPrice.open ? 'Свернуть прайс' : 'Открыть полный прайс';
+priceQuery.addEventListener('input', resetPricePreview);
+priceCategory.addEventListener('change', resetPricePreview);
+priceMore.addEventListener('click', () => {
+  const previousRows = new Set(priceIndex.filter(item => !item.row.hidden));
+  priceExpanded = !priceExpanded;
+  filterPrice();
+  if (priceExpanded) {
+    const firstAdded = priceIndex.find(item => !item.row.hidden && !previousRows.has(item));
+    firstAdded.row.tabIndex = -1;
+    firstAdded.row.focus();
+  } else {
+    priceQuery.focus({ preventScroll: true });
+    document.querySelector('#choose').scrollIntoView({ behavior: 'instant' });
+  }
 });
 document.querySelectorAll('[data-price-link]').forEach(link => {
   link.addEventListener('click', () => {
-    fullPrice.open = true;
     priceQuery.value = '';
     priceCategory.value = link.dataset.priceLink;
-    filterPrice();
+    resetPricePreview();
   });
 });
 
