@@ -140,6 +140,7 @@ updateActiveSection();
 
 const priceMore = document.querySelector('#price-more');
 let priceExpanded = false;
+const priceAnimations = [];
 const priceQuery = document.querySelector('#price-query');
 const priceCategory = document.querySelector('#price-category');
 const priceGroups = Array.from(document.querySelectorAll('[data-price-group]'));
@@ -197,6 +198,7 @@ function highlightPrice(item, terms) {
 }
 
 function filterPrice() {
+  priceAnimations.splice(0).forEach(animation => animation.cancel());
   const terms = normalize(priceQuery.value).split(' ').filter(Boolean)
     .map(term => queryAliases.get(term) ?? term);
   const candidates = priceIndex.filter(item =>
@@ -253,13 +255,31 @@ filterPrice();
 priceQuery.addEventListener('input', resetPricePreview);
 priceCategory.addEventListener('change', resetPricePreview);
 priceMore.addEventListener('click', () => {
+  const reveal = !priceExpanded && !reduceMotion.matches;
   const previousRows = new Set(priceIndex.filter(item => !item.row.hidden));
+  const previousHeights = reveal ? priceGroups.map(group => group.getBoundingClientRect().height) : [];
   priceExpanded = !priceExpanded;
   filterPrice();
   if (priceExpanded) {
-    const firstAdded = priceIndex.find(item => !item.row.hidden && !previousRows.has(item));
-    firstAdded.row.tabIndex = -1;
-    firstAdded.row.focus();
+    const added = priceIndex.filter(item => !item.row.hidden && !previousRows.has(item));
+    if (reveal) {
+      const timing = { duration: 560, easing: 'cubic-bezier(.22,.61,.36,1)' };
+      priceGroups.forEach((group, index) => {
+        const to = group.getBoundingClientRect().height;
+        if (to <= previousHeights[index]) return;
+        priceAnimations.push(group.animate([
+          { height: previousHeights[index] + 'px', overflow: 'clip' },
+          { height: to + 'px', overflow: 'clip' }
+        ], timing));
+      });
+      added.forEach(({ row }) => {
+        priceAnimations.push(row.animate([{ opacity: 0 }, { opacity: 1 }], timing));
+      });
+    }
+    const firstAdded = added[0].row;
+    firstAdded.tabIndex = -1;
+    firstAdded.focus({ preventScroll: true });
+    firstAdded.scrollIntoView({ behavior: reveal ? 'smooth' : 'instant', block: 'nearest' });
   } else {
     priceQuery.focus({ preventScroll: true });
     document.querySelector('#choose').scrollIntoView({ behavior: 'instant' });
