@@ -355,18 +355,17 @@ h2 { font-size: clamp(2.05rem, 4.3vw, 4.4rem); }
 }
 .price-note,.price-empty { margin-top: 12px; color: var(--brown); font-size: .85rem; }
 .price-note a { color: var(--accent); font-weight: 650; }
-.visit-section { background: linear-gradient(#f9eeeb, var(--paper)); }
+.visit-section {
+  overflow: clip;
+  background:
+    radial-gradient(ellipse 52% 52% at 64% 53%, #ead0ce8c, #f3ded84d 49%, transparent 100%),
+    radial-gradient(ellipse 48% 51% at 34% 47%, #fff4e7c4, #f7e8d854 53%, transparent 100%),
+    linear-gradient(#f9eeeb, var(--paper) 84%);
+}
 .visit {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
   padding: clamp(48px, 8vw, 110px) clamp(16px, 4vw, 52px);
-  border: 1px solid #c3918d44;
-  border-radius: clamp(18px, 3vw, 34px);
-  background:
-    radial-gradient(ellipse at 49% 35%, #fffaf3 0%, #fff7ef70 39%, transparent 73%),
-    linear-gradient(132deg, #f8eee4, #f6e9e4 60%, #efdcd9);
-  box-shadow: inset 0 0 48px #fffaf34d, inset 0 1px #fffaf5;
   color: var(--ink);
   text-align: center;
 }
@@ -385,7 +384,8 @@ h2 { font-size: clamp(2.05rem, 4.3vw, 4.4rem); }
   top: -25%;
   left: -8%;
   transform: rotate(-22deg);
-  border-bottom-color: #bf8e824f;
+  border-bottom-color: #bf8e823b;
+  mask-image: linear-gradient(115deg, transparent 12%, black 39%, black 58%, transparent 87%);
   box-shadow: 0 8px 0 -7px #fffaf2da, 0 14px 24px #c48f800e;
 }
 .visit::after {
@@ -393,6 +393,7 @@ h2 { font-size: clamp(2.05rem, 4.3vw, 4.4rem); }
   bottom: -33%;
   transform: rotate(-30deg);
   border-top-color: #fffaf3;
+  mask-image: linear-gradient(120deg, transparent 8%, black 36%, black 55%, transparent 82%);
   box-shadow: 0 -10px 0 -9px #bc8d8036;
   background: radial-gradient(ellipse at 49% 4%, #fffaf392, transparent 56%);
 }
