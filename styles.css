@@ -445,6 +445,12 @@ h2 { font-size: clamp(2.05rem, 4.3vw, 4.4rem); }
 .visit p { max-width: 44ch; margin: 14px auto 0; color: var(--brown); }
 .visit-actions { justify-content: center; gap: 8px 18px; margin-top: clamp(19px, 3vw, 28px); }
 .visit-actions .button { min-height: 48px; padding-inline: 20px; }
+.visit-actions .button:hover {
+  background: color-mix(in srgb, var(--accent) 94%, #fff);
+  border-color: transparent;
+  transform: none;
+  box-shadow: none;
+}
 .visit .phone-link {
   display: inline-flex;
   align-items: center;
@@ -454,9 +460,9 @@ h2 { font-size: clamp(2.05rem, 4.3vw, 4.4rem); }
   color: var(--brown);
   text-decoration: underline;
   text-underline-offset: .24em;
-  transition: color .22s;
+  transition: text-decoration-color .22s;
 }
-.visit .phone-link:hover { color: var(--accent); }
+.visit .phone-link:hover { text-decoration-color: #a16b72; }
 .studio-intro img { height: clamp(210px,26vw,335px); object-fit: cover; border-radius: 14px; }
 .studio-intro { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(18px,5vw,68px); }
 .studio-intro p { margin-top: 12px; max-width: 36ch; color: var(--brown); }
