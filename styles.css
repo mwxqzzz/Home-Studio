@@ -357,13 +357,77 @@ h2 { font-size: clamp(2.05rem, 4.3vw, 4.4rem); }
 .price-note a { color: var(--accent); font-weight: 650; }
 .visit-section { background: linear-gradient(#f9eeeb, var(--paper)); }
 .visit {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding: clamp(48px, 8vw, 110px) clamp(16px, 4vw, 52px);
+  border: 1px solid #c3918d44;
   border-radius: clamp(18px, 3vw, 34px);
   background:
-    radial-gradient(ellipse at 48% 19%, #fff9f1c9, transparent 67%),
-    linear-gradient(132deg, #f8eee4, #f5e5e1 60%, #efd7d6);
+    radial-gradient(ellipse at 49% 35%, #fffaf3 0%, #fff7ef70 39%, transparent 73%),
+    linear-gradient(132deg, #f8eee4, #f6e9e4 60%, #efdcd9);
+  box-shadow: inset 0 0 48px #fffaf34d, inset 0 1px #fffaf5;
   color: var(--ink);
   text-align: center;
+}
+.visit::before,
+.visit::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: clamp(165px, 36%, 480px);
+  aspect-ratio: 1.8;
+  border: 1px solid #bd8c8140;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.visit::before {
+  top: -25%;
+  left: -8%;
+  transform: rotate(-22deg);
+  border-bottom-color: #bf8e824f;
+  box-shadow: 0 8px 0 -7px #fffaf2da, 0 14px 24px #c48f800e;
+}
+.visit::after {
+  right: -13%;
+  bottom: -33%;
+  transform: rotate(-30deg);
+  border-top-color: #fffaf3;
+  box-shadow: 0 -10px 0 -9px #bc8d8036;
+  background: radial-gradient(ellipse at 49% 4%, #fffaf392, transparent 56%);
+}
+.visit-detail {
+  position: absolute;
+  z-index: -1;
+  top: clamp(16px, 4vw, 42px);
+  right: clamp(15px, 5vw, 66px);
+  width: 42px;
+  height: 28px;
+  background: radial-gradient(circle, #ba8b76 1px, transparent 1.6px) 0 0 / 14px 14px;
+  opacity: .54;
+  pointer-events: none;
+}
+.visit-detail::after {
+  content: "";
+  position: absolute;
+  top: 30px;
+  right: 37px;
+  width: 15px;
+  height: 9px;
+  transform: rotate(-29deg);
+  border: 1px solid #b78270;
+  border-radius: 75% 0 75% 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .visit:has(.visit-copy.is-visible)::after { animation: visit-glow-in 2.4s ease-out both; }
+}
+@keyframes visit-glow-in {
+  from { opacity: .45; transform: translate(8px, 4px) rotate(-27deg); }
+}
+@media (max-width: 690px) {
+  .visit::before { top: -18%; left: -13%; }
+  .visit::after { right: -16%; bottom: -14%; }
+  .visit-detail { transform: scale(.78); transform-origin: top right; opacity: .38; }
 }
 .visit .visit-brand {
   margin: 0 auto 13px;
