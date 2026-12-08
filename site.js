@@ -142,7 +142,8 @@ const priceMore = document.querySelector('#price-more');
 let priceExpanded = false;
 const priceAnimations = [];
 const priceQuery = document.querySelector('#price-query');
-const priceCategory = document.querySelector('#price-category');
+const priceFilters = document.querySelectorAll('[data-price-filter]');
+let priceCategory = 'all';
 const priceGroups = Array.from(document.querySelectorAll('[data-price-group]'));
 const priceEmpty = document.querySelector('.price-empty');
 
@@ -157,10 +158,9 @@ const priceRows = priceGroups.map(group => ({
   subgroups: Array.from(group.querySelectorAll('.price-sub'), subgroup => ({
     subgroup,
     rows: Array.from(subgroup.querySelectorAll('li'), row => {
-      const label = row.querySelector('span');
-      const name = label.textContent;
-      const terms = normalize(name + ' ' + subgroup.querySelector('h3').textContent);
-      return { row, label, name, terms: terms.split(' ') };
+      const fields = Array.from(row.querySelectorAll('.price-name, .price-description'), element => ({ element, text: element.textContent }));
+      const terms = normalize(fields.map(field => field.text).join(' ') + ' ' + subgroup.querySelector('h3').textContent);
+      return { row, fields, terms: terms.split(' ') };
     })
   }))
 }));
@@ -186,9 +186,9 @@ function oneEditAway(needle, word) {
     (a[0] === b[1] && a[1] === b[0] && a.slice(2) === b.slice(2));
 }
 
-function highlightPrice(item, terms) {
-  const parts = item.name.split(/([a-zа-яё0-9]+)/gi);
-  item.label.replaceChildren(...parts.map(part => {
+function highlightPrice({ element, text }, terms) {
+  const parts = text.split(/([a-zа-яё0-9]+)/gi);
+  element.replaceChildren(...parts.map(part => {
     const token = normalize(part);
     if (!token || !terms.some(term => token.startsWith(term))) return part;
     const mark = document.createElement('mark');
@@ -202,7 +202,7 @@ function filterPrice() {
   const terms = normalize(priceQuery.value).split(' ').filter(Boolean)
     .map(term => queryAliases.get(term) ?? term);
   const candidates = priceIndex.filter(item =>
-    priceCategory.value === 'all' || item.category === priceCategory.value
+    priceCategory === 'all' || item.category === priceCategory
   );
   const matches = candidates.filter(item =>
     terms.every(term => item.terms.some(token => token.startsWith(term)))
@@ -211,7 +211,7 @@ function filterPrice() {
   const results = suggested ? candidates.filter(item =>
     terms.every(term => item.terms.some(token => token.startsWith(term) || oneEditAway(term, token)))
   ) : matches;
-  const showByCategory = !terms.length && priceCategory.value === 'all';
+  const showByCategory = !terms.length && priceCategory === 'all';
   document.querySelector('#price-results').classList.toggle('price-overview', showByCategory);
   let shown = results;
   if (!priceExpanded) {
@@ -224,7 +224,7 @@ function filterPrice() {
     subgroups.forEach(({ subgroup, rows }) => {
       rows.forEach(item => {
         item.row.hidden = !visible.has(item.row);
-        if (!item.row.hidden) highlightPrice(item, terms);
+        if (!item.row.hidden) item.fields.forEach(field => highlightPrice(field, terms));
       });
       subgroup.hidden = rows.every(item => item.row.hidden);
     });
@@ -253,7 +253,12 @@ priceClear.addEventListener('click', () => {
 });
 filterPrice();
 priceQuery.addEventListener('input', resetPricePreview);
-priceCategory.addEventListener('change', resetPricePreview);
+function selectPriceCategory(category) {
+  priceCategory = category;
+  priceFilters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.priceFilter === category)));
+  resetPricePreview();
+}
+priceFilters.forEach(button => button.addEventListener('click', () => selectPriceCategory(button.dataset.priceFilter)));
 priceMore.addEventListener('click', () => {
   const reveal = !priceExpanded && !reduceMotion.matches;
   const previousRows = new Set(priceIndex.filter(item => !item.row.hidden));
@@ -288,8 +293,7 @@ priceMore.addEventListener('click', () => {
 document.querySelectorAll('[data-price-link]').forEach(link => {
   link.addEventListener('click', () => {
     priceQuery.value = '';
-    priceCategory.value = link.dataset.priceLink;
-    resetPricePreview();
+    selectPriceCategory(link.dataset.priceLink);
   });
 });
 
