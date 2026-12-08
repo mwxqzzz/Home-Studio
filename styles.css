@@ -460,8 +460,14 @@ h2 { font-size: clamp(2.05rem, 4.3vw, 4.4rem); }
 @keyframes logo-jar { from { opacity: 0; transform: translate(17px, 12px); } 73% { opacity: 1; transform: translate(-1px,0); } to { transform: none; } }
 @keyframes logo-pump { 0%,100% { transform: none; } 37%,56% { transform: translateY(5px); } }
 @keyframes logo-drop-in { 0%,100% { opacity: 0; } 9%,79% { opacity: 1; } }
-.price-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-.price-pdf span { margin-left: 8px; }
+.price-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 16px; }
+.price-pdf { display: inline-flex; align-items: center; min-height: 44px; gap: 4px; color: var(--brown); font-size: .85rem; text-decoration: underline; text-underline-offset: .2em; }
+.price-pdf:hover { color: var(--accent); }
+@media (max-width: 400px) {
+  .price-actions { flex-wrap: nowrap; column-gap: 8px; }
+  .price-actions .button { min-width: 0; padding-inline: 9px; font-size: .81rem; white-space: normal; }
+  .price-pdf { flex: none; font-size: .8rem; white-space: nowrap; }
+}
 .price-search { position: relative; }
 .price-search input { padding-right: 44px; }
 .price-search input::-webkit-search-cancel-button { display: none; }
