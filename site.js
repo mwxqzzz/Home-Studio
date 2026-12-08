@@ -210,6 +210,7 @@ function filterPrice() {
     terms.every(term => item.terms.some(token => token.startsWith(term) || oneEditAway(term, token)))
   ) : matches;
   const showByCategory = !terms.length && priceCategory.value === 'all';
+  document.querySelector('#price-results').classList.toggle('price-overview', showByCategory);
   let shown = results;
   if (!priceExpanded) {
     shown = showByCategory

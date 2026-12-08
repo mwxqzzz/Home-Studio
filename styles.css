@@ -258,11 +258,10 @@ h2 { font-size: clamp(2.05rem, 4.3vw, 4.4rem); }
 .price-filters label { display: block; font-size: .85rem; margin-bottom: 5px; }
 .price-filters input,.price-filters select { width: 100%; min-width: 0; min-height: 45px; font: inherit; color: var(--ink); border: 1px solid #bda5a2; border-radius: 9px; background: #fffefd; padding: 8px 11px; }
 .price-results { margin-top: 14px; }
-@media (min-width: 691px) {
-  .price-results:has(.price-group:not([hidden]) ~ .price-group:not([hidden])) { columns: 2; column-gap: 12px; }
+@media (min-width: 960px) {
+  .price-results.price-overview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
 }
 .price-group {
-  break-inside: avoid;
   margin-bottom: 12px;
   min-width: 0;
   padding: 12px clamp(10px, 2vw, 18px);
