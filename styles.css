@@ -257,20 +257,19 @@ h2 { font-size: clamp(2.05rem, 4.3vw, 4.4rem); }
 .price-filters { display: grid; grid-template-columns: 1.2fr 1fr; gap: 13px; }
 .price-filters label { display: block; font-size: .85rem; margin-bottom: 5px; }
 .price-filters input,.price-filters select { width: 100%; min-width: 0; min-height: 45px; font: inherit; color: var(--ink); border: 1px solid #bda5a2; border-radius: 9px; background: #fffefd; padding: 8px 11px; }
-.price-results {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 14px;
+.price-results { margin-top: 14px; }
+@media (min-width: 691px) {
+  .price-results:has(.price-group:not([hidden]) ~ .price-group:not([hidden])) { columns: 2; column-gap: 12px; }
 }
 .price-group {
+  break-inside: avoid;
+  margin-bottom: 12px;
   min-width: 0;
   padding: 12px clamp(10px, 2vw, 18px);
   border: 1px solid var(--line);
   border-radius: 12px;
   background: #fffaf8;
 }
-.price-group:not([hidden]):nth-child(1 of :not([hidden])):nth-last-child(1 of :not([hidden])) { grid-column: 1 / -1; }
 .price-sub h3 { font-size: 1.36rem; }
 .price-sub:not([hidden]) ~ .price-sub { margin-top: 16px; }
 .price-sub ul { margin: 6px 0 0; padding: 0; list-style: none; }
@@ -352,7 +351,7 @@ h2 { font-size: clamp(2.05rem, 4.3vw, 4.4rem); }
   .hero-actions { margin-top: 14px; }
   .hero-actions .button { padding-inline: 11px; font-size: .81rem; }
   .visit,.studio-intro,.contact,.faq { grid-template-columns: 1fr; }
-  .price-filters,.price-results { grid-template-columns: 1fr; }
+  .price-filters { grid-template-columns: 1fr; }
   .person { padding: 10px; }
   .person-lead { gap: 6px; align-items: flex-start; }
   .person p { font-size: .75rem; }
