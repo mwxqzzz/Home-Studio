@@ -143,6 +143,7 @@ let priceExpanded = false;
 const priceAnimations = [];
 const priceQuery = document.querySelector('#price-query');
 const priceFilters = document.querySelectorAll('[data-price-filter]');
+const priceIndicator = document.querySelector('.price-indicator');
 let priceCategory = 'all';
 const priceGroups = Array.from(document.querySelectorAll('[data-price-group]'));
 const priceEmpty = document.querySelector('.price-empty');
@@ -211,10 +212,11 @@ function filterPrice() {
   const results = suggested ? candidates.filter(item =>
     terms.every(term => item.terms.some(token => token.startsWith(term) || oneEditAway(term, token)))
   ) : matches;
-  const showByCategory = !terms.length && priceCategory === 'all';
+  const allCategories = priceCategory === 'all';
+  const showByCategory = !terms.length && allCategories;
   document.querySelector('#price-results').classList.toggle('price-overview', showByCategory);
   let shown = results;
-  if (!priceExpanded) {
+  if (allCategories && !priceExpanded) {
     shown = showByCategory
       ? priceGroups.flatMap(group => results.filter(item => item.category === group.dataset.priceGroup).slice(0, 2))
       : results.slice(0, 8);
@@ -236,7 +238,7 @@ function filterPrice() {
   priceCount.textContent = count
     ? countLabel + ': ' + (limited ? shown.length + ' из ' + count : count)
     : 'Услуги не найдены';
-  priceMore.hidden = !limited && !priceExpanded;
+  priceMore.hidden = !allCategories || (!limited && !priceExpanded);
   priceMore.setAttribute('aria-expanded', String(priceExpanded));
   priceMore.textContent = priceExpanded ? 'Свернуть список' : 'Показать все услуги (' + count + ')';
   priceEmpty.hidden = count > 0;
@@ -253,12 +255,34 @@ priceClear.addEventListener('click', () => {
 });
 filterPrice();
 priceQuery.addEventListener('input', resetPricePreview);
+function positionPriceIndicator() {
+  const active = Array.from(priceFilters).find(button => button.dataset.priceFilter === priceCategory);
+  priceIndicator.style.setProperty('--pill-x', active.offsetLeft + 'px');
+  priceIndicator.style.setProperty('--pill-y', active.offsetTop + 'px');
+  priceIndicator.style.setProperty('--pill-width', active.offsetWidth + 'px');
+  priceIndicator.style.setProperty('--pill-height', active.offsetHeight + 'px');
+  priceIndicator.parentElement.classList.add('has-indicator');
+}
 function selectPriceCategory(category) {
   priceCategory = category;
   priceFilters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.priceFilter === category)));
+  positionPriceIndicator();
   resetPricePreview();
 }
-priceFilters.forEach(button => button.addEventListener('click', () => selectPriceCategory(button.dataset.priceFilter)));
+positionPriceIndicator();
+if ('ResizeObserver' in window) {
+  const priceFilterResize = new ResizeObserver(positionPriceIndicator);
+  priceFilters.forEach(button => priceFilterResize.observe(button));
+  priceFilterResize.observe(priceIndicator.parentElement);
+}
+priceFilters.forEach(button => {
+  button.addEventListener('click', () => {
+    selectPriceCategory(button.dataset.priceFilter);
+    if (reduceMotion.matches || button.classList.contains('price-icon-play')) return;
+    button.classList.add('price-icon-play');
+    setTimeout(() => button.classList.remove('price-icon-play'), 620);
+  });
+});
 priceMore.addEventListener('click', () => {
   const reveal = !priceExpanded && !reduceMotion.matches;
   const previousRows = new Set(priceIndex.filter(item => !item.row.hidden));
