@@ -1,5 +1,143 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Home Studio - макет сайта</title><style>
-:root{--ink:#3b2a20;--brown:#7b5e4a;--paper:#faf7f0;--cream:#f2e7d5;--sand:#d1b89a;--block:#dfd1c1}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px Arial,sans-serif}a{color:inherit}img{max-width:100%;display:block}.notice{padding:10px 16px;text-align:center;background:var(--ink);color:var(--paper);font-size:12px;letter-spacing:.05em}.wrap{width:min(1280px,calc(100% - 64px));margin:auto}.nav{min-height:90px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Georgia,serif;font-size:19px}.brand img{width:72px;height:48px;object-fit:contain}.navlinks{display:flex;gap:26px;align-items:center}.navlinks a{text-decoration:none;font-size:13px}.btn{display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:0 24px;border-radius:12px;background:var(--ink);color:var(--paper);text-decoration:none;font-size:13px;transition:background .25s,transform .25s}.btn:hover{background:var(--brown);transform:translateY(-2px)}.hero{display:grid;grid-template-columns:1fr 1fr;min-height:570px;background:var(--cream);border-radius:24px;overflow:hidden}.hero-copy{padding:80px 9%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--brown)}h1,h2,h3,p{margin:0}h1{font-weight:500;font-size:clamp(46px,5.3vw,78px);line-height:1.02;letter-spacing:-.055em;text-transform:uppercase;margin:22px 0}h1 em,h2 em{font-family:Georgia,serif;color:var(--brown);font-weight:400;text-transform:none}.hero-copy p{margin-bottom:30px;line-height:1.5}.placeholder{display:flex;justify-content:center;align-items:center;text-align:center;border-radius:18px;background:var(--block);color:#806c5c;min-height:200px;font-size:12px;letter-spacing:.07em;text-transform:uppercase}.hero-image{margin:20px;min-height:450px;background:#d5c2b0}.section{padding:100px 0}.section h2{font-size:clamp(36px,4vw,58px);font-weight:500;letter-spacing:-.045em;line-height:1.05;text-transform:uppercase}.head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:36px}.sub{color:var(--brown);font-size:14px;line-height:1.5;max-width:300px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.service .placeholder{height:270px}.service h3{font-family:Georgia,serif;font-weight:400;font-size:25px;margin-top:17px}.service small{display:block;margin-top:6px;color:var(--brown);font-size:14px}.feature{background:var(--cream);border-radius:24px;padding:70px}.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.feature-grid .placeholder{height:300px;background:#c9b6a5}.feature .head{margin-bottom:36px}.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.split .placeholder{height:430px}.split-copy p{color:var(--brown);margin:24px 0 30px;line-height:1.5}.teamgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.teamgrid .placeholder{height:310px}.teamgrid p{margin-top:14px;color:var(--brown);font-size:14px}.ending{background:var(--ink);color:var(--paper);border-radius:24px;padding:72px;display:flex;align-items:center;justify-content:space-between;gap:30px}.ending h2 em{color:var(--sand)}.ending p{margin-top:18px;line-height:1.6}.ending .btn{background:var(--paper);color:var(--ink)}footer{padding:40px 0;color:var(--brown);font-size:13px}footer .wrap{display:flex;justify-content:space-between;gap:20px}footer a{text-underline-offset:4px}.reveal{opacity:0;transform:translateY(25px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}@media(max-width:760px){.wrap{width:calc(100% - 32px)}.nav{min-height:76px}.brand img{width:56px}.brand span{display:none}.navlinks{gap:15px}.navlinks a:not(.btn){display:none}.navlinks .btn{padding:0 17px}.hero{display:flex;flex-direction:column}.hero-copy{padding:55px 25px 35px}.hero h1{font-size:clamp(40px,10vw,56px)}.hero-image{margin:0 16px 16px;min-height:280px}.section{padding:70px 0}.head{display:block}.head .sub{margin-top:16px}.grid{grid-template-columns:1fr;gap:28px}.service .placeholder{height:230px}.feature{padding:35px 20px}.feature-grid{grid-template-columns:1fr 1fr}.feature-grid .placeholder{height:180px}.split{grid-template-columns:1fr;gap:28px}.split .placeholder{height:280px}.teamgrid{grid-template-columns:1fr 1fr}.teamgrid .placeholder{height:200px}.ending{padding:38px 24px;display:block}.ending .btn{margin-top:25px}footer .wrap{display:block}footer span{display:block;margin-top:12px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
-.quiz{background:var(--ink);color:var(--paper);padding:60px;border-radius:24px}.quiz h2 em{color:var(--sand)}.quiz p{margin-top:16px;color:var(--cream)}.options{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0}.option{background:transparent;border:1px solid var(--sand);color:var(--paper);border-radius:12px;padding:13px 18px;cursor:pointer;font:inherit}.option[aria-pressed="true"]{background:var(--paper);color:var(--ink)}.quiz .btn{background:var(--paper);color:var(--ink)}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.step{background:var(--cream);border-radius:18px;padding:25px}.step strong{display:block;color:var(--brown);font:28px Georgia,serif;margin-bottom:14px}.step p{font-size:15px;line-height:1.5}.compact{padding-top:35px;padding-bottom:35px}.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.faq-grid a,.faq-grid details{display:block;background:var(--cream);padding:20px;border-radius:16px;text-decoration:none}.faq-grid summary{cursor:pointer}.faq-grid p{margin-top:12px;line-height:1.5}.map-placeholder{margin-top:24px;min-height:140px;background:#d1b89a;color:#3b2a20}.contact-copy{min-width:40%}.calculator-preview{max-width:520px;margin:20px 0}.calculator-preview label,.calculator-preview small{display:block;color:var(--cream);font-size:13px}.calculator-preview select{width:100%;margin:10px 0 18px;border:1px solid var(--sand);border-radius:12px;padding:14px;background:transparent;color:var(--paper);font:inherit}.calculator-preview option{color:var(--ink)}.calculator-result{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--brown);padding:18px 0}.calculator-result strong{white-space:nowrap;font-size:20px}h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}a{text-decoration:none}.btn{white-space:nowrap}@media(max-width:760px){.quiz{padding:36px 24px}.steps{grid-template-columns:1fr}.faq-grid{grid-template-columns:1fr}}.gift-card{background:var(--cream);border-radius:24px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}.gift-card p{margin-top:18px;color:var(--brown);line-height:1.5}.gift-sample{min-height:220px;border:1px solid var(--brown);border-radius:18px;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;color:var(--brown);font:italic 30px Georgia,serif}.gift-note{font-size:13px}@media(max-width:760px){.gift-card{padding:32px 24px;grid-template-columns:1fr}.gift-sample{min-height:160px}}.gift-section{background:var(--cream);border-radius:24px;padding:60px}.gift-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.gift-item{background:var(--paper);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:16px}.gift-art{min-height:200px;border-radius:14px;background:#d1b89a;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ink);font:italic 25px Georgia,serif}.gift-item h3{font:24px Georgia,serif}.gift-item p,.gift-caption{font-size:14px;color:var(--brown);line-height:1.5}.gift-item button{align-self:flex-start;cursor:pointer;border:0;font:inherit;font-size:13px}.gift-message{margin-top:22px;color:var(--ink);font-size:14px}.gift-caption{margin-bottom:28px}@media(max-width:760px){.gift-section{padding:35px 20px}.gift-cards{grid-template-columns:1fr}.gift-art{min-height:150px}}</style></head><body><div class="notice">МАКЕТ ДЛЯ СОГЛАСОВАНИЯ - будущие фото и оформление показаны условно</div><header><div class="wrap nav"><a class="brand" href="#top"><img src="logo.png" alt="Home Studio"><span>Home Studio</span></a><nav class="navlinks" aria-label="Навигация"><a href="#services">Услуги</a><a href="#works">Работы</a><a href="#team">Мастера</a><a href="#certificate">Сертификаты</a><a href="#contacts">Контакты</a><a class="btn" href="https://dikidi.ru/1066158" target="_blank" rel="noopener">Онлайн-запись</a></nav></div></header><main id="top"><div class="wrap"><div class="hero"><div class="hero-copy reveal"><div class="eyebrow">Студия красоты - Минск</div><h1>Студия красоты <em>в Минске</em></h1><p>Стрижки, маникюр и оформление бровей</p><a class="btn" href="https://dikidi.ru/1066158" target="_blank" rel="noopener">Записаться онлайн</a></div><div class="placeholder hero-image reveal">Место для главного фото</div></div></div><section id="works" class="section"><div class="wrap feature reveal"><div class="head"><h2>Наши <em>работы</em></h2><p class="sub">Здесь будут фотографии работ мастеров</p></div><div class="feature-grid"><div class="placeholder">Работа 1</div><div class="placeholder">Работа 2</div><div class="placeholder">Работа 3</div><div class="placeholder">Работа 4</div></div></div></section><section id="services" class="section"><div class="wrap"><div class="head reveal"><h2>Услуги <em>студии</em></h2><p class="sub">Основные направления Home Studio</p></div><div class="grid"><article class="service reveal"><div class="placeholder">Фото услуги</div><h3>Волосы</h3><small>Стрижки, окрашивание, уход</small></article><article class="service reveal"><div class="placeholder">Фото услуги</div><h3>Маникюр и педикюр</h3><small>Уход и оформление ногтей</small></article><article class="service reveal"><div class="placeholder">Фото услуги</div><h3>Брови и ресницы</h3><small>Коррекция и окрашивание</small></article></div></div></section><section class="section compact" id="choose"><div class="wrap quiz reveal"><h2>Онлайн-калькулятор <em>стоимости</em></h2><p>Пример блока: выберите направление и услугу</p><div class="options" role="group" aria-label="Направление услуги"><button class="option" type="button" aria-pressed="false">Волосы</button><button class="option" type="button" aria-pressed="false">Маникюр и педикюр</button><button class="option" type="button" aria-pressed="false">Брови и ресницы</button></div><p id="selection" aria-live="polite">Выберите направление</p><div class="calculator-preview"><label for="service-preview">Услуга</label><select id="service-preview" disabled><option>Сначала выберите направление</option></select><div class="calculator-result"><span>Ориентировочная стоимость</span><strong id="price-preview">- BYN</strong></div><small>Демонстрация макета - расчёт и цены будут настроены после согласования</small></div><p><a class="btn" href="https://dikidi.ru/1066158" target="_blank" rel="noopener">Открыть запись</a></p></div></section><section class="section compact"><div class="wrap"><div class="head reveal"><h2>Как проходит <em>запись</em></h2></div><div class="steps"><div class="step reveal"><strong>01</strong><p>Откройте DIKIDI</p></div><div class="step reveal"><strong>02</strong><p>Выберите услугу и мастера</p></div><div class="step reveal"><strong>03</strong><p>Выберите время и запишитесь</p></div></div></div></section><section class="section"><div class="wrap split"><div class="placeholder reveal">Фото интерьера</div><div class="split-copy reveal"><h2>Пространство <em>Home Studio</em></h2><p>Место для краткого рассказа о студии</p><a class="btn" href="https://yandex.ru/maps/org/161686641314" target="_blank" rel="noopener">Посмотреть на карте</a></div></div></section><section class="section compact" id="certificate"><div class="wrap gift-section reveal"><div class="head"><h2>Подарочные <em>сертификаты</em></h2><p class="sub">Пример будущего раздела</p></div><p class="gift-caption">Варианты показаны для согласования. Условия и оплата уточняются</p><div class="gift-cards"><article class="gift-item"><div class="gift-art">Home Studio<br>сертификат</div><h3>На сумму</h3><p>Пример сертификата</p><button class="btn gift-button" type="button">Оформить</button></article><article class="gift-item"><div class="gift-art">Home Studio<br>сертификат</div><h3>На услугу</h3><p>Пример сертификата</p><button class="btn gift-button" type="button">Оформить</button></article><article class="gift-item"><div class="gift-art">Home Studio<br>сертификат</div><h3>Подарочная карта</h3><p>Пример сертификата</p><button class="btn gift-button" type="button">Оформить</button></article></div><p id="gift-message" class="gift-message" role="status" hidden>Это макет: оформление и онлайн-оплата пока не подключены</p></div></section><section class="section" id="team"><div class="wrap"><div class="head reveal"><h2>Наши <em>мастера</em></h2><p class="sub">Место для фотографий и имён специалистов</p></div><div class="teamgrid"><div class="reveal"><div class="placeholder">Фото мастера</div><p>Мастер</p></div><div class="reveal"><div class="placeholder">Фото мастера</div><p>Мастер</p></div><div class="reveal"><div class="placeholder">Фото мастера</div><p>Мастер</p></div><div class="reveal"><div class="placeholder">Фото мастера</div><p>Мастер</p></div></div></div></section><section class="section"><div class="wrap"><div class="head reveal"><h2>Отзывы <em>о студии</em></h2></div><div class="faq-grid reveal"><a href="https://dikidi.ru/ru/profile/studiya_krasotyhomestudio_1066158/reviews/" target="_blank" rel="noopener">Отзывы на DIKIDI</a><a href="https://yandex.by/maps/org/home_studio/161686641314/" target="_blank" rel="noopener">Отзывы на Яндекс Картах</a></div></div></section><section class="section compact"><div class="wrap"><div class="head reveal"><h2>Вопросы <em>и ответы</em></h2></div><div class="faq-grid reveal"><details><summary>Где посмотреть услуги и цены?</summary><p>Полный список доступен на странице записи DIKIDI</p></details><details><summary>Как записаться на приём?</summary><p>Откройте DIKIDI и выберите услугу и удобное время</p></details></div></div></section><section class="section" id="contacts"><div class="wrap ending reveal"><div><h2>До встречи <em>в Home Studio</em></h2><p>Минск, ул. Полевая, 10<br>+375 44 793-67-62</p><a href="https://yandex.ru/maps/org/161686641314" target="_blank" rel="noopener" class="placeholder map-placeholder">Место для карты студии</a></div><a class="btn" href="https://dikidi.ru/1066158" target="_blank" rel="noopener">Записаться онлайн</a></div></section></main><footer><div class="wrap"><div>Home Studio - макет сайта</div><span><a href="https://instagram.com/home_studio2021" target="_blank" rel="noopener">Instagram</a> &nbsp; / &nbsp; <a href="https://yandex.by/maps/org/home_studio/161686641314/" target="_blank" rel="noopener">Яндекс Карты</a></span></div></footer><script>const nodes=document.querySelectorAll('.reveal');if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const o=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');o.unobserve(e.target)}}),{threshold:.08});nodes.forEach(n=>o.observe(n))}else nodes.forEach(n=>n.classList.add('visible'));document.querySelectorAll(".option").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll(".option").forEach(item=>item.setAttribute("aria-pressed","false"));button.setAttribute("aria-pressed","true");document.getElementById("selection").textContent="Выбрано: "+button.textContent;const select=document.getElementById("service-preview");const examples={"Волосы":["Стрижка","Окрашивание","Уход"],"Маникюр и педикюр":["Маникюр","Педикюр"],"Брови и ресницы":["Коррекция бровей","Окрашивание"]};select.replaceChildren(new Option("Выберите услугу", ""),...examples[button.textContent].map(name=>new Option(name,name)));select.disabled=false;document.getElementById("price-preview").textContent="- BYN"}));document.querySelectorAll(".gift-button").forEach(button=>button.addEventListener("click",()=>{document.getElementById("gift-message").hidden=false}));</script></body></html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Home Studio | Студия красоты в Минске</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Home Studio, на главную"><img src="assets/logo.png" width="600" height="300" alt=""><span>Home Studio</span></a>
+      <nav class="desktop-nav" aria-label="Основное меню">
+        <a href="#works">Работы</a>
+        <a href="#services">Услуги</a>
+        <a href="#choose">Цены</a>
+        <a href="#certificate">Сертификаты</a>
+        <a href="#team">Мастера</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="button header-book" href="https://dikidi.ru/1066158">Записаться</a>
+      <button class="icon-button menu-open" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-menu"><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+    </div>
+  </header>
 
+  <dialog class="drawer" id="site-menu" aria-labelledby="menu-title">
+    <div class="drawer-top"><span id="menu-title">Home Studio</span><button class="icon-button dismiss" type="button" aria-label="Закрыть меню" autofocus>×</button></div>
+    <nav aria-label="Разделы сайта">
+      <a href="#works">Работы</a><a href="#services">Услуги</a><a href="#choose">Цены</a><a href="#certificate">Сертификаты</a><a href="#team">Мастера</a><a href="#contacts">Контакты</a>
+    </nav>
+    <a class="button" href="https://dikidi.ru/1066158">Записаться онлайн</a>
+  </dialog>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-content reveal">
+        <p class="label"><span class="number">01</span> СТУДИЯ КРАСОТЫ · МИНСК</p>
+        <h1 id="hero-title">Уход <em>за собой</em><br>в Home Studio</h1>
+        <p>Стрижки и окрашивание, маникюр, педикюр, оформление бровей и ресниц</p>
+        <a class="button" href="https://dikidi.ru/1066158">Записаться онлайн</a>
+      </div>
+      <figure class="hero-photo media reveal"><img src="assets/hero.jpg" alt="Парикмахерский зал Home Studio" fetchpriority="high"><figcaption>HOME STUDIO / МИНСК</figcaption></figure>
+    </section>
+
+    <section class="wrap section" id="works" aria-labelledby="works-title">
+      <div class="section-head reveal"><div><p class="label"><span class="number">02</span> ПОРТФОЛИО</p><h2 id="works-title">Работы <em>мастеров</em></h2></div><p>От формы стрижки до оттенка покрытия</p></div>
+      <div class="gallery stagger">
+        <figure class="media reveal"><img src="assets/hair.jpg" loading="lazy" alt="Окрашивание волос, работа Елены"><figcaption>01 / Окрашивание</figcaption></figure>
+        <figure class="media reveal"><img src="assets/nails.jpg" loading="lazy" alt="Маникюр со светлым покрытием, работа Наталии"><figcaption>02 / Маникюр</figcaption></figure>
+        <figure class="media reveal"><img class="brow-photo" src="assets/brows.jpg" loading="lazy" alt="Брови до и после оформления, работа Ольги"><figcaption>03 / Брови</figcaption></figure>
+        <figure class="media reveal"><img src="assets/work4.jpg" loading="lazy" alt="Работа Ольги Томашевой с волосами"><figcaption>04 / Волосы</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="wrap section" id="services" aria-labelledby="services-title">
+      <div class="section-head reveal"><div><p class="label"><span class="number">03</span> УСЛУГИ</p><h2 id="services-title">Волосы, ногти <em>и брови</em></h2></div></div>
+      <div class="services stagger">
+        <a class="service reveal" href="#choose" data-group-link="hair"><div class="media service-image"><img src="assets/hair.jpg" alt="" loading="lazy"><span class="service-number">01</span></div><h3>Волосы</h3><p>Стрижки, окрашивание, укладки и уход</p><span class="service-cta">Цены на услуги для волос <span aria-hidden="true">↗</span></span></a>
+        <a class="service reveal" href="#choose" data-group-link="nails"><div class="media service-image"><img src="assets/nails.jpg" alt="" loading="lazy"><span class="service-number">02</span></div><h3>Маникюр и педикюр</h3><p>С покрытием и без, а также наращивание</p><span class="service-cta">Цены на уход за ногтями <span aria-hidden="true">↗</span></span></a>
+        <a class="service reveal" href="#choose" data-group-link="brows"><div class="media service-image"><img src="assets/brows.jpg" alt="" loading="lazy"><span class="service-number">03</span></div><h3>Брови и ресницы</h3><p>Оформление, коррекция и окрашивание</p><span class="service-cta">Цены на брови и ресницы <span aria-hidden="true">↗</span></span></a>
+      </div>
+    </section>
+
+    <section class="wrap section" id="choose" aria-labelledby="prices-title">
+      <div class="price-panel reveal">
+        <div>
+          <p class="label"><span class="number">04</span> СТОИМОСТЬ</p>
+          <h2 id="prices-title">Калькулятор <em>стоимости услуг</em></h2>
+          <p>Выберите услуги и получите ориентир по стоимости визита</p>
+          <a class="text-link" href="https://dikidi.ru/1066158">Прайс и запись в DIKIDI <span aria-hidden="true">↗</span></a>
+        </div>
+        <form class="calc" id="calculator">
+          <label for="category">Направление</label>
+          <select id="category" name="category">
+            <option value="hair">Волосы</option><option value="nails">Маникюр и педикюр</option><option value="brows">Брови и ресницы</option>
+          </select>
+          <label for="service-select">Услуга</label>
+          <div class="calc-entry"><select id="service-select" name="service"></select><button class="button light" id="add-service" type="submit" disabled>Добавить</button></div>
+          <ul class="estimate-items" id="estimate-items"></ul>
+          <div class="total"><span>Ориентир</span><output id="estimate" aria-live="polite">Выберите услугу</output></div>
+          <p class="calc-note">Расчёт по прайсу от 7 декабря 2026 г. Актуальную стоимость уточняйте в DIKIDI</p>
+          <noscript><p>Для расчёта включите JavaScript или посмотрите прайс в DIKIDI</p></noscript>
+        </form>
+      </div>
+    </section>
+
+    <section class="wrap section" id="booking" aria-labelledby="booking-title">
+      <div class="section-head reveal"><div><p class="label"><span class="number">05</span> ОНЛАЙН-ЗАПИСЬ</p><h2 id="booking-title">Как записаться <em>на визит</em></h2></div></div>
+      <ol class="steps stagger"><li class="reveal"><span>01</span>Откройте DIKIDI</li><li class="reveal"><span>02</span>Выберите услугу и мастера</li><li class="reveal"><span>03</span>Выберите время и подтвердите запись</li></ol>
+    </section>
+
+    <section class="wrap section split" id="studio" aria-labelledby="studio-title">
+      <figure class="media studio-photo reveal"><img src="assets/interior.jpg" loading="lazy" alt="Зона ожидания в Home Studio"></figure>
+      <div class="split-content reveal"><p class="label"><span class="number">06</span> ПРОСТРАНСТВО</p><h2 id="studio-title">В студии <em>Home Studio</em></h2><p>На Полевой, 10 можно обновить стрижку, сделать маникюр и оформить брови</p><a class="button outline" href="https://yandex.by/maps/org/home_studio/161686641314/">Проложить маршрут</a></div>
+    </section>
+
+    <section class="wrap section" id="certificate" aria-labelledby="gift-title">
+      <div class="gift reveal">
+        <div><p class="label"><span class="number">07</span> ПОДАРОК</p><h2 id="gift-title">Подарочные <em>сертификаты</em></h2><p>Уточните в студии, какие сертификаты доступны и как их получить</p><a class="button outline" href="tel:+375447936762">Узнать о сертификатах</a></div>
+        <div class="gift-art" aria-hidden="true"><div class="gift-paper"><img src="assets/logo.png" alt="" loading="lazy"><span>HOME STUDIO</span><em>Подарочный сертификат</em></div></div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="team" aria-labelledby="team-title">
+      <div class="section-head reveal"><div><p class="label"><span class="number">08</span> КОМАНДА</p><h2 id="team-title">Мастера <em>Home Studio</em></h2></div></div>
+      <div class="team stagger">
+        <article class="person reveal"><div class="media"><img src="assets/elena.jpg" loading="lazy" alt="Елена"></div><h3>Елена</h3><p>Парикмахер-универсал</p></article>
+        <article class="person reveal"><div class="media"><img src="assets/natalia.jpg" loading="lazy" alt="Наталия"></div><h3>Наталия</h3><p>Мастер маникюра и педикюра</p></article>
+        <article class="person reveal"><div class="media"><img src="assets/olga.jpg" loading="lazy" alt="Ольга"></div><h3>Ольга</h3><p>Парикмахер и бровист</p></article>
+        <article class="person reveal"><div class="media"><img src="assets/tomasheva.jpg" loading="lazy" alt="Ольга Томашева"></div><h3>Ольга Томашева</h3><p>Парикмахер</p></article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="reviews" aria-labelledby="reviews-title">
+      <div class="section-head reveal"><div><p class="label"><span class="number">09</span> ОТЗЫВЫ</p><h2 id="reviews-title">Что говорят <em>о студии</em></h2></div></div>
+      <div class="reviews stagger"><a class="review-link reveal" href="https://dikidi.ru/ru/profile/studiya_krasotyhomestudio_1066158/reviews/">Отзывы в DIKIDI <span aria-hidden="true">↗</span></a><a class="review-link reveal" href="https://yandex.by/maps/org/home_studio/161686641314/">Отзывы на Яндекс Картах <span aria-hidden="true">↗</span></a></div>
+    </section>
+
+    <section class="wrap section" id="faq" aria-labelledby="faq-title">
+      <div class="section-head reveal"><div><p class="label"><span class="number">10</span> ПЕРЕД ВИЗИТОМ</p><h2 id="faq-title">Вопросы <em>и ответы</em></h2></div></div>
+      <div class="faq reveal">
+        <details><summary>Где посмотреть цены?</summary><p>На сайте можно прикинуть стоимость визита. Актуальный прайс и доступные услуги смотрите в <a href="https://dikidi.ru/1066158">DIKIDI</a>.</p></details>
+        <details><summary>Можно ли выбрать мастера?</summary><p>При записи в DIKIDI можно посмотреть, кто выполняет нужную услугу, и выбрать свободное время.</p></details>
+        <details><summary>Как узнать о подарочном сертификате?</summary><p>Позвоните в студию по номеру <a href="tel:+375447936762">+375 44 793-67-62</a> и уточните доступные варианты.</p></details>
+      </div>
+    </section>
+
+    <section class="wrap section" id="contacts" aria-labelledby="contacts-title">
+      <div class="contact reveal">
+        <div><p class="label"><span class="number">11</span> КОНТАКТЫ</p><h2 id="contacts-title">До встречи <em>в Home Studio</em></h2><address>Минск, ул. Полевая, 10<br><a href="tel:+375447936762">+375 44 793-67-62</a></address><p class="hours">Пн-сб 10:00-21:00 по расписанию DIKIDI</p><a class="button light" href="https://dikidi.ru/1066158">Записаться онлайн</a></div>
+        <a class="map-card" href="https://yandex.by/maps/org/home_studio/161686641314/"><span class="map-dot" aria-hidden="true"></span><strong>Полевая, 10</strong><span>Открыть Яндекс Карты ↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer"><a class="brand" href="#top"><img src="assets/logo.png" width="600" height="300" alt=""><span>Home Studio</span></a><a href="https://instagram.com/home_studio2021">Instagram</a><a href="privacy.html">Конфиденциальность и условия</a></footer>
+</body>
+</html>
