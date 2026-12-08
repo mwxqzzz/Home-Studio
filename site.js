@@ -1,3 +1,26 @@
+
+const heroLogo = document.querySelector('.hero-logo');
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+if (heroLogo && !motionPreference.matches) {
+  heroLogo.classList.add('logo-preparing');
+  const original = new Image();
+  original.src = heroLogo.querySelector('#brand-original').getAttribute('href');
+  original.decode().then(() => {
+    heroLogo.classList.remove('logo-preparing');
+    if (motionPreference.matches || heroLogo.getBoundingClientRect().bottom <= 0) return;
+    const form = heroLogo.querySelector('.logo-flow animate');
+    const drop = heroLogo.querySelector('.logo-drop animateMotion');
+    if (!form?.beginElement || !drop?.beginElement) return;
+    heroLogo.classList.add('logo-playing');
+    form.beginElement();
+    drop.beginElementAt(2.53);
+    const finish = () => heroLogo.classList.remove('logo-playing');
+    heroLogo.querySelector('.logo-final').addEventListener('animationend', finish, { once: true });
+    // If the user switches motion off mid-sequence, show the original immediately.
+    motionPreference.addEventListener('change', finish, { once: true });
+  }).catch(() => heroLogo.classList.remove('logo-preparing'));
+}
+
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 if ('IntersectionObserver' in window && !reduceMotion.matches) {
   const observer = new IntersectionObserver(entries => {
