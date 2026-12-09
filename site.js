@@ -332,7 +332,13 @@ function selectServiceTab(selected) {
   });
 }
 serviceTabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => selectServiceTab(tab));
+  tab.addEventListener('click', event => {
+    selectServiceTab(tab);
+    if (event.detail && matchMedia('(max-width: 690px)').matches) {
+      const panel = document.getElementById(tab.getAttribute('aria-controls'));
+      panel.scrollIntoView({ behavior: reduceMotion.matches ? 'instant' : 'smooth', block: 'start' });
+    }
+  });
   tab.addEventListener('keydown', event => {
     const nextIndex = {
       ArrowUp: (index + serviceTabs.length - 1) % serviceTabs.length,
@@ -374,7 +380,8 @@ document.querySelectorAll('.inline-gallery').forEach(root => {
   let touchX;
   let touchY;
 
-  const fitPhoto = root.classList.contains('service-gallery');
+  const workGallery = root.closest('.team');
+  const fitPhoto = root.classList.contains('service-gallery') || Boolean(workGallery);
   let latestPhoto;
   let resizeAnimation;
 
@@ -430,6 +437,9 @@ document.querySelectorAll('.inline-gallery').forEach(root => {
     toggle.textContent = opening ? 'Свернуть фотографии' : label;
     panel.inert = !opening;
     if (opening && !stage.firstElementChild) showPhoto();
+    if (opening && workGallery) {
+      root.closest('.person').scrollIntoView({ behavior: reduceMotion.matches ? 'instant' : 'smooth', block: 'start' });
+    }
   });
   controls.addEventListener('click', event => {
     const direction = event.target.closest('[data-photo]')?.dataset.photo;
