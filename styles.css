@@ -75,7 +75,7 @@ dialog::backdrop { background: #38271e91; backdrop-filter: blur(5px); }
 .hero { position: relative; isolation: isolate; overflow: hidden; color: var(--paper); background: var(--ink); }
 .hero-layout { min-height: clamp(470px,48vw,675px); display: grid; align-items: center; }
 .hero-content { max-width: 49rem; padding: 53px 0 61px; }
-.hero-content .label { position: absolute; top: 12px; margin: 0; color: var(--accent); font-size: clamp(.72rem, 1.2vw, 1rem); font-weight: 500; letter-spacing: .23em; }
+.hero-label { position: absolute; z-index: 1; top: clamp(30px, 4.5vw, 78px); left: 50%; translate: -50% 0; white-space: nowrap; margin: 0; color: var(--accent); font-size: clamp(.72rem, 1.2vw, 1rem); font-weight: 500; letter-spacing: .23em; }
 .hero-content h1 em,.contact h2 em,.price-panel h2 em { color: #e7cfae; }
 .hero-content > p:not(.label) { max-width: 33ch; margin-top: 16px; color: var(--cream); }
 .hero-content .button { margin-top: 22px; }
@@ -659,7 +659,7 @@ h2 { font-size: clamp(2.05rem, 4.3vw, 4.4rem); }
   }
   .hero-layout { grid-template-columns: 1fr; grid-template-rows: auto auto auto; min-height: 0; }
   .hero-content { padding: 30px 0 0; }
-  .hero-content .label { top: 4px; }
+  .hero-label { top: 6px; }
   .hero h1 { font-size: clamp(2.42rem, 10vw, 4rem); }
   .hero-content > p:not(.label) { margin-top: 12px; font-size: .94rem; }
   .hero-emblem { min-height: clamp(183px, 49vw, 265px); margin-block: 8px 12px; }
