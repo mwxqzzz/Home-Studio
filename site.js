@@ -529,8 +529,19 @@ async function showStudioPhoto(index) {
 }
 
 studioThumbs.forEach((thumb, index) => thumb.addEventListener('click', () => showStudioPhoto(index)));
+function stepStudioPhoto(offset) {
+  showStudioPhoto((studioPhotoIndex + offset + studioThumbs.length) % studioThumbs.length);
+}
+document.querySelectorAll('[data-studio-step]').forEach(button => {
+  button.addEventListener('click', () => stepStudioPhoto(Number(button.dataset.studioStep)));
+});
+studioView.closest('.studio-gallery').addEventListener('keydown', event => {
+  if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  stepStudioPhoto(event.key === 'ArrowLeft' ? -1 : 1);
+});
 document.querySelector('.studio-next').addEventListener('click', () => {
-  showStudioPhoto((studioPhotoIndex + 1) % studioThumbs.length);
+  stepStudioPhoto(1);
   const bounds = studioView.getBoundingClientRect();
   const header = document.querySelector('.header').getBoundingClientRect();
   if (bounds.top < header.bottom || bounds.bottom > innerHeight) {
