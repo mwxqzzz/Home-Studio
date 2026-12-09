@@ -379,14 +379,16 @@ document.querySelectorAll('.inline-gallery').forEach(root => {
   let resizeAnimation;
 
   function fitStage(image) {
-    const before = stage.getBoundingClientRect().height;
+    const before = stage.getBoundingClientRect();
     resizeAnimation?.cancel();
-    stage.style.setProperty('--service-photo-ratio', image.naturalWidth + ' / ' + image.naturalHeight);
-    const after = stage.getBoundingClientRect().height;
-    if (!reduceMotion.matches && before && Math.abs(before - after) > 1) {
-      resizeAnimation = stage.animate({ height: [before + 'px', after + 'px'] }, {
-        duration: 360, easing: 'cubic-bezier(.22,.72,.24,1)'
-      });
+    stage.style.setProperty('--service-photo-ratio', image.naturalWidth / image.naturalHeight);
+    const after = stage.getBoundingClientRect();
+    if (!reduceMotion.matches && before.height &&
+        (Math.abs(before.height - after.height) > 1 || Math.abs(before.width - after.width) > 1)) {
+      resizeAnimation = stage.animate([
+        { width: before.width + 'px', height: before.height + 'px' },
+        { width: after.width + 'px', height: after.height + 'px' }
+      ], { duration: 360, easing: 'cubic-bezier(.22,.72,.24,1)' });
     }
   }
 

@@ -115,8 +115,22 @@ dialog::backdrop { background: #38271e91; backdrop-filter: blur(5px); }
 .service-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 14px; }
 .service-book { color: var(--accent); padding-block: 10px; }
 .service-book:hover { text-decoration: underline; text-underline-offset: .2em; }
-.service-panel .gallery-stage { display: block; height: auto; aspect-ratio: var(--service-photo-ratio, 1); border-radius: 16px; background: #ede0d7; }
-.service-panel .gallery-stage img { object-fit: cover; animation: service-photo-in .28s ease both; }
+#services { padding-top: clamp(26px, 3vw, 44px); }
+#services > .section-head { margin-bottom: clamp(14px, 1.6vw, 23px); }
+.service-panel .gallery-stage {
+  --service-photo-limit: max(155px, min(43svh, calc(100svh - 392px), 410px));
+  display: block;
+  width: min(100%, calc(var(--service-photo-limit) * var(--service-photo-ratio, 1)));
+  height: auto;
+  aspect-ratio: var(--service-photo-ratio, 1);
+  margin-inline: auto;
+  border-radius: 16px;
+  background: #ede0d7;
+}
+.service-panel .gallery-stage img { object-fit: contain; animation: service-photo-in .28s ease both; }
+@media (max-width: 690px) {
+  .service-panel .gallery-stage { --service-photo-limit: min(43svh, 370px); }
+}
 @keyframes service-photo-in { from { opacity: .55; } }
 .service-gallery .gallery-controls {
   justify-content: center; gap: 8px; margin-top: 9px;
