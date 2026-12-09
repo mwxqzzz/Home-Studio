@@ -461,6 +461,39 @@ document.querySelectorAll('.inline-gallery').forEach(root => {
   }, { passive: true });
 });
 
+const teamTrack = document.querySelector('#team-cards');
+const teamCards = Array.from(teamTrack.children);
+const teamSteps = document.querySelectorAll('[data-team-index]');
+const teamArrows = document.querySelectorAll('[data-team-step]');
+let teamSlide = 0;
+
+function updateTeamSlide() {
+  const left = teamTrack.getBoundingClientRect().left;
+  const distances = teamCards.map(card => Math.abs(card.getBoundingClientRect().left - left));
+  const visibleSlide = distances.indexOf(Math.min(...distances));
+  if (visibleSlide !== teamSlide) {
+    teamCards[teamSlide].querySelector('.gallery-toggle[aria-expanded="true"]')?.click();
+    teamSlide = visibleSlide;
+  }
+  teamSteps.forEach((button, index) => {
+    if (index === teamSlide) button.setAttribute('aria-current', 'true');
+    else button.removeAttribute('aria-current');
+  });
+  teamArrows[0].disabled = teamSlide === 0;
+  teamArrows[1].disabled = teamSlide === teamCards.length - 1;
+}
+
+function scrollToTeamCard(index) {
+  teamTrack.scrollTo({
+    left: teamTrack.scrollLeft + teamCards[index].getBoundingClientRect().left - teamTrack.getBoundingClientRect().left,
+    behavior: reduceMotion.matches ? 'instant' : 'smooth'
+  });
+}
+
+teamTrack.addEventListener('scroll', updateTeamSlide, { passive: true });
+teamSteps.forEach(button => button.addEventListener('click', () => scrollToTeamCard(Number(button.dataset.teamIndex))));
+teamArrows.forEach(button => button.addEventListener('click', () => scrollToTeamCard(teamSlide + Number(button.dataset.teamStep))));
+
 const studioView = document.querySelector('#studio-view');
 const studioThumbs = Array.from(document.querySelectorAll('.studio-thumb'));
 let studioPhotoIndex = 0;
