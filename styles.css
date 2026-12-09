@@ -607,7 +607,7 @@ main img:is([src$="room-1.jpg"], [src$="room-2.jpg"], [src$="room-3.jpg"], [src$
   font-size: clamp(.72rem, 1.2vw, .9rem);
 }
 .studio-count { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.studio-thumbs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(4px, 1vw, 10px); margin-top: 12px; }
+.studio-thumbs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(4px, 1vw, 10px); margin-top: 12px; }
 .studio-thumb {
   min-width: 0;
   min-height: 30px;
