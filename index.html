@@ -7,8 +7,8 @@
   <meta name="referrer" content="no-referrer">
   <title>Home Studio | Студия красоты в Минске</title>
   <link rel="icon" href="assets/logo.png">
-  <link rel="stylesheet" href="styles.css?v=soft-price-light">
-  <script src="site.js?v=service-photos" defer></script>
+  <link rel="stylesheet" href="styles.css?v=studio-gallery">
+  <script src="site.js?v=studio-gallery" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">К содержанию</a>
@@ -208,9 +208,35 @@
         </div>
       </div>
     </section>
-    <section class="wrap section studio" id="studio" aria-labelledby="studio-title">
-      <div class="studio-intro"><img class="reveal" src="assets/gallery/room-2.jpg" alt="Парикмахерский зал Home Studio" loading="lazy"><div class="reveal"><h2 id="studio-title">Загляните <em>в&nbsp;студию</em></h2><p>Парикмахерский зал, зона маникюра и&nbsp;место, где можно подождать своего мастера</p></div></div>
-      <div class="inline-gallery" data-gallery="interior"><button type="button" class="button gallery-toggle" aria-expanded="false" aria-controls="gallery-interior">Смотреть интерьер</button><div class="expand gallery-expand" id="gallery-interior" inert><div><div class="gallery-content"><figure class="gallery-stage"></figure><div class="gallery-controls" hidden><button class="icon-button" type="button" data-photo="-1" aria-label="Предыдущая фотография">←</button><span aria-live="polite"></span><button class="icon-button" type="button" data-photo="1" aria-label="Следующая фотография">→</button></div></div></div></div></div>
+    <section class="section studio" id="studio" aria-labelledby="studio-title">
+      <div class="wrap studio-layout reveal">
+        <div class="studio-gallery" role="group" aria-label="Фотографии интерьера">
+          <figure class="studio-view" id="studio-view">
+            <img class="studio-photo" src="assets/gallery/room-6.jpg" alt="Парикмахерский зал" loading="lazy">
+            <figcaption class="studio-caption" aria-live="polite"><span class="studio-photo-name">Парикмахерский зал</span><span class="studio-count">1 / 7</span></figcaption>
+          </figure>
+          <div class="studio-thumbs" aria-label="Выбрать фотографию" role="group">
+            <button class="studio-thumb" type="button" aria-label="Парикмахерский зал, фото 1" aria-controls="studio-view" aria-pressed="true"><img src="assets/gallery/room-6.jpg" alt="" loading="lazy"><span hidden>Парикмахерский зал</span></button>
+            <button class="studio-thumb" type="button" aria-label="Зона маникюра, фото 2" aria-controls="studio-view" aria-pressed="false"><img src="assets/gallery/room-7.jpg" alt="" loading="lazy"><span hidden>Зона маникюра</span></button>
+            <button class="studio-thumb" type="button" aria-label="Зона ожидания, фото 3" aria-controls="studio-view" aria-pressed="false"><img src="assets/gallery/room-5.jpg" alt="" loading="lazy"><span hidden>Зона ожидания</span></button>
+            <button class="studio-thumb" type="button" aria-label="Рабочие места парикмахеров, фото 4" aria-controls="studio-view" aria-pressed="false"><img src="assets/gallery/room-2.jpg" alt="" loading="lazy"><span hidden>Рабочие места парикмахеров</span></button>
+            <button class="studio-thumb" type="button" aria-label="Общий вид студии, фото 5" aria-controls="studio-view" aria-pressed="false"><img src="assets/gallery/room-1.jpg" alt="" loading="lazy"><span hidden>Общий вид студии</span></button>
+            <button class="studio-thumb" type="button" aria-label="Вход и зона ожидания, фото 6" aria-controls="studio-view" aria-pressed="false"><img src="assets/gallery/room-3.jpg" alt="" loading="lazy"><span hidden>Вход и зона ожидания</span></button>
+            <button class="studio-thumb" type="button" aria-label="Детали студии, фото 7" aria-controls="studio-view" aria-pressed="false"><img src="assets/gallery/room-4.jpg" alt="" loading="lazy"><span hidden>Детали студии</span></button>
+          </div>
+        </div>
+        <div class="studio-copy">
+          <p class="studio-eyebrow">HOME STUDIO / НАШЕ ПРОСТРАНСТВО</p>
+          <h2 id="studio-title">Загляните <em>в студию</em></h2>
+          <p class="studio-description">Посмотрите, где проходят процедуры и можно отдохнуть перед визитом к мастеру.</p>
+          <ul class="studio-spaces">
+            <li>Парикмахерский зал</li>
+            <li>Зона маникюра</li>
+            <li>Комфортное ожидание</li>
+          </ul>
+          <button class="button studio-next" type="button" aria-controls="studio-view">Смотреть интерьер</button>
+        </div>
+      </div>
     </section>
     <section class="wrap section" id="certificate" aria-labelledby="gift-title">
       <div class="gift reveal">

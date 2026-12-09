@@ -542,17 +542,76 @@ h2 { font-size: clamp(2.05rem, 4.3vw, 4.4rem); }
   transition: text-decoration-color .22s;
 }
 .visit .phone-link:hover { text-decoration-color: #a16b72; }
-.studio-intro img { height: clamp(210px,26vw,335px); object-fit: cover; border-radius: 14px; }
-.studio-intro { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(18px,5vw,68px); }
-.studio-intro p { margin-top: 12px; max-width: 36ch; color: var(--brown); }
-.studio > .inline-gallery { margin-top: 14px; }
+/* Gentle on-page grading keeps the original photographs intact. */
+main img[src$=".jpg"]:not(.map-card img) { filter: brightness(1.035) contrast(1.025) saturate(1.02) sepia(.035); }
+main img[src^="assets/gallery/room-"] { filter: brightness(1.06) contrast(1.025) saturate(.98) sepia(.055); }
+
+.studio {
+  background:
+    radial-gradient(ellipse at 77% 45%, #efd9d36b, transparent 64%),
+    linear-gradient(180deg, var(--paper), #fbf4ee 57%, var(--paper));
+}
+.studio-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 6vw, 88px);
+}
+.studio-view {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: 4 / 3;
+  border-radius: clamp(14px, 2vw, 24px);
+  background: #efe3db;
+  box-shadow: 0 16px 35px #62463a18;
+}
+.studio-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.studio-caption {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 20px clamp(12px, 3vw, 24px) 12px;
+  background: linear-gradient(transparent, #2e211dd6);
+  color: #fffaf7;
+  font-size: clamp(.72rem, 1.2vw, .9rem);
+}
+.studio-count { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.studio-thumbs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(4px, 1vw, 10px); margin-top: 12px; }
+.studio-thumb {
+  min-width: 0;
+  min-height: 30px;
+  padding: 2px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  transition: background .22s, border-color .22s;
+}
+.studio-thumb img { aspect-ratio: 1.25; object-fit: cover; border-radius: 6px; }
+.studio-thumb:hover { background: #f2e2de; }
+.studio-thumb[aria-pressed="true"] { border-color: #a96270; background: #f5e6e2; }
+.studio-copy .studio-eyebrow { color: var(--accent); font-size: clamp(.68rem, 1vw, .77rem); font-weight: 650; letter-spacing: .15em; margin-bottom: 13px; }
+.studio-copy h2 { max-width: 13ch; }
+.studio-description { margin-top: 14px; max-width: 38ch; color: var(--brown); }
+.studio-spaces { margin: 20px 0; padding: 0; list-style: none; max-width: 32ch; }
+.studio-spaces li { display: flex; align-items: center; gap: 11px; padding: 9px 0; border-bottom: 1px solid #d7b9b77a; }
+.studio-spaces li::before { content: ""; width: 5px; height: 5px; flex: none; rotate: 45deg; border: 1px solid #a76472; border-radius: 1px; }
+@media (max-width: 720px) {
+  .studio-layout { grid-template-columns: minmax(0, 1fr); }
+  .studio-copy h2 { max-width: none; }
+  .studio-thumbs { margin-top: 7px; }
+}
+
 .expand { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .43s var(--ease),opacity .29s; }
 .expand > div { min-block-size: 0; overflow: hidden; }
 .expand:not([inert]) { grid-template-rows: 1fr; opacity: 1; }
 .gallery-content { padding-top: 10px; }
 .gallery-stage { display: grid; place-items: center; overflow: hidden; height: clamp(165px,22vw,260px); background: #eadcda; border-radius: 11px; touch-action: pan-y; }
 .gallery-stage img { width: 100%; height: 100%; min-height: 0; object-fit: contain; animation: photo-in .38s var(--ease) both; }
-.studio .gallery-stage { height: clamp(200px,45vw,570px); }
 @keyframes photo-in { from { opacity: 0; translate: var(--photo-offset,0) 0; } }
 .gallery-controls { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 8px; color: var(--brown); font-size: .85rem; }
 .gallery-controls .icon-button { background: var(--accent); border-color: var(--accent); color: white; }
@@ -611,7 +670,7 @@ h2 { font-size: clamp(2.05rem, 4.3vw, 4.4rem); }
   .hero-content h1 { font-size: clamp(2.4rem,10vw,4rem); }
   .hero-actions { margin-top: 14px; }
   .hero-actions .button { padding-inline: 11px; font-size: .81rem; }
-  .studio-intro,.contact,.faq { grid-template-columns: 1fr; }
+  .contact,.faq { grid-template-columns: 1fr; }
   .person { padding: 10px; }
   .person-lead { gap: 6px; align-items: flex-start; }
   .person p { font-size: .75rem; }

@@ -358,8 +358,7 @@ const galleries = {
   elena: series('elena', 5),
   natalia: series('natalia', 10),
   olga: series('olga', 5),
-  tomasheva: series('tomasheva', 7),
-  interior: series('room', 7)
+  tomasheva: series('tomasheva', 7)
 };
 
 document.querySelectorAll('.inline-gallery').forEach(root => {
@@ -396,7 +395,7 @@ document.querySelectorAll('.inline-gallery').forEach(root => {
     const index = current;
     const image = document.createElement('img');
     latestPhoto = image;
-    const subject = key === 'interior' ? 'Интерьер Home Studio' : 'Пример работы';
+    const subject = 'Пример работы';
     if (fitPhoto && !offset) image.loading = 'lazy';
     image.src = 'assets/gallery/' + photos[index] + '.jpg';
     image.alt = subject + ', фото ' + (index + 1);
@@ -448,6 +447,50 @@ document.querySelectorAll('.inline-gallery').forEach(root => {
     const dy = event.changedTouches[0].clientY - touchY;
     if (photos.length > 1 && Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) showPhoto(dx > 0 ? -1 : 1);
   }, { passive: true });
+});
+
+const studioView = document.querySelector('#studio-view');
+const studioThumbs = Array.from(document.querySelectorAll('.studio-thumb'));
+let studioPhotoIndex = 0;
+let studioPhotoRequest = 0;
+
+async function showStudioPhoto(index) {
+  const request = ++studioPhotoRequest;
+  if (index === studioPhotoIndex) return;
+  const thumb = studioThumbs[index];
+  const caption = thumb.querySelector('span').textContent;
+  const photo = new Image();
+  photo.className = 'studio-photo';
+  photo.alt = caption;
+  photo.src = thumb.querySelector('img').src;
+  try {
+    await photo.decode();
+  } catch {
+    return;
+  }
+  if (request !== studioPhotoRequest) return;
+  const frame = Array.from(studioView.querySelectorAll('.studio-photo')).at(-1);
+  if (reduceMotion.matches) {
+    frame.replaceWith(photo);
+  } else {
+    studioView.insertBefore(photo, studioView.querySelector('.studio-caption'));
+    photo.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 340, easing: 'ease-out' })
+      .finished.then(() => frame.remove(), () => frame.remove());
+  }
+  studioPhotoIndex = index;
+  studioThumbs.forEach((item, position) => item.setAttribute('aria-pressed', String(position === index)));
+  studioView.querySelector('.studio-photo-name').textContent = caption;
+  studioView.querySelector('.studio-count').textContent = (index + 1) + ' / ' + studioThumbs.length;
+}
+
+studioThumbs.forEach((thumb, index) => thumb.addEventListener('click', () => showStudioPhoto(index)));
+document.querySelector('.studio-next').addEventListener('click', () => {
+  showStudioPhoto((studioPhotoIndex + 1) % studioThumbs.length);
+  const bounds = studioView.getBoundingClientRect();
+  const header = document.querySelector('.header').getBoundingClientRect();
+  if (bounds.top < header.bottom || bounds.bottom > innerHeight) {
+    studioView.scrollIntoView({ behavior: reduceMotion.matches ? 'instant' : 'smooth', block: 'start' });
+  }
 });
 
 document.querySelectorAll('.faq-card').forEach(card => {
