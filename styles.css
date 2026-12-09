@@ -66,10 +66,9 @@ p { text-wrap: pretty; }
 .header-instagram:is(:hover, :focus-visible) .instagram-flash { animation: instagram-flash .55s ease both; }
 @keyframes instagram-lens { 45% { transform: scale(.78); } 72% { transform: scale(1.08); } }
 @keyframes instagram-flash { 45% { transform: scale(1.4); opacity: .52; } }
-@media (max-width: 360px) {
+@media (max-width: 400px) {
   .header-inner > .brand { font-size: .94rem; }
   .header-inner > .brand img { width: 35px; }
-  .header-inner { gap: 5px; }
 }
 .menu-open { display: none; }
 .menu-open span { display: block; height: 1px; width: 21px; background: currentColor; }
@@ -216,7 +215,7 @@ dialog::backdrop { background: #38271e91; backdrop-filter: blur(5px); }
   .footer-inner { grid-template-columns: repeat(2,1fr); }
   .footer-inner > :first-child { grid-column: 1 / -1; }
 }
-@media (max-width: 350px) {
+@media (max-width: 360px) {
   .header .brand span { display: none; }
   .header .brand img { width: 52px; }
 }
@@ -276,7 +275,21 @@ h2 { font-size: clamp(2.05rem, 4.3vw, 4.4rem); }
 .desktop-nav a:hover,.desktop-nav a[aria-current],.drawer nav a[aria-current] { color: var(--accent); }
 .nav-indicator { position: absolute; inset: 0 auto 0 0; width: var(--nav-width,0px); translate: var(--nav-x,0px) 0; background: #f6e1e3; border-radius: 10px; opacity: 0; transition: translate .36s var(--ease), width .36s var(--ease),opacity .18s; }
 .nav-indicator.is-visible { opacity: 1; }
+.header-book { padding-inline: 24px; }
 .header-book.is-current { box-shadow: 0 0 0 3px #8b18342b; }
+@media (max-width: 690px) {
+  .header-book { padding-inline: 14px; }
+}
+@media (max-width: 400px) {
+  .header-inner { gap: 5px; }
+}
+@media (max-width: 374px) {
+  .header-book { padding-inline: 12px; }
+}
+@media (361px <= width <= 374px) {
+  .header-inner > .brand { font-size: .89rem; }
+  .header-inner > .brand img { width: 31px; }
+}
 .hero { background: #241c1e; }
 .hero-layout { min-height: clamp(510px, 51vw, 740px); grid-template-rows: 1fr auto; align-items: center; }
 .hero-content { max-width: 48rem; padding: 55px 0 36px; }
@@ -564,7 +577,10 @@ h2 { font-size: clamp(2.05rem, 4.3vw, 4.4rem); }
 .map-caption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding: 8px 11px; color: #fce9e7; font-size: .75rem; }
 .footer { background: #281f24; }
 .footer a:hover { color: #f5c5cc; }
-@media (max-width: 1100px) and (min-width: 1051px) { .desktop-nav a { padding-inline: 6px; } }
+@media (max-width: 1140px) and (min-width: 1051px) {
+  .header-inner { gap: 12px; }
+  .desktop-nav a { padding-inline: 6px; }
+}
 @media (max-width: 690px) {
   .hero-layout { align-items: end; min-height: 470px; }
   .hero-content { padding: 22px 0 19px; }
