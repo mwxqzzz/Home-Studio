@@ -7,8 +7,8 @@
   <meta name="referrer" content="no-referrer">
   <title>Home Studio | Студия красоты в Минске</title>
   <link rel="icon" href="assets/logo.png">
-  <link rel="stylesheet" href="styles.css?v=header-instagram">
-  <script src="site.js?v=price-motion" defer></script>
+  <link rel="stylesheet" href="styles.css?v=service-tabs">
+  <script src="site.js?v=service-tabs" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">К содержанию</a>
@@ -107,14 +107,54 @@
       <div class="hero-facts"><a href="#contacts">Минск, Ленинский район</a><span>Пн-сб, 10:00-21:00</span></div></div>
     </section>
     <section class="wrap section" id="services" aria-labelledby="services-title">
-      <div class="section-head reveal"><h2 id="services-title">Уход за&nbsp;волосами, <em>ногтями и&nbsp;бровями</em></h2></div>
-      <div class="services stagger">
-        <article class="service reveal"><h3>Мужские стрижки</h3><p>Стрижки ножницами и машинкой, оформление бороды</p><a class="button" href="#choose" data-price-link="men">Цены на стрижки</a></article>
-        <article class="service reveal"><h3>Женские стрижки</h3><p>Стрижки на разную длину, подравнивание и укладки</p><div class="inline-gallery" data-gallery="women"><button type="button" class="button gallery-toggle" aria-expanded="false" aria-controls="gallery-women">Смотреть работы</button><div class="expand gallery-expand" id="gallery-women" inert><div><div class="gallery-content"><figure class="gallery-stage"></figure><div class="gallery-controls" hidden><button class="icon-button" type="button" data-photo="-1" aria-label="Предыдущая фотография">←</button><span aria-live="polite"></span><button class="icon-button" type="button" data-photo="1" aria-label="Следующая фотография">→</button></div></div></div></div></div></article>
-        <article class="service reveal"><h3>Окрашивание волос</h3><p>От тонирования и окрашивания корней до AirTouch</p><div class="inline-gallery" data-gallery="color"><button type="button" class="button gallery-toggle" aria-expanded="false" aria-controls="gallery-color">Смотреть работы</button><div class="expand gallery-expand" id="gallery-color" inert><div><div class="gallery-content"><figure class="gallery-stage"></figure><div class="gallery-controls" hidden><button class="icon-button" type="button" data-photo="-1" aria-label="Предыдущая фотография">←</button><span aria-live="polite"></span><button class="icon-button" type="button" data-photo="1" aria-label="Следующая фотография">→</button></div></div></div></div></div></article>
-        <article class="service reveal"><h3>Маникюр</h3><p>Маникюр с покрытием и без, снятие и наращивание</p><div class="inline-gallery" data-gallery="manicure"><button type="button" class="button gallery-toggle" aria-expanded="false" aria-controls="gallery-manicure">Смотреть работы</button><div class="expand gallery-expand" id="gallery-manicure" inert><div><div class="gallery-content"><figure class="gallery-stage"></figure><div class="gallery-controls" hidden><button class="icon-button" type="button" data-photo="-1" aria-label="Предыдущая фотография">←</button><span aria-live="polite"></span><button class="icon-button" type="button" data-photo="1" aria-label="Следующая фотография">→</button></div></div></div></div></div></article>
-        <article class="service reveal"><h3>Педикюр</h3><p>Обработка стоп и ногтей, с покрытием или без</p><div class="inline-gallery" data-gallery="pedicure"><button type="button" class="button gallery-toggle" aria-expanded="false" aria-controls="gallery-pedicure">Смотреть работы</button><div class="expand gallery-expand" id="gallery-pedicure" inert><div><div class="gallery-content"><figure class="gallery-stage"></figure><div class="gallery-controls" hidden><button class="icon-button" type="button" data-photo="-1" aria-label="Предыдущая фотография">←</button><span aria-live="polite"></span><button class="icon-button" type="button" data-photo="1" aria-label="Следующая фотография">→</button></div></div></div></div></div></article>
-        <article class="service reveal"><h3>Брови и ресницы</h3><p>Коррекция формы и окрашивание</p><div class="inline-gallery" data-gallery="brows"><button type="button" class="button gallery-toggle" aria-expanded="false" aria-controls="gallery-brows">Смотреть работы</button><div class="expand gallery-expand" id="gallery-brows" inert><div><div class="gallery-content"><figure class="gallery-stage"></figure><div class="gallery-controls" hidden><button class="icon-button" type="button" data-photo="-1" aria-label="Предыдущая фотография">←</button><span aria-live="polite"></span><button class="icon-button" type="button" data-photo="1" aria-label="Следующая фотография">→</button></div></div></div></div></div></article>
+      <div class="section-head reveal"><h2 id="services-title">Наши услуги</h2></div>
+      <div class="services reveal">
+        <div class="service-tabs" role="tablist" aria-label="Услуги студии" aria-orientation="vertical">
+          <button type="button" class="service-tab" role="tab" id="service-tab-men" aria-controls="service-panel-men" aria-selected="false" tabindex="-1">Мужские стрижки<span aria-hidden="true">›</span></button>
+          <button type="button" class="service-tab" role="tab" id="service-tab-women" aria-controls="service-panel-women" aria-selected="true" tabindex="0">Женские стрижки<span aria-hidden="true">›</span></button>
+          <button type="button" class="service-tab" role="tab" id="service-tab-color" aria-controls="service-panel-color" aria-selected="false" tabindex="-1">Окрашивание волос<span aria-hidden="true">›</span></button>
+          <button type="button" class="service-tab" role="tab" id="service-tab-manicure" aria-controls="service-panel-manicure" aria-selected="false" tabindex="-1">Маникюр<span aria-hidden="true">›</span></button>
+          <button type="button" class="service-tab" role="tab" id="service-tab-pedicure" aria-controls="service-panel-pedicure" aria-selected="false" tabindex="-1">Педикюр<span aria-hidden="true">›</span></button>
+          <button type="button" class="service-tab" role="tab" id="service-tab-brows" aria-controls="service-panel-brows" aria-selected="false" tabindex="-1">Брови и ресницы<span aria-hidden="true">›</span></button>
+        </div>
+        <div class="service-panels">
+          <article class="service-panel" role="tabpanel" id="service-panel-men" aria-labelledby="service-tab-men" tabindex="0" hidden>
+            <figure class="gallery-stage"><img src="assets/gallery/room-6.jpg" loading="lazy" alt="Парикмахерский зал Home Studio"></figure>
+            <h3>Мужские стрижки</h3>
+            <p>Стрижки ножницами и машинкой, оформление бороды.</p>
+            <div class="service-actions"><a class="button" href="#choose" data-price-link="men">Смотреть цены</a><a class="service-book" href="https://dikidi.ru/1066158">Записаться <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="service-panel" role="tabpanel" id="service-panel-women" aria-labelledby="service-tab-women" tabindex="0">
+            <div class="inline-gallery service-gallery" data-gallery="women"><figure class="gallery-stage"></figure><div class="gallery-controls" hidden><button class="icon-button" type="button" data-photo="-1" aria-label="Предыдущая фотография">←</button><span aria-live="polite"></span><button class="icon-button" type="button" data-photo="1" aria-label="Следующая фотография">→</button></div></div>
+            <h3>Женские стрижки</h3>
+            <p>Стрижки на разную длину, подравнивание и укладки.</p>
+            <div class="service-actions"><a class="button" href="#choose" data-price-link="women">Смотреть цены</a><a class="service-book" href="https://dikidi.ru/1066158">Записаться <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="service-panel" role="tabpanel" id="service-panel-color" aria-labelledby="service-tab-color" tabindex="0" hidden>
+            <div class="inline-gallery service-gallery" data-gallery="color"><figure class="gallery-stage"></figure><div class="gallery-controls" hidden><button class="icon-button" type="button" data-photo="-1" aria-label="Предыдущая фотография">←</button><span aria-live="polite"></span><button class="icon-button" type="button" data-photo="1" aria-label="Следующая фотография">→</button></div></div>
+            <h3>Окрашивание волос</h3>
+            <p>От тонирования и окрашивания корней до AirTouch.</p>
+            <div class="service-actions"><a class="button" href="#choose" data-price-link="color">Смотреть цены</a><a class="service-book" href="https://dikidi.ru/1066158">Записаться <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="service-panel" role="tabpanel" id="service-panel-manicure" aria-labelledby="service-tab-manicure" tabindex="0" hidden>
+            <div class="inline-gallery service-gallery" data-gallery="manicure"><figure class="gallery-stage"></figure><div class="gallery-controls" hidden><button class="icon-button" type="button" data-photo="-1" aria-label="Предыдущая фотография">←</button><span aria-live="polite"></span><button class="icon-button" type="button" data-photo="1" aria-label="Следующая фотография">→</button></div></div>
+            <h3>Маникюр</h3>
+            <p>Маникюр с покрытием и без, снятие и наращивание.</p>
+            <div class="service-actions"><a class="button" href="#choose" data-price-link="manicure">Смотреть цены</a><a class="service-book" href="https://dikidi.ru/1066158">Записаться <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="service-panel" role="tabpanel" id="service-panel-pedicure" aria-labelledby="service-tab-pedicure" tabindex="0" hidden>
+            <div class="inline-gallery service-gallery" data-gallery="pedicure"><figure class="gallery-stage"></figure><div class="gallery-controls" hidden><button class="icon-button" type="button" data-photo="-1" aria-label="Предыдущая фотография">←</button><span aria-live="polite"></span><button class="icon-button" type="button" data-photo="1" aria-label="Следующая фотография">→</button></div></div>
+            <h3>Педикюр</h3>
+            <p>Обработка стоп и ногтей, с покрытием или без.</p>
+            <div class="service-actions"><a class="button" href="#choose" data-price-link="pedicure">Смотреть цены</a><a class="service-book" href="https://dikidi.ru/1066158">Записаться <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="service-panel" role="tabpanel" id="service-panel-brows" aria-labelledby="service-tab-brows" tabindex="0" hidden>
+            <div class="inline-gallery service-gallery" data-gallery="brows"><figure class="gallery-stage"></figure><div class="gallery-controls" hidden><button class="icon-button" type="button" data-photo="-1" aria-label="Предыдущая фотография">←</button><span aria-live="polite"></span><button class="icon-button" type="button" data-photo="1" aria-label="Следующая фотография">→</button></div></div>
+            <h3>Брови и ресницы</h3>
+            <p>Коррекция формы и окрашивание.</p>
+            <div class="service-actions"><a class="button" href="#choose" data-price-link="brows">Смотреть цены</a><a class="service-book" href="https://dikidi.ru/1066158">Записаться <span aria-hidden="true">↗</span></a></div>
+          </article>
+        </div>
       </div>
     </section>
     <section class="section price-section" id="choose" aria-labelledby="prices-title">

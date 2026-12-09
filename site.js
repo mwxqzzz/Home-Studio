@@ -321,6 +321,32 @@ document.querySelectorAll('[data-price-link]').forEach(link => {
   });
 });
 
+const serviceTabList = document.querySelector('.service-tabs');
+const serviceTabs = Array.from(serviceTabList.querySelectorAll('[role="tab"]'));
+function selectServiceTab(selected) {
+  serviceTabs.forEach(tab => {
+    const active = tab === selected;
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+    document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+  });
+}
+serviceTabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => selectServiceTab(tab));
+  tab.addEventListener('keydown', event => {
+    const nextIndex = {
+      ArrowUp: (index + serviceTabs.length - 1) % serviceTabs.length,
+      ArrowDown: (index + 1) % serviceTabs.length,
+      Home: 0,
+      End: serviceTabs.length - 1
+    }[event.key];
+    if (nextIndex === undefined) return;
+    event.preventDefault();
+    selectServiceTab(serviceTabs[nextIndex]);
+    serviceTabs[nextIndex].focus();
+  });
+});
+
 const series = (name, count) => Array.from({ length: count }, (_, index) => name + '-' + (index + 1));
 const galleries = {
   women: ['olga-2', 'olga-4', 'tomasheva-1', 'tomasheva-5', 'tomasheva-6'],
@@ -343,7 +369,7 @@ document.querySelectorAll('.inline-gallery').forEach(root => {
   const stage = root.querySelector('.gallery-stage');
   const controls = root.querySelector('.gallery-controls');
   const count = controls.querySelector('span');
-  const label = toggle.textContent;
+  const label = toggle?.textContent;
   let current = 0;
   let touchX;
   let touchY;
@@ -352,6 +378,7 @@ document.querySelectorAll('.inline-gallery').forEach(root => {
     current = (current + offset + photos.length) % photos.length;
     const image = document.createElement('img');
     const subject = key === 'interior' ? 'Интерьер Home Studio' : 'Пример работы';
+    if (!toggle) image.loading = 'lazy';
     image.src = 'assets/gallery/' + photos[current] + '.jpg';
     image.alt = subject + ', фото ' + (current + 1);
     image.style.setProperty('--photo-offset', offset < 0 ? '-14px' : '14px');
@@ -360,7 +387,8 @@ document.querySelectorAll('.inline-gallery').forEach(root => {
   }
 
   controls.hidden = photos.length < 2;
-  toggle.addEventListener('click', () => {
+  if (!toggle) showPhoto();
+  toggle?.addEventListener('click', () => {
     const opening = toggle.getAttribute('aria-expanded') === 'false';
     toggle.setAttribute('aria-expanded', String(opening));
     toggle.textContent = opening ? 'Свернуть фотографии' : label;
@@ -372,7 +400,7 @@ document.querySelectorAll('.inline-gallery').forEach(root => {
     if (direction) showPhoto(Number(direction));
   });
   root.addEventListener('keydown', event => {
-    if (panel.inert || photos.length < 2 || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    if (panel?.inert || photos.length < 2 || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
     event.preventDefault();
     showPhoto(event.key === 'ArrowLeft' ? -1 : 1);
   });
@@ -398,7 +426,7 @@ document.querySelectorAll('.faq-card').forEach(card => {
 });
 
 if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion.matches) {
-  document.querySelectorAll('.service, .person, .gift-paper').forEach(card => {
+  document.querySelectorAll('.person, .gift-paper').forEach(card => {
     card.addEventListener('pointermove', event => {
       const bounds = card.getBoundingClientRect();
       card.style.setProperty('--pointer-x', (event.clientX - bounds.left) + 'px');
