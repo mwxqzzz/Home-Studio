@@ -59,6 +59,18 @@ p { text-wrap: pretty; }
 .button.outline:hover { background: var(--ink); color: var(--paper); }
 .icon-button { width: 44px; height: 44px; flex: none; display: grid; place-content: center; gap: 6px; border: 1px solid var(--line); border-radius: 11px; background: transparent; color: var(--ink); font-size: 1.55rem; transition: background .2s; }
 .icon-button:hover { background: var(--cream); }
+.header-instagram { color: var(--accent); }
+.header-instagram:hover { background: #f7e5e6; }
+.header-instagram :is(.instagram-lens, .instagram-flash) { transform-box: fill-box; transform-origin: center; }
+.header-instagram:is(:hover, :focus-visible) .instagram-lens { animation: instagram-lens .55s ease both; }
+.header-instagram:is(:hover, :focus-visible) .instagram-flash { animation: instagram-flash .55s ease both; }
+@keyframes instagram-lens { 45% { transform: scale(.78); } 72% { transform: scale(1.08); } }
+@keyframes instagram-flash { 45% { transform: scale(1.4); opacity: .52; } }
+@media (max-width: 360px) {
+  .header-inner > .brand { font-size: .94rem; }
+  .header-inner > .brand img { width: 35px; }
+  .header-inner { gap: 5px; }
+}
 .menu-open { display: none; }
 .menu-open span { display: block; height: 1px; width: 21px; background: currentColor; }
 dialog { border: 0; color: var(--ink); background: var(--paper); }
