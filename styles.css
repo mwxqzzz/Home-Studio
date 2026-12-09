@@ -59,6 +59,7 @@ p { text-wrap: pretty; }
 .button.outline:hover { background: var(--ink); color: var(--paper); }
 .icon-button { width: 44px; height: 44px; flex: none; display: grid; place-content: center; gap: 6px; border: 1px solid var(--line); border-radius: 11px; background: transparent; color: var(--ink); font-size: 1.55rem; transition: background .2s; }
 .icon-button:hover { background: var(--cream); }
+.header-actions { display: flex; align-items: center; gap: clamp(5px, 1vw, 10px); }
 .header-instagram { color: var(--accent); }
 .header-instagram:hover { background: #f7e5e6; }
 .header-instagram :is(.instagram-lens, .instagram-flash) { transform-box: fill-box; transform-origin: center; }
@@ -114,13 +115,11 @@ dialog::backdrop { background: #38271e91; backdrop-filter: blur(5px); }
 .service-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 14px; }
 .service-book { color: var(--accent); padding-block: 10px; }
 .service-book:hover { text-decoration: underline; text-underline-offset: .2em; }
-.service-panel .gallery-stage { height: auto; aspect-ratio: 4 / 3; border-radius: 16px; background: #ede0d7; }
-.service-panel .gallery-stage img { object-fit: contain; }
-#service-panel-men .gallery-stage img { object-fit: cover; }
-.service-gallery { position: relative; }
+.service-panel .gallery-stage { display: block; height: auto; aspect-ratio: var(--service-photo-ratio, 1); border-radius: 16px; background: #ede0d7; }
+.service-panel .gallery-stage img { object-fit: cover; animation: service-photo-in .28s ease both; }
+@keyframes service-photo-in { from { opacity: .55; } }
 .service-gallery .gallery-controls {
-  position: absolute; right: 10px; bottom: 10px; gap: 5px; margin: 0;
-  padding: 3px; border-radius: 12px; background: #fff8f4ed;
+  justify-content: center; gap: 8px; margin-top: 9px;
 }
 .service-gallery .gallery-controls .icon-button { width: 38px; height: 38px; font-size: 1.15rem; }
 .service-gallery .gallery-controls span { min-width: 3ch; text-align: center; font-variant-numeric: tabular-nums; }
@@ -192,7 +191,7 @@ dialog::backdrop { background: #38271e91; backdrop-filter: blur(5px); }
   .wrap { width: calc(100% - 44px); }
   .desktop-nav { display: none; }
   .menu-open { display: grid; }
-  .header-book { margin-left: auto; }
+  .header-actions { margin-left: auto; }
   .mobile-section:not([hidden]) { display: block; color: var(--brown); font: 600 .73rem/1.2 Golos,Arial,sans-serif; padding-bottom: 6px; animation: section-name-in .3s var(--ease) both; }
   @keyframes section-name-in { from { opacity: 0; translate: 0 4px; } }
   .team { grid-template-columns: repeat(2,1fr); }

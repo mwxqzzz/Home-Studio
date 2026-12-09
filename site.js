@@ -349,9 +349,10 @@ serviceTabs.forEach((tab, index) => {
 
 const series = (name, count) => Array.from({ length: count }, (_, index) => name + '-' + (index + 1));
 const galleries = {
-  women: ['olga-2', 'olga-4', 'tomasheva-1', 'tomasheva-5', 'tomasheva-6'],
-  color: [...series('elena', 5), 'olga-3', 'olga-5', 'tomasheva-2', 'tomasheva-3', 'tomasheva-4', 'tomasheva-7'],
-  manicure: [1, 2, 3, 5, 9, 10].map(index => 'natalia-' + index),
+  men: ['map-men-1'],
+  women: ['olga-2', 'olga-4', 'tomasheva-1', 'tomasheva-5', 'tomasheva-6', ...series('map-women', 5)],
+  color: ['elena-5', ...series('elena', 4), 'olga-3', 'olga-5', 'tomasheva-2', 'tomasheva-3', 'tomasheva-4', 'tomasheva-7', ...series('map-color', 5)],
+  manicure: ['natalia-10', ...[1, 2, 3, 5, 9].map(index => 'natalia-' + index), 'map-manicure-1'],
   pedicure: [4, 6, 7, 8].map(index => 'natalia-' + index),
   brows: ['olga-1'],
   elena: series('elena', 5),
@@ -374,16 +375,50 @@ document.querySelectorAll('.inline-gallery').forEach(root => {
   let touchX;
   let touchY;
 
+  const fitPhoto = root.classList.contains('service-gallery');
+  let latestPhoto;
+  let resizeAnimation;
+
+  function fitStage(image) {
+    const before = stage.getBoundingClientRect().height;
+    resizeAnimation?.cancel();
+    stage.style.setProperty('--service-photo-ratio', image.naturalWidth + ' / ' + image.naturalHeight);
+    const after = stage.getBoundingClientRect().height;
+    if (!reduceMotion.matches && before && Math.abs(before - after) > 1) {
+      resizeAnimation = stage.animate({ height: [before + 'px', after + 'px'] }, {
+        duration: 360, easing: 'cubic-bezier(.22,.72,.24,1)'
+      });
+    }
+  }
+
   function showPhoto(offset = 0) {
     current = (current + offset + photos.length) % photos.length;
+    const index = current;
     const image = document.createElement('img');
+    latestPhoto = image;
     const subject = key === 'interior' ? 'Интерьер Home Studio' : 'Пример работы';
-    if (!toggle) image.loading = 'lazy';
-    image.src = 'assets/gallery/' + photos[current] + '.jpg';
-    image.alt = subject + ', фото ' + (current + 1);
+    if (fitPhoto && !offset) image.loading = 'lazy';
+    image.src = 'assets/gallery/' + photos[index] + '.jpg';
+    image.alt = subject + ', фото ' + (index + 1);
     image.style.setProperty('--photo-offset', offset < 0 ? '-14px' : '14px');
-    stage.replaceChildren(image);
-    count.textContent = (current + 1) + ' / ' + photos.length;
+
+    function displayPhoto() {
+      if (latestPhoto !== image) return;
+      if (fitPhoto && image.naturalWidth) fitStage(image);
+      stage.replaceChildren(image);
+      count.textContent = (index + 1) + ' / ' + photos.length;
+    }
+
+    if (fitPhoto && offset) {
+      image.decode().then(displayPhoto, () => {});
+    } else {
+      displayPhoto();
+      if (fitPhoto && !image.naturalWidth) {
+        image.addEventListener('load', () => {
+          if (latestPhoto === image) fitStage(image);
+        }, { once: true });
+      }
+    }
   }
 
   controls.hidden = photos.length < 2;

@@ -7,8 +7,8 @@
   <meta name="referrer" content="no-referrer">
   <title>Home Studio | Студия красоты в Минске</title>
   <link rel="icon" href="assets/logo.png">
-  <link rel="stylesheet" href="styles.css?v=header-book-width">
-  <script src="site.js?v=service-tabs" defer></script>
+  <link rel="stylesheet" href="styles.css?v=service-photos">
+  <script src="site.js?v=service-photos" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">К содержанию</a>
@@ -16,14 +16,16 @@
     <div class="wrap header-inner">
       <a class="brand" href="#top" aria-label="Home Studio, на главную"><img src="assets/logo.png" width="600" height="300" alt=""><span>Home Studio</span></a>
       <nav class="desktop-nav" aria-label="Основное меню"><span class="nav-indicator" aria-hidden="true"></span><a href="#services">Услуги</a><a href="#choose">Цены</a><a href="#studio">Студия</a><a href="#certificate">Сертификаты</a><a href="#team">Мастера</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a></nav>
-      <a class="button header-book" href="https://dikidi.ru/1066158">Записаться</a>
-      <a class="icon-button header-instagram" href="https://instagram.com/home_studio2021" aria-label="Home Studio в Instagram">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true" focusable="false">
-          <rect x="3" y="3" width="18" height="18" rx="5"/>
-          <circle class="instagram-lens" cx="12" cy="12" r="4"/>
-          <circle class="instagram-flash" cx="17.4" cy="6.8" r="1" fill="currentColor" stroke="none"/>
-        </svg>
-      </a>
+      <div class="header-actions">
+        <a class="button header-book" href="https://dikidi.ru/1066158">Записаться</a>
+        <a class="icon-button header-instagram" href="https://instagram.com/home_studio2021" aria-label="Home Studio в Instagram">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true" focusable="false">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <circle class="instagram-lens" cx="12" cy="12" r="4"/>
+            <circle class="instagram-flash" cx="17.4" cy="6.8" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+      </div>
       <button class="icon-button menu-open" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-menu"><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
     </div>
     <span class="mobile-section wrap" aria-hidden="true" hidden></span>
@@ -119,40 +121,40 @@
         </div>
         <div class="service-panels">
           <article class="service-panel" role="tabpanel" id="service-panel-men" aria-labelledby="service-tab-men" tabindex="0" hidden>
-            <figure class="gallery-stage"><img src="assets/gallery/room-6.jpg" loading="lazy" alt="Парикмахерский зал Home Studio"></figure>
+            <div class="inline-gallery service-gallery" data-gallery="men"><figure class="gallery-stage"></figure><div class="gallery-controls" hidden><button class="icon-button" type="button" data-photo="-1" aria-label="Предыдущая фотография">←</button><span aria-live="polite"></span><button class="icon-button" type="button" data-photo="1" aria-label="Следующая фотография">→</button></div></div>
             <h3>Мужские стрижки</h3>
             <p>Стрижки ножницами и машинкой, оформление бороды.</p>
-            <div class="service-actions"><a class="button" href="#choose" data-price-link="men">Смотреть цены</a><a class="service-book" href="https://dikidi.ru/1066158">Записаться <span aria-hidden="true">↗</span></a></div>
+            <div class="service-actions"><a class="button" href="#choose" data-price-link="men">Смотреть цены</a><a class="service-book" href="https://dikidi.ru/1066158">Записаться</a></div>
           </article>
           <article class="service-panel" role="tabpanel" id="service-panel-women" aria-labelledby="service-tab-women" tabindex="0">
             <div class="inline-gallery service-gallery" data-gallery="women"><figure class="gallery-stage"></figure><div class="gallery-controls" hidden><button class="icon-button" type="button" data-photo="-1" aria-label="Предыдущая фотография">←</button><span aria-live="polite"></span><button class="icon-button" type="button" data-photo="1" aria-label="Следующая фотография">→</button></div></div>
             <h3>Женские стрижки</h3>
             <p>Стрижки на разную длину, подравнивание и укладки.</p>
-            <div class="service-actions"><a class="button" href="#choose" data-price-link="women">Смотреть цены</a><a class="service-book" href="https://dikidi.ru/1066158">Записаться <span aria-hidden="true">↗</span></a></div>
+            <div class="service-actions"><a class="button" href="#choose" data-price-link="women">Смотреть цены</a><a class="service-book" href="https://dikidi.ru/1066158">Записаться</a></div>
           </article>
           <article class="service-panel" role="tabpanel" id="service-panel-color" aria-labelledby="service-tab-color" tabindex="0" hidden>
             <div class="inline-gallery service-gallery" data-gallery="color"><figure class="gallery-stage"></figure><div class="gallery-controls" hidden><button class="icon-button" type="button" data-photo="-1" aria-label="Предыдущая фотография">←</button><span aria-live="polite"></span><button class="icon-button" type="button" data-photo="1" aria-label="Следующая фотография">→</button></div></div>
             <h3>Окрашивание волос</h3>
             <p>От тонирования и окрашивания корней до AirTouch.</p>
-            <div class="service-actions"><a class="button" href="#choose" data-price-link="color">Смотреть цены</a><a class="service-book" href="https://dikidi.ru/1066158">Записаться <span aria-hidden="true">↗</span></a></div>
+            <div class="service-actions"><a class="button" href="#choose" data-price-link="color">Смотреть цены</a><a class="service-book" href="https://dikidi.ru/1066158">Записаться</a></div>
           </article>
           <article class="service-panel" role="tabpanel" id="service-panel-manicure" aria-labelledby="service-tab-manicure" tabindex="0" hidden>
             <div class="inline-gallery service-gallery" data-gallery="manicure"><figure class="gallery-stage"></figure><div class="gallery-controls" hidden><button class="icon-button" type="button" data-photo="-1" aria-label="Предыдущая фотография">←</button><span aria-live="polite"></span><button class="icon-button" type="button" data-photo="1" aria-label="Следующая фотография">→</button></div></div>
             <h3>Маникюр</h3>
             <p>Маникюр с покрытием и без, снятие и наращивание.</p>
-            <div class="service-actions"><a class="button" href="#choose" data-price-link="manicure">Смотреть цены</a><a class="service-book" href="https://dikidi.ru/1066158">Записаться <span aria-hidden="true">↗</span></a></div>
+            <div class="service-actions"><a class="button" href="#choose" data-price-link="manicure">Смотреть цены</a><a class="service-book" href="https://dikidi.ru/1066158">Записаться</a></div>
           </article>
           <article class="service-panel" role="tabpanel" id="service-panel-pedicure" aria-labelledby="service-tab-pedicure" tabindex="0" hidden>
             <div class="inline-gallery service-gallery" data-gallery="pedicure"><figure class="gallery-stage"></figure><div class="gallery-controls" hidden><button class="icon-button" type="button" data-photo="-1" aria-label="Предыдущая фотография">←</button><span aria-live="polite"></span><button class="icon-button" type="button" data-photo="1" aria-label="Следующая фотография">→</button></div></div>
             <h3>Педикюр</h3>
             <p>Обработка стоп и ногтей, с покрытием или без.</p>
-            <div class="service-actions"><a class="button" href="#choose" data-price-link="pedicure">Смотреть цены</a><a class="service-book" href="https://dikidi.ru/1066158">Записаться <span aria-hidden="true">↗</span></a></div>
+            <div class="service-actions"><a class="button" href="#choose" data-price-link="pedicure">Смотреть цены</a><a class="service-book" href="https://dikidi.ru/1066158">Записаться</a></div>
           </article>
           <article class="service-panel" role="tabpanel" id="service-panel-brows" aria-labelledby="service-tab-brows" tabindex="0" hidden>
             <div class="inline-gallery service-gallery" data-gallery="brows"><figure class="gallery-stage"></figure><div class="gallery-controls" hidden><button class="icon-button" type="button" data-photo="-1" aria-label="Предыдущая фотография">←</button><span aria-live="polite"></span><button class="icon-button" type="button" data-photo="1" aria-label="Следующая фотография">→</button></div></div>
             <h3>Брови и ресницы</h3>
             <p>Коррекция формы и окрашивание.</p>
-            <div class="service-actions"><a class="button" href="#choose" data-price-link="brows">Смотреть цены</a><a class="service-book" href="https://dikidi.ru/1066158">Записаться <span aria-hidden="true">↗</span></a></div>
+            <div class="service-actions"><a class="button" href="#choose" data-price-link="brows">Смотреть цены</a><a class="service-book" href="https://dikidi.ru/1066158">Записаться</a></div>
           </article>
         </div>
       </div>
@@ -186,7 +188,7 @@
         </div>
         <div class="price-actions">
           <button class="button" type="button" id="price-more" aria-controls="price-results" aria-expanded="false" hidden>Показать все услуги</button>
-          <a class="price-pdf" aria-label="Полный прайс в PDF" href="price-list.pdf" target="_blank" rel="noopener">Прайс в PDF <span aria-hidden="true">↗</span></a>
+          <a class="price-pdf" aria-label="Полный прайс в PDF" href="price-list.pdf" target="_blank" rel="noopener">Прайс в PDF</a>
         </div>
       </div>
       </div>
