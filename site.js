@@ -355,7 +355,7 @@ serviceTabs.forEach((tab, index) => {
 
 const series = (name, count) => Array.from({ length: count }, (_, index) => name + '-' + (index + 1));
 const galleries = {
-  men: ['map-men-1'],
+  men: [...series('mens-instagram', 9), 'map-men-1'],
   women: ['olga-2', 'olga-4', 'tomasheva-1', 'tomasheva-5', 'tomasheva-6', ...series('map-women', 5)],
   color: ['elena-5', ...series('elena', 4), 'olga-3', 'olga-5', 'tomasheva-2', 'tomasheva-3', 'tomasheva-4', 'tomasheva-7', ...series('map-color', 5)],
   manicure: ['natalia-10', ...[1, 2, 3, 5, 9].map(index => 'natalia-' + index), 'map-manicure-1'],
