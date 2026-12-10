@@ -334,7 +334,7 @@ serviceTabs.forEach((tab, index) => {
 const series = (name, count) => Array.from({ length: count }, (_, index) => name + '-' + (index + 1));
 const galleries = {
   men: [...series('mens-instagram', 9), 'map-men-1'],
-  women: ['olga-2', 'olga-4', 'tomasheva-1', 'tomasheva-5', 'tomasheva-6', ...series('map-women', 5)],
+  women: ['map-women-1', 'olga-2', 'olga-4', 'tomasheva-1', 'tomasheva-5', 'tomasheva-6', 'map-women-2', 'map-women-3', 'map-women-4', 'map-women-5'],
   color: ['elena-5', ...series('elena', 4), 'olga-3', 'olga-5', 'tomasheva-2', 'tomasheva-3', 'tomasheva-4', 'tomasheva-7', ...series('map-color', 5)],
   manicure: ['natalia-10', ...[1, 2, 3, 5, 9].map(index => 'natalia-' + index), 'map-manicure-1'],
   pedicure: [4, 6, 7, 8].map(index => 'natalia-' + index),
@@ -346,20 +346,14 @@ const galleries = {
 };
 
 document.querySelectorAll('.inline-gallery').forEach(root => {
-  const key = root.dataset.gallery;
-  const photos = galleries[key];
-  const toggle = root.querySelector('.gallery-toggle');
-  const panel = root.querySelector('.expand');
+  const photos = galleries[root.dataset.gallery];
   const stage = root.querySelector('.gallery-stage');
   const controls = root.querySelector('.gallery-controls');
   const count = controls.querySelector('span');
-  const label = toggle?.textContent;
   let current = 0;
   let touchX;
   let touchY;
 
-  const workGallery = root.closest('.team');
-  const fitPhoto = root.classList.contains('service-gallery') || Boolean(workGallery);
   let latestPhoto;
   let resizeAnimation;
 
@@ -383,23 +377,23 @@ document.querySelectorAll('.inline-gallery').forEach(root => {
     const image = document.createElement('img');
     latestPhoto = image;
     const subject = 'Пример работы';
-    if (fitPhoto && !offset) image.loading = 'lazy';
+    if (!offset && root.closest('[hidden]')) image.loading = 'lazy';
     image.src = 'assets/gallery/' + photos[index] + '.jpg';
     image.alt = subject + ', фото ' + (index + 1);
     image.style.setProperty('--photo-offset', offset < 0 ? '-14px' : '14px');
 
     function displayPhoto() {
       if (latestPhoto !== image) return;
-      if (fitPhoto && image.naturalWidth) fitStage(image);
+      if (image.naturalWidth) fitStage(image);
       stage.replaceChildren(image);
       count.textContent = (index + 1) + ' / ' + photos.length;
     }
 
-    if (fitPhoto && offset) {
+    if (offset) {
       image.decode().then(displayPhoto, () => {});
     } else {
       displayPhoto();
-      if (fitPhoto && !image.naturalWidth) {
+      if (!image.naturalWidth) {
         image.addEventListener('load', () => {
           if (latestPhoto === image) fitStage(image);
         }, { once: true });
@@ -408,23 +402,13 @@ document.querySelectorAll('.inline-gallery').forEach(root => {
   }
 
   controls.hidden = photos.length < 2;
-  if (!toggle) showPhoto();
-  toggle?.addEventListener('click', () => {
-    const opening = toggle.getAttribute('aria-expanded') === 'false';
-    toggle.setAttribute('aria-expanded', String(opening));
-    toggle.textContent = opening ? 'Свернуть фотографии' : label;
-    panel.inert = !opening;
-    if (opening && !stage.firstElementChild) showPhoto();
-    if (opening && workGallery) {
-      root.closest('.person').scrollIntoView({ behavior: reduceMotion.matches ? 'instant' : 'smooth', block: 'start' });
-    }
-  });
+  showPhoto();
   controls.addEventListener('click', event => {
     const direction = event.target.closest('[data-photo]')?.dataset.photo;
     if (direction) showPhoto(Number(direction));
   });
   root.addEventListener('keydown', event => {
-    if (panel?.inert || photos.length < 2 || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    if (photos.length < 2 || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
     event.preventDefault();
     showPhoto(event.key === 'ArrowLeft' ? -1 : 1);
   });
@@ -449,10 +433,7 @@ function updateTeamSlide() {
   const left = teamTrack.getBoundingClientRect().left;
   const distances = teamCards.map(card => Math.abs(card.getBoundingClientRect().left - left));
   const visibleSlide = distances.indexOf(Math.min(...distances));
-  if (visibleSlide !== teamSlide) {
-    teamCards[teamSlide].querySelector('.gallery-toggle[aria-expanded="true"]')?.click();
-    teamSlide = visibleSlide;
-  }
+  teamSlide = visibleSlide;
   teamSteps.forEach((button, index) => {
     if (index === teamSlide) button.setAttribute('aria-current', 'true');
     else button.removeAttribute('aria-current');
@@ -471,6 +452,89 @@ function scrollToTeamCard(index) {
 teamTrack.addEventListener('scroll', updateTeamSlide, { passive: true });
 teamSteps.forEach(button => button.addEventListener('click', () => scrollToTeamCard(Number(button.dataset.teamIndex))));
 teamArrows.forEach(button => button.addEventListener('click', () => scrollToTeamCard(teamSlide + Number(button.dataset.teamStep))));
+
+const teamViewer = document.querySelector('#team-viewer');
+const teamViewerTitle = teamViewer.querySelector('h3');
+const teamViewerStage = teamViewer.querySelector('.team-viewer-stage');
+const teamViewerCount = teamViewer.querySelector('.team-viewer-progress span');
+const teamViewerPreviews = teamViewer.querySelectorAll('[data-team-preview]');
+const teamViewerClose = teamViewer.querySelector('.team-viewer-close');
+let activeTeamGallery;
+let teamPhoto = 0;
+let teamPhotoRequest = 0;
+
+async function renderTeamPhoto(offset = 0) {
+  const trigger = activeTeamGallery;
+  const photos = galleries[trigger.dataset.teamGallery];
+  const indexAt = index => (index + photos.length) % photos.length;
+  const source = index => 'assets/gallery/' + photos[indexAt(index)] + '.jpg';
+  teamPhoto = indexAt(teamPhoto + offset);
+  const index = teamPhoto;
+  const request = ++teamPhotoRequest;
+  const image = new Image();
+  image.alt = teamViewerTitle.textContent + ', фото ' + (index + 1);
+  image.src = source(index);
+  try { await image.decode(); } catch { return; }
+  if (request !== teamPhotoRequest || activeTeamGallery !== trigger) return;
+  teamViewerStage.style.setProperty('--team-work', 'url("' + image.src + '")');
+  teamViewerStage.replaceChildren(image);
+  teamViewerCount.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(photos.length).padStart(2, '0');
+  teamViewerPreviews.forEach(preview => { preview.src = source(index + Number(preview.dataset.teamPreview)); });
+}
+
+function closeTeamViewer(restoreFocus) {
+  const trigger = activeTeamGallery;
+  if (!trigger) return;
+  teamViewer.inert = true;
+  trigger.setAttribute('aria-expanded', 'false');
+  activeTeamGallery = undefined;
+  if (restoreFocus) trigger.focus();
+}
+
+teamTrack.querySelectorAll('[data-team-gallery]').forEach(trigger => {
+  trigger.addEventListener('click', () => {
+    if (activeTeamGallery === trigger) {
+      closeTeamViewer(false);
+      return;
+    }
+    closeTeamViewer(false);
+    activeTeamGallery = trigger;
+    teamPhoto = 0;
+    trigger.setAttribute('aria-expanded', 'true');
+    teamViewerTitle.textContent = trigger.closest('.person').querySelector('h3').textContent;
+    teamViewerStage.replaceChildren();
+    teamViewerPreviews.forEach(preview => preview.removeAttribute('src'));
+    teamViewerCount.textContent = '';
+    teamViewer.inert = false;
+    renderTeamPhoto();
+    teamViewerClose.focus({ preventScroll: true });
+    teamViewer.scrollIntoView({ behavior: reduceMotion.matches ? 'instant' : 'smooth', block: 'nearest' });
+  });
+});
+teamViewerClose.addEventListener('click', () => closeTeamViewer(true));
+teamViewer.querySelectorAll('[data-team-photo]').forEach(button => {
+  button.addEventListener('click', () => renderTeamPhoto(Number(button.dataset.teamPhoto)));
+});
+teamViewer.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    closeTeamViewer(true);
+  } else if (['ArrowLeft', 'ArrowRight'].includes(event.key)) {
+    event.preventDefault();
+    renderTeamPhoto(event.key === 'ArrowLeft' ? -1 : 1);
+  }
+});
+let teamSwipe;
+teamViewerStage.addEventListener('touchstart', event => {
+  const touch = event.changedTouches[0];
+  teamSwipe = { x: touch.clientX, y: touch.clientY };
+}, { passive: true });
+teamViewerStage.addEventListener('touchend', event => {
+  if (!teamSwipe) return;
+  const touch = event.changedTouches[0];
+  const dx = touch.clientX - teamSwipe.x;
+  if (Math.abs(dx) > Math.max(36, Math.abs(touch.clientY - teamSwipe.y))) renderTeamPhoto(dx > 0 ? -1 : 1);
+  teamSwipe = undefined;
+}, { passive: true });
 
 const studioView = document.querySelector('#studio-view');
 const studioThumbs = Array.from(document.querySelectorAll('.studio-thumb'));
@@ -537,19 +601,8 @@ document.querySelectorAll('.faq-card').forEach(card => {
   });
 });
 
-if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion.matches) {
-  document.querySelectorAll('.person, .gift-paper').forEach(card => {
-    card.addEventListener('pointermove', event => {
-      const bounds = card.getBoundingClientRect();
-      card.style.setProperty('--pointer-x', (event.clientX - bounds.left) + 'px');
-      card.style.setProperty('--pointer-y', (event.clientY - bounds.top) + 'px');
-    });
-  });
-}
-
 const reviewRows = document.querySelector('.review-rows');
 const reviewDialog = document.querySelector('#review-dialog');
-const reviewTracks = Array.from(reviewRows.querySelectorAll('.review-track'));
 reviewRows.querySelectorAll('.review-group').forEach(group => {
   const duplicate = group.cloneNode(true);
   duplicate.setAttribute('aria-hidden', 'true');
@@ -562,28 +615,6 @@ function updateReviewMotion() {
   reviewRows.classList.toggle('moving', moving);
   reviewRows.querySelectorAll('.review-duplicate').forEach(group => { group.hidden = !moving; });
 }
-document.querySelectorAll('[data-review-step]').forEach(button => {
-  button.addEventListener('click', () => {
-    const direction = Number(button.dataset.reviewStep);
-    reviewTracks.forEach(track => {
-      const group = track.firstElementChild;
-      const row = track.parentElement;
-      const animation = track.getAnimations().find(item => item.animationName === 'reviews-flow');
-      if (animation && animation.currentTime !== null) {
-        const duration = animation.effect.getTiming().duration;
-        const step = duration / group.childElementCount;
-        const position = animation.currentTime + (row.classList.contains('reverse') ? -1 : 1) * direction * step;
-        animation.currentTime = ((position % duration) + duration) % duration;
-      } else if (row.scrollWidth > row.clientWidth) {
-        row.scrollBy({ left: direction * group.firstElementChild.offsetWidth, behavior: 'instant' });
-      } else if (direction > 0) {
-        group.append(group.firstElementChild);
-      } else {
-        group.prepend(group.lastElementChild);
-      }
-    });
-  });
-});
 reduceMotion.addEventListener('change', updateReviewMotion);
 updateReviewMotion();
 reviewRows.addEventListener('click', event => {
@@ -596,3 +627,85 @@ reviewRows.addEventListener('click', event => {
   reviewDialog.showModal();
 });
 reviewDialog.querySelector('.review-close').addEventListener('click', () => reviewDialog.close());
+
+const pointerInput = matchMedia('(hover: hover) and (pointer: fine)');
+const surfaces = '.service-tab, .service-panel, .price-results, .price-sub li, .gift-paper, .person, .team-viewer-card, .faq-card, .studio-thumb, .map-card, .studio-view';
+document.querySelectorAll(surfaces).forEach(surface => {
+  surface.classList.add('pointer-surface');
+  const sheen = document.createElement('span');
+  sheen.className = 'pointer-sheen';
+  sheen.setAttribute('aria-hidden', 'true');
+  surface.append(sheen);
+});
+
+const heroScene = document.querySelector('.hero-scene');
+const heroLight = document.querySelector('#hero-pointer-light');
+const heroWarp = document.querySelector('#hero-ribbon-warp feDisplacementMap');
+const heroFlow = document.querySelector('#hero-ribbon-warp feTurbulence');
+const limitedUnit = value => Math.min(1, Math.max(0, value));
+let pointerSection;
+let pointerSurface;
+let pointerPosition;
+let pointerFrame;
+
+function paintPointer() {
+  pointerFrame = undefined;
+  const { x, y, surface, section } = pointerPosition;
+  if (pointerSection !== section) {
+    pointerSection?.classList.remove('pointer-in');
+    pointerSection = section;
+  }
+  if (pointerSurface !== surface) {
+    pointerSurface?.classList.remove('pointer-lit');
+    pointerSurface = surface;
+  }
+  const bounds = section.getBoundingClientRect();
+  const u = limitedUnit((x - bounds.left) / bounds.width);
+  const v = limitedUnit((y - bounds.top) / bounds.height);
+  section.style.setProperty('--decor-x', (100 * u).toFixed(2) + '%');
+  section.style.setProperty('--decor-y', (100 * v).toFixed(2) + '%');
+  section.style.setProperty('--drift-x', ((u - .5) * 36).toFixed(2) + 'px');
+  section.style.setProperty('--drift-y', ((v - .5) * 24).toFixed(2) + 'px');
+  section.classList.add('pointer-in');
+  if (surface) {
+    const card = surface.getBoundingClientRect();
+    surface.style.setProperty('--surface-x', (x - card.left) + 'px');
+    surface.style.setProperty('--surface-y', (y - card.top) + 'px');
+    surface.classList.add('pointer-lit');
+  }
+  if (section.classList.contains('hero')) {
+    const art = heroScene.getBoundingClientRect();
+    const artX = (x - art.left) / art.width;
+    const artY = (y - art.top) / art.height;
+    heroLight.setAttribute('cx', (artX * 2172).toFixed(1));
+    heroLight.setAttribute('cy', (artY * 724).toFixed(1));
+    heroWarp.setAttribute('scale', (6 + 10 * u + 7 * v).toFixed(1));
+    heroFlow.setAttribute('baseFrequency', (.004 + u * .005).toFixed(4) + ' ' + (.012 + v * .005).toFixed(4));
+  }
+}
+
+function clearPointer() {
+  if (pointerFrame !== undefined) cancelAnimationFrame(pointerFrame);
+  pointerFrame = undefined;
+  pointerSection?.classList.remove('pointer-in');
+  pointerSurface?.classList.remove('pointer-lit');
+  pointerSection = undefined;
+  pointerSurface = undefined;
+}
+
+document.querySelectorAll('main > section').forEach(section => {
+  if (!section.matches('.hero, .review-section')) {
+    const filament = document.createElement('span');
+    filament.className = 'section-filament';
+    filament.setAttribute('aria-hidden', 'true');
+    section.prepend(filament);
+  }
+  section.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || !pointerInput.matches || reduceMotion.matches) return;
+    pointerPosition = { x: event.clientX, y: event.clientY, surface: event.target.closest('.pointer-surface'), section };
+    if (pointerFrame === undefined) pointerFrame = requestAnimationFrame(paintPointer);
+  }, { passive: true });
+  section.addEventListener('pointerleave', clearPointer);
+});
+pointerInput.addEventListener('change', clearPointer);
+reduceMotion.addEventListener('change', clearPointer);
