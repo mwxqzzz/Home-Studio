@@ -1,26 +1,4 @@
 
-const heroLogo = document.querySelector('.hero-logo');
-const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
-if (heroLogo && !motionPreference.matches) {
-  heroLogo.classList.add('logo-preparing');
-  const original = new Image();
-  original.src = heroLogo.querySelector('#brand-original').getAttribute('href');
-  original.decode().then(() => {
-    heroLogo.classList.remove('logo-preparing');
-    if (motionPreference.matches || heroLogo.getBoundingClientRect().bottom <= 0) return;
-    const form = heroLogo.querySelector('.logo-flow animate');
-    const drop = heroLogo.querySelector('.logo-drop animateMotion');
-    if (!form?.beginElement || !drop?.beginElement) return;
-    heroLogo.classList.add('logo-playing');
-    form.beginElement();
-    drop.beginElementAt(2.53);
-    const finish = () => heroLogo.classList.remove('logo-playing');
-    heroLogo.querySelector('.logo-final').addEventListener('animationend', finish, { once: true });
-    // If the user switches motion off mid-sequence, show the original immediately.
-    motionPreference.addEventListener('change', finish, { once: true });
-  }).catch(() => heroLogo.classList.remove('logo-preparing'));
-}
-
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 if ('IntersectionObserver' in window && !reduceMotion.matches) {
   const observer = new IntersectionObserver(entries => {
@@ -571,8 +549,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion.ma
 
 const reviewRows = document.querySelector('.review-rows');
 const reviewDialog = document.querySelector('#review-dialog');
-const reviewToggle = document.querySelector('.review-toggle');
-let pauseReviews = false;
+const reviewTracks = Array.from(reviewRows.querySelectorAll('.review-track'));
 reviewRows.querySelectorAll('.review-group').forEach(group => {
   const duplicate = group.cloneNode(true);
   duplicate.setAttribute('aria-hidden', 'true');
@@ -581,16 +558,31 @@ reviewRows.querySelectorAll('.review-group').forEach(group => {
   group.after(duplicate);
 });
 function updateReviewMotion() {
-  const moving = !pauseReviews && !reduceMotion.matches;
+  const moving = !reduceMotion.matches;
   reviewRows.classList.toggle('moving', moving);
-  reviewToggle.hidden = reduceMotion.matches;
-  reviewToggle.setAttribute('aria-pressed', String(pauseReviews));
-  reviewToggle.textContent = moving ? 'Остановить движение' : 'Возобновить движение';
   reviewRows.querySelectorAll('.review-duplicate').forEach(group => { group.hidden = !moving; });
 }
-reviewToggle.addEventListener('click', () => {
-  pauseReviews = !pauseReviews;
-  updateReviewMotion();
+document.querySelectorAll('[data-review-step]').forEach(button => {
+  button.addEventListener('click', () => {
+    const direction = Number(button.dataset.reviewStep);
+    reviewTracks.forEach(track => {
+      const group = track.firstElementChild;
+      const row = track.parentElement;
+      const animation = track.getAnimations().find(item => item.animationName === 'reviews-flow');
+      if (animation && animation.currentTime !== null) {
+        const duration = animation.effect.getTiming().duration;
+        const step = duration / group.childElementCount;
+        const position = animation.currentTime + (row.classList.contains('reverse') ? -1 : 1) * direction * step;
+        animation.currentTime = ((position % duration) + duration) % duration;
+      } else if (row.scrollWidth > row.clientWidth) {
+        row.scrollBy({ left: direction * group.firstElementChild.offsetWidth, behavior: 'instant' });
+      } else if (direction > 0) {
+        group.append(group.firstElementChild);
+      } else {
+        group.prepend(group.lastElementChild);
+      }
+    });
+  });
 });
 reduceMotion.addEventListener('change', updateReviewMotion);
 updateReviewMotion();

@@ -8,7 +8,8 @@
   <title>Home Studio | Студия красоты в Минске</title>
   <link rel="icon" href="assets/logo.png">
   <link rel="stylesheet" href="styles.css?v=booking-reference-layout">
-  <script src="site.js?v=studio-arrows" defer></script>
+  <link rel="stylesheet" href="studio-design.css?v=rose-gold">
+  <script src="site.js?v=rose-gold" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">К содержанию</a>
@@ -36,93 +37,35 @@
     <a class="button" href="https://dikidi.ru/1066158">Записаться онлайн</a>
   </dialog>
   <main id="main">
+    <svg class="design-symbols" aria-hidden="true" focusable="false"><symbol id="motif-chair" viewBox="0 0 22 22"><path d="M4 12V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4M4 17l1 3m13-3-1 3M3 11a2 2 0 0 1 2 2v1h12v-1a2 2 0 1 1 4 0v2a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3v-2a2 2 0 0 1 2-2Z"/></symbol><symbol id="motif-calendar" viewBox="0 0 22 22"><rect x="3" y="5" width="16" height="14" rx="2"/><path d="M7 3v4m8-4v4M3 9h16m-11 5 2 2 4-5"/></symbol><symbol id="motif-people" viewBox="0 0 22 22"><circle cx="8" cy="7" r="3"/><path d="M2 19v-2a6 6 0 0 1 12 0v2M15 4a3 3 0 0 1 0 6m1 3a5 5 0 0 1 4 5v1"/></symbol><symbol id="motif-pin" viewBox="0 0 22 22"><path d="M18 9c0 5-7 10-7 10S4 14 4 9a7 7 0 1 1 14 0Z"/><circle cx="11" cy="9" r="2"/></symbol><symbol id="motif-phone" viewBox="0 0 22 22"><path d="m7 3 3 4-2 3c1 2 2 3 4 4l3-2 4 3-1 3c-1 2-5 1-10-3S2 6 4 4z"/></symbol><symbol id="motif-clock" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8"/><path d="M11 6v5l3 2"/></symbol><symbol id="motif-search" viewBox="0 0 22 22"><circle cx="9.5" cy="9.5" r="5.5"/><path d="m14 14 4 4"/></symbol><symbol id="motif-men" viewBox="0 0 22 22"><g><circle cx="5.5" cy="5.5" r="2.5"/><path d="m7.5 7.5 12 12"/></g><g><circle cx="5.5" cy="16.5" r="2.5"/><path d="M7.5 14.5 19.5 2.5"/></g></symbol><symbol id="motif-women" viewBox="0 0 22 22"><path pathLength="1" d="M18.5 3.5C8 2 4 9 4 16c0 2 1.4 3.5 4 3.5 4 0 7-2 7-5 0-2-1.5-3-3-3-2 0-3.5 1.5-3.5 3.5M8 9.5C13 9 16.5 6 18.5 3.5"/></symbol><symbol id="motif-color" viewBox="0 0 22 22"><path d="M11 2.5C8 7 4.5 10 4.5 14a6.5 6.5 0 0 0 13 0c0-4-3.5-7-6.5-11.5Z"/><path d="M8 14.5c0 1.7 1.3 3 3 3"/></symbol><symbol id="motif-manicure" viewBox="0 0 22 22"><path d="M6 10a5 5 0 0 1 10 0v6a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4zM6 12c2.5-2 7.5-2 10 0M18 3v4m-2-2h4"/></symbol><symbol id="motif-pedicure" viewBox="0 0 22 22"><path d="M9.5 9c4-1 7 2 6.5 5.5-.5 4-3 6-6.2 5.5-2.4-.4-3.8-2.4-3.5-4.7.3-2-1-4.9 3.2-6.3Z"/><circle cx="14.4" cy="4.7" r="2.2"/><path d="M9 5.7h.01M6.5 7.5h.01"/></symbol><symbol id="motif-brows" viewBox="0 0 22 22"><path d="M2.5 13c5-7 11-7 17 0M5 4l2 3m4-4v3m6-2-2 3"/><path d="M6 14c2.8 2.8 7.2 2.8 10 0"/></symbol></svg>
     <section class="hero" aria-labelledby="hero-title">
-      <svg class="hero-ornament" viewBox="0 0 1600 700" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id="hero-ribbon-fill" x2=".82" y2="1">
-            <stop stop-color="#fff9f4" stop-opacity=".12"/>
-            <stop offset=".57" stop-color="#d4a191" stop-opacity=".36"/>
-            <stop offset="1" stop-color="#b8826e" stop-opacity=".18"/>
-          </linearGradient>
-          <linearGradient id="hero-arc-stroke" x2="1" y2=".1">
-            <stop stop-color="#b8806a" stop-opacity="0"/>
-            <stop offset=".23" stop-color="#fffaf6" stop-opacity=".95"/>
-            <stop offset=".52" stop-color="#b8806a" stop-opacity=".65"/>
-            <stop offset="1" stop-color="#b8806a" stop-opacity="0"/>
-          </linearGradient>
-          <linearGradient id="hero-ribbon-edge">
-            <stop stop-color="#b8806a" stop-opacity=".55"/>
-            <stop offset=".46" stop-color="#fffaf6"/>
-            <stop offset="1" stop-color="#fffaf6" stop-opacity=".48"/>
-          </linearGradient>
-        </defs>
-        <g class="hero-ribbon-top">
-          <path d="M0 0H452C377 83 290 66 188 99C92 131 41 218 0 252Z" fill="url(#hero-ribbon-fill)"/>
-          <path d="M0 148C147 57 285 98 392 0M0 252C41 218 92 131 188 99C290 66 377 83 452 0" fill="none" stroke="url(#hero-ribbon-edge)" stroke-width="1.3"/>
-          <path d="M99 82Q105 48 142 48Q136 81 99 82Z" fill="none" stroke="#bd896f" stroke-width="1.2"/>
-        </g>
-        <path class="hero-arc" d="M875 492C938 245 1198 -43 1600 84" fill="none" stroke="url(#hero-arc-stroke)" stroke-width="1.4"/>
-        <path d="M922 700C1096 560 1197 571 1326 573C1504 577 1539 412 1600 355V700Z" fill="url(#hero-ribbon-fill)"/>
-        <path d="M922 700C1096 560 1197 571 1326 573C1504 577 1539 412 1600 355M1176 700C1306 593 1463 620 1600 497" fill="none" stroke="url(#hero-ribbon-edge)" stroke-width="1.4"/>
-      </svg>
-      <p class="hero-label">HOME STUDIO</p>
-      <div class="wrap hero-layout"><div class="hero-content"><h1 id="hero-title">Студия красоты<br>в&nbsp;Минске</h1><p>Стрижки и&nbsp;окрашивание, маникюр, педикюр, брови и&nbsp;ресницы в&nbsp;Home Studio</p><div class="hero-actions"><a class="button" href="https://dikidi.ru/1066158">Записаться онлайн</a><a class="button secondary" href="#services">Выбрать услугу</a></div></div>
-      <div class="hero-emblem">
-        <svg class="hero-logo" viewBox="143 36 610 390" role="img" aria-labelledby="hero-logo-title">
-          <title id="hero-logo-title">Логотип Home Studio</title>
-          <defs>
-            <image id="brand-original" href="assets/logo-original.png" width="900" height="450" />
-            <clipPath id="logo-s"><path d="M500 43H750V420H476V303H480V271L513 221Q589 184 650 229Q607 193 568 186Q526 170 479 188L479 132L500 95Z"/></clipPath>
-            <clipPath id="logo-h-left"><path d="M151 46H264V233L295 242L298 253L271 268L273 374L302 407H150Z M264 47H301V75H264Z"/></clipPath>
-            <clipPath id="logo-h-top"><path d="M368 45H502V81H459V201Q431 229 399 238L396 104L368 80Z"/></clipPath>
-            <clipPath id="logo-h-bottom"><path d="M361 409V378H397V272Q438 270 458 252V373L483 394L483 410Z"/></clipPath>
-            <clipPath id="logo-ribbon"><path d="M200 280Q221 234 264 232L359 231Q430 235 486 197Q556 164 652 222L658 236Q594 186 513 222Q471 247 435 268Q394 284 341 273L290 260Q231 252 207 287Z"/></clipPath>
-            <clipPath id="logo-small"><path d="M265 153H300V232H265Z"/></clipPath>
-            <clipPath id="logo-bottle"><path d="M303 146H342V232H303Z"/></clipPath>
-            <clipPath id="logo-pump"><path d="M308 130H344V153H308Z"/></clipPath>
-            <clipPath id="logo-jar"><path d="M343 189H394V235H343Z"/></clipPath>
-            <mask id="logo-s-draw" x="470" y="43" width="276" height="376" maskUnits="userSpaceOnUse">
-              <path class="logo-s-stroke" d="M712 54C690 127 674 56 607 64C549 64 507 111 518 162C526 196 573 188 635 222C688 252 718 296 689 350C666 396 615 418 557 391C514 371 488 343 483 303" pathLength="1" fill="none" stroke="white" stroke-width="144" stroke-linecap="round"/>
-            </mask>
-            <mask id="logo-ribbon-draw" x="197" y="173" width="464" height="118" maskUnits="userSpaceOnUse">
-              <path class="logo-ribbon-stroke" d="M203 281C232 242 271 247 312 253C385 270 433 257 474 225C527 182 585 175 654 226" pathLength="1" fill="none" stroke="white" stroke-width="57" stroke-linecap="round"/>
-            </mask>
-            <linearGradient id="logo-drop-glaze" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f6d8ad"/><stop offset=".48" stop-color="#c88c57"/><stop offset="1" stop-color="#9a572e"/></linearGradient>
-          </defs>
-          <use class="logo-final" href="#brand-original"/>
-          <g class="logo-pieces" aria-hidden="true">
-            <use href="#brand-original" clip-path="url(#logo-s)" mask="url(#logo-s-draw)"/>
-            <path class="logo-flow" d="M707 63C685 111 654 75 614 80C568 84 540 114 541 146C542 185 586 194 627 218C676 248 701 289 687 333C672 382 626 402 585 394C537 387 507 360 488 327" fill="none" stroke="#45271c" stroke-linecap="round" pathLength="1">
-              <animate attributeName="d" begin="indefinite" dur="1.10s" fill="freeze" values="M687 93C660 109 661 55 617 95C581 129 535 101 543 149C551 200 604 169 610 219C616 261 708 270 673 314C636 362 663 391 582 385C540 382 507 365 493 341;M707 63C685 111 654 75 614 80C568 84 540 114 541 146C542 185 586 194 627 218C676 248 701 289 687 333C672 382 626 402 585 394C537 387 507 360 488 327" calcMode="spline" keySplines=".18 .64 .31 1"/>
-            </path>
-            <g class="logo-h-left"><use href="#brand-original" clip-path="url(#logo-h-left)"/></g>
-            <g class="logo-h-top"><use href="#brand-original" clip-path="url(#logo-h-top)"/></g>
-            <g class="logo-h-bottom"><use href="#brand-original" clip-path="url(#logo-h-bottom)"/></g>
-            <g class="logo-small"><use href="#brand-original" clip-path="url(#logo-small)"/></g>
-            <g class="logo-bottle"><use href="#brand-original" clip-path="url(#logo-bottle)"/><g class="logo-pump"><use href="#brand-original" clip-path="url(#logo-pump)"/></g></g>
-            <g class="logo-jar"><use href="#brand-original" clip-path="url(#logo-jar)"/></g>
-            <use href="#brand-original" clip-path="url(#logo-ribbon)" mask="url(#logo-ribbon-draw)"/>
-            <g class="logo-drop"><animateMotion begin="indefinite" dur="1.09s" path="M337 142 C341 152 342 163 342 177 C342 198 339 214 342 227 C349 237 372 233 396 229 C418 226 438 215 452 207 C456 239 455 276 455 306 C456 335 458 363 470 384 C476 401 481 421 485 446" keyPoints="0;0.04;0.20;0.46;0.84;1" keyTimes="0;.13;.31;.51;.83;1" calcMode="spline" keySplines=".35 0 .75 1;.34 0 .64 1;.30 .02 .64 1;.30 .02 .62 1;.36 0 1 1"/><path d="M0-9C2-5 6-1 6 3A6 6 0 0 1-6 3C-6-1-2-5 0-9Z" fill="url(#logo-drop-glaze)"/><path d="M-2-3Q-4 1-3 3" fill="none" stroke="#fff0dc" stroke-linecap="round" opacity=".68"/></g>
-          </g>
-        </svg>
+      <div class="hero-artwork"><img src="assets/rose-gold-hero.jpg" alt="Розово-золотая монограмма Home Studio" fetchpriority="high"></div>
+      <svg class="hero-sweep" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 99C132 15 396 70 730 72C1047 74 1288 131 1440 0V100H0Z" fill="currentColor"/></svg>
+      <div class="wrap hero-layout">
+        <div class="hero-content">
+          <p class="hero-label">HOME STUDIO</p>
+          <h1 id="hero-title">Студия красоты<br><em>в&nbsp;Минске</em></h1>
+          <p class="hero-description">Стрижки и&nbsp;окрашивание, маникюр, педикюр, брови и&nbsp;ресницы в&nbsp;Home Studio</p>
+          <div class="hero-actions"><a class="button" href="https://dikidi.ru/1066158">Записаться онлайн</a><a class="button secondary" href="#services">Выбрать услугу</a></div>
+        </div>
+        <div class="hero-facts"><a href="#contacts">Минск, Ленинский район</a><span>Пн-сб, 10:00-21:00</span></div>
       </div>
-      <div class="hero-facts"><a href="#contacts">Минск, Ленинский район</a><span>Пн-сб, 10:00-21:00</span></div></div>
     </section>
     <section class="wrap section" id="services" aria-labelledby="services-title">
       <div class="services reveal">
         <div class="service-nav">
-          <div class="section-head"><h2 id="services-title">Наши услуги</h2></div>
+          <div class="section-head"><p class="design-eyebrow" aria-hidden="true">УСЛУГИ СТУДИИ</p><h2 id="services-title">Наши <em>услуги</em></h2></div>
         <div class="service-tabs" role="tablist" aria-label="Услуги студии" aria-orientation="vertical">
-          <button type="button" class="service-tab" role="tab" id="service-tab-men" aria-controls="service-panel-men" aria-selected="false" tabindex="-1">Мужские стрижки<span aria-hidden="true">›</span></button>
-          <button type="button" class="service-tab" role="tab" id="service-tab-women" aria-controls="service-panel-women" aria-selected="true" tabindex="0">Женские стрижки<span aria-hidden="true">›</span></button>
-          <button type="button" class="service-tab" role="tab" id="service-tab-color" aria-controls="service-panel-color" aria-selected="false" tabindex="-1">Окрашивание волос<span aria-hidden="true">›</span></button>
-          <button type="button" class="service-tab" role="tab" id="service-tab-manicure" aria-controls="service-panel-manicure" aria-selected="false" tabindex="-1">Маникюр<span aria-hidden="true">›</span></button>
-          <button type="button" class="service-tab" role="tab" id="service-tab-pedicure" aria-controls="service-panel-pedicure" aria-selected="false" tabindex="-1">Педикюр<span aria-hidden="true">›</span></button>
-          <button type="button" class="service-tab" role="tab" id="service-tab-brows" aria-controls="service-panel-brows" aria-selected="false" tabindex="-1">Брови и ресницы<span aria-hidden="true">›</span></button>
+          <button type="button" class="service-tab" role="tab" id="service-tab-men" aria-controls="service-panel-men" aria-selected="true" tabindex="0"><svg class="design-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#motif-men"/></svg>Мужские стрижки<span aria-hidden="true">›</span></button>
+          <button type="button" class="service-tab" role="tab" id="service-tab-women" aria-controls="service-panel-women" aria-selected="false" tabindex="-1"><svg class="design-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#motif-women"/></svg>Женские стрижки<span aria-hidden="true">›</span></button>
+          <button type="button" class="service-tab" role="tab" id="service-tab-color" aria-controls="service-panel-color" aria-selected="false" tabindex="-1"><svg class="design-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#motif-color"/></svg>Окрашивание волос<span aria-hidden="true">›</span></button>
+          <button type="button" class="service-tab" role="tab" id="service-tab-manicure" aria-controls="service-panel-manicure" aria-selected="false" tabindex="-1"><svg class="design-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#motif-manicure"/></svg>Маникюр<span aria-hidden="true">›</span></button>
+          <button type="button" class="service-tab" role="tab" id="service-tab-pedicure" aria-controls="service-panel-pedicure" aria-selected="false" tabindex="-1"><svg class="design-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#motif-pedicure"/></svg>Педикюр<span aria-hidden="true">›</span></button>
+          <button type="button" class="service-tab" role="tab" id="service-tab-brows" aria-controls="service-panel-brows" aria-selected="false" tabindex="-1"><svg class="design-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#motif-brows"/></svg>Брови и ресницы<span aria-hidden="true">›</span></button>
           </div>
         </div>
         <div class="service-panels">
-          <article class="service-panel" role="tabpanel" id="service-panel-men" aria-labelledby="service-tab-men" tabindex="0" hidden>
+          <article class="service-panel" role="tabpanel" id="service-panel-men" aria-labelledby="service-tab-men" tabindex="0">
             <div class="inline-gallery service-gallery" data-gallery="men"><figure class="gallery-stage"></figure><div class="gallery-controls" hidden><button class="icon-button" type="button" data-photo="-1" aria-label="Предыдущая фотография">←</button><span aria-live="polite"></span><button class="icon-button" type="button" data-photo="1" aria-label="Следующая фотография">→</button></div></div>
             <div class="service-summary">
               <div>
@@ -132,7 +75,7 @@
             <div class="service-actions"><a class="button" href="#choose" data-price-link="men">Смотреть цены</a><a class="service-book" href="https://dikidi.ru/1066158">Записаться</a></div>
             </div>
           </article>
-          <article class="service-panel" role="tabpanel" id="service-panel-women" aria-labelledby="service-tab-women" tabindex="0">
+          <article class="service-panel" role="tabpanel" id="service-panel-women" aria-labelledby="service-tab-women" tabindex="0" hidden>
             <div class="inline-gallery service-gallery" data-gallery="women"><figure class="gallery-stage"></figure><div class="gallery-controls" hidden><button class="icon-button" type="button" data-photo="-1" aria-label="Предыдущая фотография">←</button><span aria-live="polite"></span><button class="icon-button" type="button" data-photo="1" aria-label="Следующая фотография">→</button></div></div>
             <div class="service-summary">
               <div>
@@ -186,9 +129,9 @@
       </div>
     </section>
     <section class="section price-section" id="choose" aria-labelledby="prices-title">
-      <div class="wrap price-layout reveal"><div class="section-head"><h2 id="prices-title">Стоимость <em>услуг студии</em></h2></div>
+      <div class="wrap price-layout reveal"><div class="section-head"><p class="design-eyebrow" aria-hidden="true">ЦЕНЫ</p><h2 id="prices-title">Стоимость <em>услуг студии</em></h2></div>
       <div class="price-content">
-        <div class="price-filters"><div><label for="price-query">Поиск по названию</label><div class="price-search"><input id="price-query" type="search" placeholder="Например, стрижка машинкой" autocomplete="off"><button class="icon-button price-clear" type="button" aria-label="Очистить поиск" hidden>×</button></div></div><div class="price-categories" role="group" aria-label="Категории услуг">
+        <div class="price-filters"><div><label for="price-query">Поиск по названию</label><div class="price-search"><svg class="design-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#motif-search"/></svg><input id="price-query" type="search" placeholder="Например, стрижка машинкой" autocomplete="off"><button class="icon-button price-clear" type="button" aria-label="Очистить поиск" hidden>×</button></div></div><div class="price-categories" role="group" aria-label="Категории услуг">
           <span class="price-indicator" aria-hidden="true"></span>
           <button class="price-filter" type="button" data-price-filter="all" aria-controls="price-results" aria-pressed="true"><svg class="price-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg>Все услуги</button>
           <button class="price-filter" type="button" data-price-filter="men" aria-controls="price-results" aria-pressed="false"><svg class="price-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g><circle cx="5.5" cy="5.5" r="2.5"/><path d="m7.5 7.5 12 12"/></g><g><circle cx="5.5" cy="16.5" r="2.5"/><path d="M7.5 14.5 19.5 2.5"/></g></svg>Мужские стрижки</button>
@@ -272,9 +215,9 @@
           <h2 id="studio-title">Загляните <em>в студию</em></h2>
           <p class="studio-description">Посмотрите, где проходят процедуры и можно отдохнуть перед визитом к мастеру.</p>
           <ul class="studio-spaces">
-            <li>Парикмахерский зал</li>
-            <li>Зона маникюра</li>
-            <li>Комфортное ожидание</li>
+            <li><span class="studio-space-icon"><svg class="design-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#motif-men"/></svg></span><span>Парикмахерский зал</span></li>
+            <li><span class="studio-space-icon"><svg class="design-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#motif-manicure"/></svg></span><span>Зона маникюра</span></li>
+            <li><span class="studio-space-icon"><svg class="design-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#motif-chair"/></svg></span><span>Комфортное ожидание</span></li>
           </ul>
           <button class="button studio-next" type="button" aria-controls="studio-view">Смотреть интерьер</button>
         </div>
@@ -282,7 +225,7 @@
     </section>
     <section class="wrap section" id="certificate" aria-labelledby="gift-title">
       <div class="gift reveal">
-        <div class="section-head"><div><h2 id="gift-title">Подарочные <em>сертификаты</em></h2><p>Варианты оформления для согласования</p></div><a class="button outline" href="tel:+375447936762">Узнать о&nbsp;сертификатах</a></div>
+        <div class="section-head"><div><p class="design-eyebrow" aria-hidden="true">HOME STUDIO</p><h2 id="gift-title">Подарочные <em>сертификаты</em></h2><p>Варианты оформления для согласования</p></div><a class="button outline" href="tel:+375447936762">Узнать о&nbsp;сертификатах</a></div>
         <div class="gift-grid" aria-label="Четыре образца оформления"><div class="gift-paper" aria-hidden="true"><img src="assets/logo.png" alt="" loading="lazy"></div><div class="gift-paper" aria-hidden="true"><img src="assets/logo.png" alt="" loading="lazy"></div><div class="gift-paper" aria-hidden="true"><img src="assets/logo.png" alt="" loading="lazy"></div><div class="gift-paper" aria-hidden="true"><img src="assets/logo.png" alt="" loading="lazy"></div></div>
       </div>
     </section>
@@ -316,8 +259,10 @@
       </div>
     </section>
     <section class="section review-section" id="reviews" aria-labelledby="reviews-title">
-      <div class="wrap section-head reveal"><h2 id="reviews-title">Отзывы <em>наших клиентов</em></h2><button class="button outline review-toggle" type="button" aria-pressed="false">Остановить движение</button></div>
-      <div class="review-rows reveal">
+      <div class="wrap section-head reveal"><h2 id="reviews-title">Отзывы <em>наших клиентов</em></h2></div>
+      <div class="wrap review-carousel reveal">
+        <button class="icon-button review-step" type="button" data-review-step="-1" aria-label="Предыдущие отзывы" aria-controls="review-rows">‹</button>
+        <div class="review-rows" id="review-rows">
         <div class="review-row" aria-label="Первая лента отзывов"><div class="review-track"><div class="review-group">
           <button class="review-card" type="button" data-review="Светлана благодарит Ольгу Томашеву за микромелирование и советы по уходу. Пишет, что ей понравилось общение с мастером и результат"><span class="review-meta"><span class="initials" aria-hidden="true">С</span><span><strong>Светлана Р.</strong><span class="review-source">DIKIDI</span></span><span class="review-rating" aria-label="5 из 5">5/5</span></span><span class="review-quote">«Мои волосы благодаря вам стали лучше»</span><span class="review-read">Читать отзыв</span></button>
           <button class="review-card" type="button" data-review="Надежде понравились стрижка, отношение мастера и атмосфера в салоне. Она выбрала студию по отзывам и осталась довольна"><span class="review-meta"><span class="initials" aria-hidden="true">Н</span><span><strong>Надежда</strong><span class="review-source">Яндекс Карты</span></span></span><span class="review-quote">«Мастер очень аккуратно сделала свою работу»</span><span class="review-read">Читать отзыв</span></button>
@@ -330,23 +275,29 @@
           <button class="review-card" type="button" data-review="Ирина осталась довольна микромелированием у Ольги Томашевой и рекомендует мастера"><span class="review-meta"><span class="initials" aria-hidden="true">И</span><span><strong>Ирина</strong><span class="review-source">DIKIDI</span></span><span class="review-rating" aria-label="5 из 5">5/5</span></span><span class="review-quote">«преобразиться под её чутким контролем»</span><span class="review-read">Читать отзыв</span></button>
           <button class="review-card" type="button" data-review="Наталья положительно отозвалась о том, как её обслужили и подстригли"><span class="review-meta"><span class="initials" aria-hidden="true">Н</span><span><strong>Наталья Б.</strong><span class="review-source">Яндекс Карты</span></span></span><span class="review-quote">«Хорошее обслуживание.Красивая стрижка»</span><span class="review-read">Читать отзыв</span></button>
         </div></div></div>
+        </div>
+        <button class="icon-button review-step" type="button" data-review-step="1" aria-label="Следующие отзывы" aria-controls="review-rows">›</button>
       </div>
     </section>
     <section class="wrap section" id="faq" aria-labelledby="faq-title">
       <div class="section-head reveal"><h2 id="faq-title">Вопросы <em>и&nbsp;ответы</em></h2></div>
       <div class="faq reveal">
-        <article class="faq-card"><h3><button type="button" aria-expanded="false" aria-controls="faq-answer-1">Получится ли окрашивание как на фото? <span aria-hidden="true">+</span></button></h3><div class="expand faq-answer" id="faq-answer-1" inert><div><p>Возьмите фото на бесплатную консультацию и расскажите, чем раньше красили или осветляли волосы. С мастером можно обсудить, какой оттенок получится на ваших волосах и понадобится ли несколько визитов.</p></div></div></article>
-        <article class="faq-card"><h3><button type="button" aria-expanded="false" aria-controls="faq-answer-2">Как узнать итоговую цену окрашивания до начала работы? <span aria-hidden="true">+</span></button></h3><div class="expand faq-answer" id="faq-answer-2" inert><div><p>Цена с пометкой «от» показывает минимальную стоимость. На бесплатной консультации попросите мастера назвать итоговую сумму, сказать, что в неё входит, и сориентировать по длительности визита.</p></div></div></article>
-        <article class="faq-card"><h3><button type="button" aria-expanded="false" aria-controls="faq-answer-3">Можно ли подровнять кончики и сохранить длину? <span aria-hidden="true">+</span></button></h3><div class="expand faq-answer" id="faq-answer-3" inert><div><p>Да, можно записаться на подравнивание. Перед стрижкой покажите мастеру, сколько сантиметров можно убрать и какую длину вы хотите оставить.</p></div></div></article>
-        <article class="faq-card"><h3><button type="button" aria-expanded="false" aria-controls="faq-answer-4">Что выбрать, если на ногтях уже есть покрытие? <span aria-hidden="true">+</span></button></h3><div class="expand faq-answer" id="faq-answer-4" inert><div><p>Если хотите обновить покрытие, выберите маникюр со снятием. Если хотите оставить ногти без покрытия, подойдёт снятие с комбинированным маникюром. Обычный маникюр и педикюр тоже можно сделать без покрытия.</p></div></div></article>
-        <article class="faq-card"><h3><button type="button" aria-expanded="false" aria-controls="faq-answer-5">Что делать, если боюсь слишком тёмных бровей? <span aria-hidden="true">+</span></button></h3><div class="expand faq-answer" id="faq-answer-5" inert><div><p>Перед окрашиванием покажите мастеру, какой оттенок вам нравится, и скажите, если хотите мягкий, естественный результат. Можно записаться только на коррекцию формы, без окрашивания.</p></div></div></article>
-        <article class="faq-card"><h3><button type="button" aria-expanded="false" aria-controls="faq-answer-6">Как выбрать мастера, если я впервые в студии? <span aria-hidden="true">+</span></button></h3><div class="expand faq-answer" id="faq-answer-6" inert><div><p>Посмотрите примеры работ в разделе <a href="#team">«Мастера»</a>. Затем выберите услугу в <a href="https://dikidi.ru/1066158">DIKIDI</a>, чтобы увидеть, кто её выполняет и когда есть запись.</p></div></div></article>
-        <article class="faq-card"><h3><button type="button" aria-expanded="false" aria-controls="faq-answer-7">Что делать, если результат отличается от того, о чём договорились? <span aria-hidden="true">+</span></button></h3><div class="expand faq-answer" id="faq-answer-7" inert><div><p>Если заметили это в студии, скажите мастеру сразу. Если уже ушли, <a href="tel:+375447936762">позвоните в студию</a> и расскажите, что именно отличается от согласованного результата, чтобы обсудить, что можно сделать.</p></div></div></article>
+        <div class="faq-column">
+          <article class="faq-card"><h3><button type="button" aria-expanded="true" aria-controls="faq-answer-1"><svg class="design-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#motif-color"/></svg>Получится ли окрашивание как на фото? <span aria-hidden="true">+</span></button></h3><div class="expand faq-answer" id="faq-answer-1"><div><p>Возьмите фото на бесплатную консультацию и расскажите, чем раньше красили или осветляли волосы. С мастером можно обсудить, какой оттенок получится на ваших волосах и понадобится ли несколько визитов.</p></div></div></article>
+          <article class="faq-card"><h3><button type="button" aria-expanded="false" aria-controls="faq-answer-3"><svg class="design-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#motif-men"/></svg>Можно ли подровнять кончики и сохранить длину? <span aria-hidden="true">+</span></button></h3><div class="expand faq-answer" id="faq-answer-3" inert><div><p>Да, можно записаться на подравнивание. Перед стрижкой покажите мастеру, сколько сантиметров можно убрать и какую длину вы хотите оставить.</p></div></div></article>
+          <article class="faq-card"><h3><button type="button" aria-expanded="false" aria-controls="faq-answer-5"><svg class="design-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#motif-brows"/></svg>Что делать, если боюсь слишком тёмных бровей? <span aria-hidden="true">+</span></button></h3><div class="expand faq-answer" id="faq-answer-5" inert><div><p>Перед окрашиванием покажите мастеру, какой оттенок вам нравится, и скажите, если хотите мягкий, естественный результат. Можно записаться только на коррекцию формы, без окрашивания.</p></div></div></article>
+          <article class="faq-card"><h3><button type="button" aria-expanded="false" aria-controls="faq-answer-7"><svg class="design-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#motif-calendar"/></svg>Что делать, если результат отличается от того, о чём договорились? <span aria-hidden="true">+</span></button></h3><div class="expand faq-answer" id="faq-answer-7" inert><div><p>Если заметили это в студии, скажите мастеру сразу. Если уже ушли, <a href="tel:+375447936762">позвоните в студию</a> и расскажите, что именно отличается от согласованного результата, чтобы обсудить, что можно сделать.</p></div></div></article>
+        </div>
+        <div class="faq-column">
+          <article class="faq-card"><h3><button type="button" aria-expanded="false" aria-controls="faq-answer-2"><svg class="design-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#motif-color"/></svg>Как узнать итоговую цену окрашивания до начала работы? <span aria-hidden="true">+</span></button></h3><div class="expand faq-answer" id="faq-answer-2" inert><div><p>Цена с пометкой «от» показывает минимальную стоимость. На бесплатной консультации попросите мастера назвать итоговую сумму, сказать, что в неё входит, и сориентировать по длительности визита.</p></div></div></article>
+          <article class="faq-card"><h3><button type="button" aria-expanded="false" aria-controls="faq-answer-4"><svg class="design-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#motif-manicure"/></svg>Что выбрать, если на ногтях уже есть покрытие? <span aria-hidden="true">+</span></button></h3><div class="expand faq-answer" id="faq-answer-4" inert><div><p>Если хотите обновить покрытие, выберите маникюр со снятием. Если хотите оставить ногти без покрытия, подойдёт снятие с комбинированным маникюром. Обычный маникюр и педикюр тоже можно сделать без покрытия.</p></div></div></article>
+          <article class="faq-card"><h3><button type="button" aria-expanded="false" aria-controls="faq-answer-6"><svg class="design-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#motif-people"/></svg>Как выбрать мастера, если я впервые в студии? <span aria-hidden="true">+</span></button></h3><div class="expand faq-answer" id="faq-answer-6" inert><div><p>Посмотрите примеры работ в разделе <a href="#team">«Мастера»</a>. Затем выберите услугу в <a href="https://dikidi.ru/1066158">DIKIDI</a>, чтобы увидеть, кто её выполняет и когда есть запись.</p></div></div></article>
+        </div>
       </div>
     </section>
     <section class="section contact-section" id="contacts" aria-labelledby="contacts-title">
       <div class="wrap contact">
-        <div class="reveal"><h2 id="contacts-title">Как добраться <em>до&nbsp;Home Studio</em></h2><address>Минск, ул. Полевая, 10<br><a href="tel:+375447936762">+375 44 793-67-62</a></address><p class="hours">Пн-сб, 10:00-21:00</p><p class="contact-note">Рядом остановка «Козыревская». В&nbsp;этом же здании находится магазин «Цветочка. бел»</p><a class="button" href="https://yandex.by/maps/org/home_studio/161686641314/?mode=routes">Проложить маршрут</a></div>
+        <div class="reveal"><p class="design-eyebrow" aria-hidden="true">КОНТАКТЫ</p><h2 id="contacts-title">Как добраться <em>до&nbsp;Home Studio</em></h2><address><svg class="design-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#motif-pin"/></svg><span>Минск, ул. Полевая, 10</span><a href="tel:+375447936762"><svg class="design-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#motif-phone"/></svg>+375 44 793-67-62</a></address><p class="hours"><svg class="design-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#motif-clock"/></svg>Пн-сб, 10:00-21:00</p><p class="contact-note">Рядом остановка «Козыревская». В&nbsp;этом же здании находится магазин «Цветочка. бел»</p><a class="button" href="https://yandex.by/maps/org/home_studio/161686641314/?mode=routes">Проложить маршрут</a></div>
         <div class="map-wrap reveal"><a class="map-card" href="https://yandex.by/maps/org/home_studio/161686641314/" aria-label="Открыть Home Studio на Яндекс Картах"><img src="assets/poleva-map.jpg" alt="Полевая улица и окрестности студии" width="900" height="560" loading="lazy"><span class="map-pin"><strong>Home Studio</strong><span>Полевая, 10</span></span></a><div class="map-caption"><a href="https://yandex.by/maps/org/home_studio/161686641314/">Открыть Яндекс Карты</a><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></div></div>
       </div>
     </section>
