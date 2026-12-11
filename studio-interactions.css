@@ -302,7 +302,8 @@ main #certificate::before {
 .team-viewer-stage { position: relative; isolation: isolate; height: clamp(205px, 36svh, 370px); display: grid; place-items: center; overflow: hidden; border: 3px solid #fffaf7; border-radius: clamp(13px, 2vw, 32px); background: #ead5cc; box-shadow: 0 9px 24px #69413228; touch-action: pan-y; }
 .team-viewer-stage::before { content: ""; position: absolute; z-index: -1; inset: -9%; background: var(--team-work, none) center / cover; filter: blur(18px) saturate(.74); opacity: .65; }
 .team-viewer-stage img { width: 100%; height: 100%; min-height: 0; object-fit: contain; animation: team-photo-in .32s ease both; }
-main .team-viewer-photos img.team-viewer-neighbor { width: 100%; height: 77%; max-height: 270px; min-height: 0; object-fit: cover; border-radius: 23px; filter: blur(8px) saturate(.95); opacity: .72; }
+main .team-viewer-photos img.team-viewer-neighbor { width: 100%; height: 77%; max-height: 270px; min-height: 0; object-fit: cover; border-radius: 23px; opacity: .72; }
+.team-viewer .team-viewer-photos img.team-viewer-neighbor { filter: blur(17px) saturate(.95); clip-path: inset(0 round 23px); }
 .team-viewer-neighbor:not([src]) { visibility: hidden; }
 .team-viewer-close, .team-viewer-step { background: #fff6ef; border-radius: 50%; border-color: #a94158; color: var(--accent); }
 .team-viewer-close:hover, .team-viewer-step:hover { background: #f6d9d6; color: #7b1231; }
