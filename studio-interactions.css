@@ -1,4 +1,9 @@
-main { --screen-height: calc(100vh - 74px); --screen-height: calc(100svh - 74px); }
+main {
+  --screen-height: calc(100vh - 74px);
+  --screen-height: calc(100svh - 74px);
+  --section-fade: clamp(38px, 7vw, 105px);
+  background: var(--studio-shell);
+}
 main > section {
   position: relative;
   isolation: isolate;
@@ -31,11 +36,10 @@ main .hero {
 .hero.pointer-in .hero-ribbon-response { opacity: .68; }
 .hero.pointer-in .hero-metal-light { opacity: .72; mix-blend-mode: screen; }
 .hero-layered-scene, .review-duplicate-extra { display: none; }
-.hero-artwork::after, .hero-sweep, .visit-waves, .price-section::before, .team-section::before, .team-section::after, .contact-section::after {
+.hero-artwork::after, .visit-waves, .price-section::before, .team-section::before, .team-section::after, .contact-section::after {
   transition: translate .65s cubic-bezier(.2,.75,.3,1), rotate .65s cubic-bezier(.2,.75,.3,1);
 }
 .hero.pointer-in .hero-artwork::after { translate: var(--drift-x) var(--drift-y); rotate: 0deg; }
-.hero.pointer-in .hero-sweep { translate: calc(var(--drift-x) * -.25) calc(var(--drift-y) * .3); }
 .visit-section.pointer-in .visit-waves { translate: calc(var(--drift-x) * -.58) calc(var(--drift-y) * .8); }
 .price-section.pointer-in::before, .team-section.pointer-in::before { translate: var(--drift-x) calc(var(--drift-y) * -.6); }
 .team-section.pointer-in::after, .contact-section.pointer-in::after { translate: calc(var(--drift-x) * -.8) var(--drift-y); }
@@ -50,6 +54,7 @@ main .hero {
   overflow: clip;
   pointer-events: none;
   opacity: .5;
+  mask-image: linear-gradient(transparent, #000 var(--section-fade), #000 calc(100% - var(--section-fade)), transparent);
   background: radial-gradient(ellipse 24% 30% at var(--decor-x, 96%) var(--decor-y, 24%), #edc2b865, transparent);
   transition: opacity .6s ease;
 }
@@ -71,28 +76,30 @@ main > section:nth-of-type(even) .section-filament::before { inset: auto auto 3%
 .pointer-in > .section-filament::before { translate: var(--drift-x) var(--drift-y); }
 
 /* Fade the edges of the main color fields into their neighboring sections. */
-main .price-section { background: radial-gradient(ellipse at 92% 47%, #f7ddd8a0, transparent 77%), linear-gradient(transparent, #f9e9e39e 32% 76%, transparent); }
+main .price-section { background: radial-gradient(ellipse 80% 45% at 92% 47%, #f7ddd8a0, transparent), linear-gradient(transparent, #f9e9e39e 32% 76%, transparent); }
 main .visit-section { min-height: var(--screen-height); border-radius: 0; background: linear-gradient(transparent, #f9e8e3 17% 83%, transparent); }
 main .visit-section::before { mask-image: linear-gradient(transparent, #000 15%, #000 79%, transparent); }
 main .visit-waves { mask-image: linear-gradient(transparent, #000 12%, #000 84%, transparent); }
-main .studio { background: radial-gradient(ellipse at 88% 66%, #f2d7d288, transparent 70%); }
-main .team-section { background: radial-gradient(ellipse at 16% 55%, #f4d9d2a6, transparent 69%), linear-gradient(transparent, #fcf0eb 42%, #f6e1dc); }
-main .review-section { padding-block: clamp(74px, 13vh, 150px); }
+main .studio { background: radial-gradient(ellipse 73% 34% at 88% 66%, #f2d7d288, transparent); }
+main .team-section { background: radial-gradient(ellipse 78% 45% at 16% 55%, #f4d9d2a6, transparent), linear-gradient(transparent, #fcf0eb 42%, #f6e1dc 80%, transparent); }
+main .review-section {
+  padding-block: clamp(90px, 14vh, 160px);
+  background-image: linear-gradient(var(--studio-shell), transparent var(--section-fade), transparent calc(100% - var(--section-fade)), var(--studio-shell)),
+                    linear-gradient(106deg, #81132a3d, #4e0a20a0), url("assets/burgundy-silk.jpg");
+}
 main .review-section::before {
   content: ""; position: absolute; z-index: -1; inset: 0;
   background: url("assets/burgundy-silk.jpg") center / cover;
   opacity: .42;
   transition: opacity .65s ease, background-position .75s ease;
-  mask-image: radial-gradient(ellipse at var(--decor-x, 55%) var(--decor-y, 52%), #000, transparent 78%);
+  mask-image: radial-gradient(ellipse at var(--decor-x, 55%) var(--decor-y, 52%), #000, transparent 78%),
+              linear-gradient(transparent, #000 var(--section-fade), #000 calc(100% - var(--section-fade)), transparent);
+  mask-composite: intersect;
 }
 main .review-section.pointer-in::before { opacity: .75; background-position: 52% 56%; }
-main .review-section::after {
-  content: ""; position: absolute; top: -1px; bottom: -1px; left: 0; right: 0;
-  background: linear-gradient(#f6e1dc 0%, #f6e1dc0f 11%, transparent 16% 83%, #fbefe925 91%, #fbefe9);
-  z-index: -1;
-}
-main #faq { background: radial-gradient(ellipse at 0% 59%, #fcf6ef, transparent 65%); }
-main .contact-section { background: radial-gradient(ellipse at 18% 60%, #f4dcd5, transparent 70%), linear-gradient(transparent, #fff4ef); }
+main #faq { background: radial-gradient(ellipse 65% 40% at 0% 59%, #fcf6ef, transparent); }
+main .contact-section { background: radial-gradient(ellipse 70% 40% at 18% 60%, #f4dcd5, transparent), linear-gradient(transparent, #fff4ef); }
+main .contact-section::before { background: radial-gradient(ellipse 50% 40% at 50% 50%, #fcf1ec, transparent); }
 
 /* Keep fill layers stable so a hover cannot uncover a white frame. */
 body :is(.button, .icon-button, .service-book, .service-tab, .price-filter, .studio-thumb, .faq-card button, .price-pdf, .desktop-nav a, .phone-link) {
@@ -133,7 +140,7 @@ main .button:active, main .icon-button:active, .header .button:active { scale: .
 .studio-thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 main > section#certificate {
   overflow: clip;
-  background: #f0d1c7;
+  background: linear-gradient(transparent, #f0d1c7 var(--section-fade), #f0d1c7 calc(100% - var(--section-fade)), transparent);
   scroll-margin-top: -30px;
   padding-block: clamp(69px, 8.2vh, 124px) clamp(28px, 3vh, 55px);
 }
@@ -142,6 +149,7 @@ main #certificate::before {
   border-radius: 0;
   background: linear-gradient(#f8e7e055, transparent 16% 88%, #f7e1db57),
               url("assets/certificate-satin.jpg") center / cover no-repeat;
+  mask-image: linear-gradient(transparent, #000 var(--section-fade), #000 calc(100% - var(--section-fade)), transparent);
   transition: scale .8s var(--ease), translate .8s var(--ease);
 }
 #certificate.pointer-in::before { scale: 1.025; translate: calc(var(--drift-x) * .28) calc(var(--drift-y) * .25); }
