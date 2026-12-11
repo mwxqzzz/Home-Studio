@@ -629,7 +629,11 @@ reviewRows.addEventListener('click', event => {
   const card = event.target.closest('[data-review]');
   if (!card) return;
   reviewDialog.querySelector('#review-title').textContent = card.querySelector('strong').textContent;
+  reviewDialog.querySelector('.initials').textContent = card.querySelector('.initials').textContent;
   reviewDialog.querySelector('.review-dialog-source').textContent = card.querySelector('.review-source').textContent;
+  const rating = reviewDialog.querySelector('.review-rating');
+  rating.textContent = card.querySelector('.review-rating')?.textContent ?? '';
+  rating.hidden = !rating.textContent;
   reviewDialog.querySelector('blockquote').textContent = card.querySelector('.review-quote').textContent;
   reviewDialog.querySelector('.review-context').textContent = card.dataset.review;
   reviewDialog.showModal();
@@ -652,7 +656,8 @@ const heroSection = heroScene.closest('.hero');
 const heroLight = document.querySelector('#hero-pointer-light');
 const heroWarp = document.querySelector('#hero-ribbon-warp feDisplacementMap');
 const heroFlow = document.querySelector('#hero-ribbon-warp feTurbulence');
-const heroLetters = heroScene.querySelectorAll('#hero-metal-cut path');
+const heroLetters = [...heroScene.querySelectorAll('#hero-metal-cut path')];
+const metalProximity = [[-24, 0], [24, 0], [0, -24], [0, 24], [-17, -17], [17, -17], [-17, 17], [17, 17]];
 const petals = document.querySelector('.hero-petals');
 const desktopArt = heroScene.querySelectorAll('[data-desktop-art]');
 let loadingDesktopArt = false;
@@ -799,10 +804,15 @@ reduceMotion.addEventListener('change', syncPetals);
 
 function moveHeroLayers(x, y) {
   const point = new DOMPoint(x, y);
-  const onMetal = !silk[1].surface.isPointInFill(point) &&
-    [...heroLetters].some(letter => letter.isPointInFill(point));
+  const canLightMetal = x >= 1250 && x <= 1825 && y >= 130 && y <= 585 && !silk[1].surface.isPointInFill(point);
+  const onMetal = canLightMetal && heroLetters.some(letter => letter.isPointInFill(point));
+  const nearMetal = canLightMetal && !onMetal && metalProximity.some(([dx, dy]) => {
+    const nearby = new DOMPoint(x + dx, y + dy);
+    return heroLetters.some(letter => letter.isPointInFill(nearby));
+  });
   heroScene.classList.toggle('metal-hover', onMetal);
-  if (onMetal) {
+  heroScene.classList.toggle('metal-near', nearMetal);
+  if (onMetal || nearMetal) {
     heroLight.setAttribute('cx', x.toFixed(1));
     heroLight.setAttribute('cy', y.toFixed(1));
   }
@@ -889,7 +899,7 @@ function clearPointer() {
   silk.forEach(ribbon => { ribbon.target = 0; });
   updateSilkTargets();
   if (silkFrame === undefined && silk.some(ribbon => ribbon.strength)) silkFrame = requestAnimationFrame(animateSilk);
-  heroScene.classList.remove('metal-hover');
+  heroScene.classList.remove('metal-hover', 'metal-near');
   heroScene.classList.remove('bouquet-hover');
 }
 

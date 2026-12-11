@@ -37,8 +37,9 @@ main .hero {
 .hero.pointer-in .hero-ribbon-response { opacity: .68; }
 .hero-metal-light, .hero-sunlight { mix-blend-mode: screen; }
 .hero-sunlight { opacity: .57; transition: opacity .4s ease; }
-.hero-scene.metal-hover .hero-metal-light { opacity: .85; }
-.hero-scene.metal-hover .hero-sunlight { opacity: .82; }
+.hero-scene.metal-near .hero-metal-light { opacity: .66; }
+.hero-scene.metal-hover .hero-metal-light { opacity: 1; }
+.hero-scene:is(.metal-hover, .metal-near) .hero-sunlight { opacity: .85; }
 .hero-sunlight-beam { animation: hero-sun-travel 13s ease-in-out infinite alternate; }
 @keyframes hero-sun-travel {
   0% { transform: translate(1298px, 245px) rotate(-24deg) scale(.65, .9); }
@@ -110,9 +111,14 @@ main .contact-section { background: radial-gradient(ellipse 70% 40% at 18% 60%, 
 main .contact-section::before { background: radial-gradient(ellipse 50% 40% at 50% 50%, #fcf1ec, transparent); }
 
 /* Keep fill layers stable so a hover cannot uncover a white frame. */
-body :is(.button, .icon-button, .service-book, .service-tab, .price-filter, .studio-thumb, .faq-card button, .price-pdf, .desktop-nav a, .phone-link) {
+body :is(button, .button, .service-book, .price-pdf) {
   -webkit-tap-highlight-color: transparent;
-  transition: background-color .26s ease, border-color .26s ease, color .26s ease, box-shadow .3s ease, translate .3s var(--ease), scale .23s var(--ease), text-decoration-color .25s ease;
+  transition: background-color .26s ease, border-color .26s ease, color .26s ease, box-shadow .3s ease, transform .28s var(--ease), translate .3s var(--ease), scale .23s var(--ease), text-decoration-color .25s ease;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  body :is(button, .button, .service-book, .price-pdf):not(:disabled):is(:hover, :focus-visible) {
+    transform: translateY(-2px) scale(1.025);
+  }
 }
 .header .button, main .button:not(.outline):not(.secondary):not(.gallery-toggle) { background: #951234; }
 .header .button:hover, main .button:not(.outline):not(.secondary):not(.gallery-toggle):hover { background: #a72042; }
@@ -250,9 +256,13 @@ main #certificate::before {
 .gift-ornament i:first-child { background: currentColor; }
 
 .team-section { overflow: clip; }
+@media (min-width: 961px) {
+  .team { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .team:has(.gallery-toggle[aria-expanded="true"]) { align-items: stretch; }
 .team .person { justify-content: space-between; }
 .person-avatar {
+  flex: none;
   width: clamp(51px, 5.5vw, 86px);
   height: clamp(51px, 5.5vw, 86px);
   object-fit: cover;
@@ -379,10 +389,10 @@ body:has(.review-dialog[open]) .review-track { animation-play-state: paused; }
 
   main .section-filament { background: none; }
   .pointer-sheen { background: none; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--surface-tint) 42%, transparent); }
-  .pointer-surface:not(.price-results, .price-sub li, .studio-view, .map-card, .team-viewer-card) {
+  .pointer-surface:not(.price-results, .price-sub li, .studio-view, .map-card, .team-viewer-card, .gift-paper) {
     transition: translate .25s ease, box-shadow .25s ease, background-color .25s ease, border-color .25s ease, color .25s ease;
   }
-  .pointer-lit:not(.price-results, .price-sub li, .studio-view, .map-card, .team-viewer-card) {
+  .pointer-lit:not(.price-results, .price-sub li, .studio-view, .map-card, .team-viewer-card, .gift-paper) {
     translate: 0 -3px;
     box-shadow: 0 0 0 1px #9e665e20, 0 16px 32px -16px #612c365e;
   }
@@ -400,7 +410,7 @@ body:has(.review-dialog[open]) .review-track { animation-play-state: paused; }
   .review-card {
     backdrop-filter: none;
     background: #fcebe5ed;
-    transition: translate .25s ease, box-shadow .25s ease, border-color .25s ease, background-color .25s ease;
+    transition: transform .28s var(--ease), translate .25s ease, box-shadow .25s ease, border-color .25s ease, background-color .25s ease;
   }
   .review-card:is(:hover, :focus-visible) {
     translate: 0 -3px;
@@ -414,5 +424,6 @@ body:has(.review-dialog[open]) .review-track { animation-play-state: paused; }
 @media (min-width: 691px) and (prefers-reduced-motion: reduce) {
   .hero-optics { display: block; }
   .hero-metal-light, .hero-petals { display: none; }
+  .hero-sunlight-beam { animation-play-state: paused; }
   .pointer-surface, .review-card { transition: none; }
 }

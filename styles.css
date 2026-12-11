@@ -377,17 +377,18 @@ h2 { font-size: clamp(2.05rem, 4.3vw, 4.4rem); }
   .price-filter:is(:hover, :focus-visible, .price-icon-play)[data-price-filter="all"] rect:nth-child(even) { --tile-scale: .68; }
   :is(.price-filter[data-price-filter="men"], #service-tab-men):is(:hover, :focus-visible, .price-icon-play) g { animation: price-scissors .58s ease both; transform-origin: 11px 11px; }
   :is(.price-filter[data-price-filter="men"], #service-tab-men):is(:hover, :focus-visible, .price-icon-play) g:nth-child(2) { --snip: 24deg; }
-  :is(.price-filter[data-price-filter="women"], #service-tab-women):is(:hover, :focus-visible, .price-icon-play) path { animation: price-strand .58s ease both; }
+  :is(.price-filter[data-price-filter="women"], #service-tab-women):is(:hover, :focus-visible, .price-icon-play) g { animation: price-haircut .58s ease both; transform-origin: 17px 16px; }
   :is(.price-filter[data-price-filter="color"], #service-tab-color):is(:hover, :focus-visible, .price-icon-play) path:first-child { animation: price-drop .58s ease both; }
-  :is(.price-filter[data-price-filter="manicure"], #service-tab-manicure):is(:hover, :focus-visible, .price-icon-play) path:last-child { animation: price-shine .58s ease both; transform-origin: 18px 5px; }
+  :is(.price-filter[data-price-filter="manicure"], #service-tab-manicure):is(:hover, :focus-visible, .price-icon-play) .manicure-spark { animation: price-shine .58s ease both; transform-box: fill-box; transform-origin: center; }
+  :is(.price-filter[data-price-filter="manicure"], #service-tab-manicure) .manicure-spark:last-child { animation-delay: .10s; }
   :is(.price-filter[data-price-filter="pedicure"], #service-tab-pedicure):is(:hover, :focus-visible, .price-icon-play) svg { animation: price-step .58s ease both; transform-origin: 10px 18px; }
   :is(.price-filter[data-price-filter="brows"], #service-tab-brows):is(:hover, :focus-visible, .price-icon-play) path:last-child { animation: price-wink .58s ease both; transform-origin: 11px 14px; }
 }
 @keyframes price-tile { 50% { transform: scale(var(--tile-scale, 1.19)); fill: #eac0c9; } }
 @keyframes price-scissors { 34%, 72% { transform: rotate(var(--snip, -24deg)); } 53% { transform: rotate(0deg); } }
-@keyframes price-strand { 0%, 100% { stroke-dasharray: 1 0; stroke-dashoffset: 0; } 50% { stroke-dasharray: .72 .28; stroke-dashoffset: -.11; } }
+@keyframes price-haircut { 45% { transform: translate(-1px, -1px) rotate(-12deg); } }
 @keyframes price-drop { 0%, 100% { fill: transparent; stroke: currentColor; } 50% { fill: #9d3f54; stroke: #76263a; } }
-@keyframes price-shine { 50% { transform: scale(1.45) rotate(18deg); stroke: #ab5268; } }
+@keyframes price-shine { 35% { transform: scale(.68); opacity: .52; } 66% { transform: scale(1.12); fill: #e6a7b4; } }
 @keyframes price-step { 50% { transform: translate(1px, -1.5px) rotate(-12deg); } }
 @keyframes price-wink { 50% { transform: scaleY(.12); } }
 .price-results { margin-top: 14px; }
@@ -529,7 +530,6 @@ h2 { font-size: clamp(2.05rem, 4.3vw, 4.4rem); }
 .visit .visit-actions .button:hover {
   background: #a81b3d;
   border-color: transparent;
-  transform: none;
   box-shadow: none;
 }
 .visit .phone-link {
@@ -681,7 +681,7 @@ main img:is([src$="room-1.jpg"], [src$="room-2.jpg"], [src$="room-3.jpg"], [src$
   display: flex; width: 100%; min-height: 43px; justify-content: space-between; gap: 5px;
   padding: 3px 2px; border: 0; background: transparent; color: var(--accent); text-align: left;
 }
-.team .gallery-toggle:hover { color: var(--accent-hover); background: transparent; transform: none; box-shadow: none; }
+.team .gallery-toggle:hover { color: var(--accent-hover); background: transparent; box-shadow: none; }
 .team .gallery-toggle::after {
   content: ""; display: block; width: 34px; height: 34px; flex: none; border: 1px solid currentColor; border-radius: 50%;
   background: linear-gradient(45deg, transparent 45%, currentColor 46% 54%, transparent 55%) center 12px / 8px 8px no-repeat,
