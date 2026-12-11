@@ -9,8 +9,8 @@
   <link rel="icon" href="assets/logo.png">
   <link rel="stylesheet" href="styles.css?v=booking-reference-layout">
   <link rel="stylesheet" href="studio-design.css?v=rose-gold">
-  <link rel="stylesheet" href="studio-interactions.css?v=desktop-motion">
-  <script src="site.js?v=desktop-motion" defer></script>
+  <link rel="stylesheet" href="studio-interactions.css?v=satin-bow">
+  <script src="site.js?v=satin-bow" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">К содержанию</a>
@@ -301,8 +301,85 @@
           <div class="gift-paper" aria-hidden="true">
             <span class="gift-logo"></span><span class="gift-brand">HOME STUDIO</span><span class="gift-lettering">Подарочный<br>сертификат</span>
           </div>
-          <div class="gift-paper" aria-hidden="true">
-            <span class="gift-logo"></span><span class="gift-brand">HOME STUDIO</span><span class="gift-lettering">Подарочный<br>сертификат</span><img class="gift-bow" src="assets/certificate-bow.png" alt="" loading="lazy">
+          <div class="gift-paper gift-paper-satin" aria-hidden="true">
+            <div class="gift-satin-print">
+              <span class="gift-logo"></span><span class="gift-brand">HOME STUDIO</span><span class="gift-satin-rule"></span><span class="gift-lettering">Подарочный<br>сертификат</span>
+            </div>
+            <svg class="gift-satin-tie" viewBox="0 0 400 305" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="gift-wrap-red" x1="15%" y1="6%" x2="63%" y2="100%">
+                  <stop stop-color="#6c1022"/><stop offset=".24" stop-color="#ae233e"/><stop offset=".49" stop-color="#d74c5f"/><stop offset=".64" stop-color="#a41a34"/><stop offset=".84" stop-color="#730b20"/><stop offset="1" stop-color="#3d0712"/>
+                </linearGradient>
+                <linearGradient id="gift-loop-left" x1="22%" y1="17%" x2="92%" y2="76%">
+                  <stop stop-color="#63091d"/><stop offset=".25" stop-color="#ab1d37"/><stop offset=".42" stop-color="#f16a79"/><stop offset=".56" stop-color="#bd2e48"/><stop offset=".75" stop-color="#880e26"/><stop offset=".9" stop-color="#540515"/><stop offset="1" stop-color="#3b040e"/>
+                </linearGradient>
+                <linearGradient id="gift-loop-right" x1="32%" y1="32%" x2="87%" y2="84%">
+                  <stop stop-color="#4c0817"/><stop offset=".21" stop-color="#8e1028"/><stop offset=".47" stop-color="#d4445c"/><stop offset=".6" stop-color="#f97680"/><stop offset=".75" stop-color="#b32a46"/><stop offset="1" stop-color="#720b23"/>
+                </linearGradient>
+                <radialGradient id="gift-hollow" cx=".56" cy=".08" r=".94">
+                  <stop stop-color="#3b040f"/><stop offset=".59" stop-color="#680a23"/><stop offset=".84" stop-color="#89182e"/><stop offset="1" stop-color="#bd3f54"/>
+                </radialGradient>
+                <linearGradient id="gift-back-tail-red" x1="76%" y1="20%" x2="19%" y2="84%">
+                  <stop stop-color="#651126"/><stop offset=".34" stop-color="#9b1a35"/><stop offset=".56" stop-color="#ab3047"/><stop offset=".78" stop-color="#600919"/><stop offset="1" stop-color="#39050f"/>
+                </linearGradient>
+                <linearGradient id="gift-front-tail-red" x1="79%" y1="42%" x2="14%" y2="56%">
+                  <stop stop-color="#6b0a1e"/><stop offset=".27" stop-color="#b92b46"/><stop offset=".43" stop-color="#e75a6b"/><stop offset=".57" stop-color="#a9213b"/><stop offset=".77" stop-color="#740c20"/><stop offset="1" stop-color="#420510"/>
+                </linearGradient>
+                <linearGradient id="gift-knot-red" x1="10%" y1="18%" x2="94%" y2="78%">
+                  <stop stop-color="#550719"/><stop offset=".2" stop-color="#bb3850"/><stop offset=".33" stop-color="#e75f70"/><stop offset=".52" stop-color="#9c1832"/><stop offset=".72" stop-color="#c14258"/><stop offset="1" stop-color="#550717"/>
+                </linearGradient>
+                <linearGradient id="gift-stitched-edge" x1="1%" y1="5%" x2="95%" y2="96%">
+                  <stop stop-color="#641127"/><stop offset=".34" stop-color="#ff9297"/><stop offset=".61" stop-color="#f15a70"/><stop offset="1" stop-color="#420514"/>
+                </linearGradient>
+                <radialGradient id="gift-fold-light">
+                  <stop stop-color="#ffa5a6" stop-opacity=".7"/><stop offset=".59" stop-color="#fb737d" stop-opacity=".26"/><stop offset="1" stop-color="#fb737d" stop-opacity="0"/>
+                </radialGradient>
+                <pattern id="gift-satin-grain" width="2.25" height="2.25" patternUnits="userSpaceOnUse" patternTransform="rotate(31)">
+                  <path d="M.22 0V2.25M1.35 0V2.25" stroke="#fda4a4" stroke-opacity=".17" stroke-width=".32"/>
+                  <path d="M.72 0V2.25M1.9 0V2.25" stroke="#300211" stroke-opacity=".2" stroke-width=".4"/>
+                </pattern>
+                <path id="gift-wrap-path" d="M-2 53C-3 44 4 38 12 34C57 10 119 20 161 27C205 34 233 38 271 55L256 66C223 75 185 71 145 65C95 57 49 65 14 82C4 87 0 93 0 101C-3 96 -2 89 -2 82Z"/>
+                <path id="gift-left-loop-path" d="M266 59C235 56 183 41 161 8C145 -15 155 -26 176 -44C189 -55 202 -59 217 -50C240 -36 250 -9 257 16C260 28 264 43 273 51Z"/>
+                <path id="gift-right-loop-path" d="M284 55C314 32 332 8 367 6C382 5 394 14 399 29C403 42 401 63 401 76C402 90 389 101 375 102C341 106 309 88 282 68Z"/>
+                <path id="gift-back-tail-path" d="M277 61C307 69 338 85 370 108C390 122 402 136 402 148L402 233C399 217 386 202 368 184C335 151 308 125 283 87Z"/>
+                <path id="gift-front-tail-path" d="M274 61C290 78 316 87 335 112C362 148 364 197 371 246C375 270 373 297 369 306C367 311 360 311 354 311L309 310C315 303 316 286 315 269C315 224 305 182 289 143C278 118 276 96 267 77Z"/>
+                <path id="gift-knot-path" d="M254 50C260 37 268 29 275 30C283 31 286 42 296 44C293 51 289 60 286 70C282 80 278 88 274 90C269 89 265 81 258 80C250 78 246 73 247 66C248 60 251 55 254 50Z"/>
+              </defs>
+              <g class="gift-satin-wrap">
+                <use href="#gift-wrap-path" fill="url(#gift-wrap-red)"/>
+                <use href="#gift-wrap-path" fill="url(#gift-satin-grain)"/>
+                <path d="M1 53C11 37 53 26 81 24C141 18 191 38 261 53M0 93C15 74 66 65 105 64C165 63 209 79 256 65" fill="none" stroke="url(#gift-stitched-edge)" stroke-width="1.25"/>
+              </g>
+              <g class="gift-satin-tail">
+                <use href="#gift-back-tail-path" fill="url(#gift-back-tail-red)"/>
+                <use href="#gift-back-tail-path" fill="url(#gift-satin-grain)"/>
+                <path d="M293 75C327 88 375 116 395 139C401 146 402 152 402 160M307 114C336 151 382 185 399 222" fill="none" stroke="url(#gift-stitched-edge)" stroke-width=".9"/>
+                <use href="#gift-front-tail-path" fill="url(#gift-front-tail-red)"/>
+                <ellipse cx="326" cy="159" rx="24" ry="52" transform="rotate(-24 326 159)" fill="url(#gift-fold-light)"/>
+                <use href="#gift-front-tail-path" fill="url(#gift-satin-grain)"/>
+                <path d="M285 80C306 96 326 110 339 133C361 170 374 279 367 304M273 84C277 112 287 132 298 164C308 195 322 256 315 298C314 304 312 307 309 309" fill="none" stroke="url(#gift-stitched-edge)" stroke-width="1.15"/>
+                <path d="M310 306C322 303 351 307 369 304C368 311 363 311 357 311H310Z" fill="#430610" opacity=".77"/>
+              </g>
+              <g class="gift-satin-loops">
+                <use href="#gift-left-loop-path" fill="url(#gift-loop-left)"/>
+                <ellipse cx="209" cy="-20" rx="33" ry="28" transform="rotate(37 209 -20)" fill="url(#gift-fold-light)"/>
+                <path d="M156 -10C162 -28 182 -21 200 -7C217 6 228 33 264 57C220 44 171 24 158 4C155 -1 153 -6 156 -10Z" fill="url(#gift-hollow)" stroke="url(#gift-stitched-edge)" stroke-width="1.15"/>
+                <path d="M203 -37C229 -22 234 15 265 48C242 34 232 18 222 1C215 -13 213 -23 203 -37Z" fill="url(#gift-fold-light)"/>
+                <use href="#gift-left-loop-path" fill="url(#gift-satin-grain)"/>
+                <path d="M155 -11C160 -30 178 -40 191 -49C213 -63 247 -33 259 19" fill="none" stroke="url(#gift-stitched-edge)" stroke-width=".92"/>
+                <use href="#gift-right-loop-path" fill="url(#gift-loop-right)"/>
+                <ellipse cx="368" cy="31" rx="33" ry="21" transform="rotate(-28 368 31)" fill="url(#gift-fold-light)"/>
+                <path d="M290 65C319 72 344 61 362 57C382 53 398 61 399 76C400 90 389 98 375 100C342 104 313 88 290 65Z" fill="url(#gift-hollow)" stroke="url(#gift-stitched-edge)" stroke-width="1.2"/>
+                <path d="M291 57C319 52 343 32 369 18C343 33 347 55 291 57Z" fill="url(#gift-fold-light)"/>
+                <use href="#gift-right-loop-path" fill="url(#gift-satin-grain)"/>
+                <path d="M288 55C314 35 332 10 367 7C386 5 395 17 399 29" fill="none" stroke="url(#gift-stitched-edge)" stroke-width="1.2"/>
+              </g>
+              <g class="gift-satin-knot">
+                <use href="#gift-knot-path" fill="url(#gift-knot-red)" stroke="url(#gift-stitched-edge)" stroke-width=".95"/>
+                <use href="#gift-knot-path" fill="url(#gift-satin-grain)"/>
+                <path d="M271 33C273 41 283 42 287 48C278 56 274 70 270 83M267 37C261 44 254 57 253 68" fill="none" stroke="#f56e80" stroke-opacity=".42" stroke-width="1.1"/>
+              </g>
+            </svg>
           </div>
         </div>
         <div class="gift-ornament" aria-hidden="true"><i></i><i></i><i></i></div>

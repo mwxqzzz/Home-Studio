@@ -791,6 +791,7 @@ function paintPointer() {
     pointerSection = section;
   }
   if (pointerSurface !== surface) {
+    if (pointerSurface?.classList.contains('gift-paper-satin')) resetSatinTilt(pointerSurface);
     pointerSurface?.classList.remove('pointer-lit');
     pointerSurface = surface;
   }
@@ -803,6 +804,15 @@ function paintPointer() {
   section.style.setProperty('--drift-y', ((v - .5) * 24).toFixed(2) + 'px');
   section.classList.add('pointer-in');
   if (surface) {
+    if (surface.classList.contains('gift-paper-satin')) {
+      const card = surface.getBoundingClientRect();
+      const xRatio = limitedUnit((x - card.left) / card.width);
+      const yRatio = limitedUnit((y - card.top) / card.height);
+      surface.style.setProperty('--satin-tilt-x', ((.5 - yRatio) * 13).toFixed(1) + 'deg');
+      surface.style.setProperty('--satin-tilt-y', ((xRatio - .5) * 15).toFixed(1) + 'deg');
+      surface.style.setProperty('--satin-x', (xRatio * 100).toFixed(1) + '%');
+      surface.style.setProperty('--satin-y', (yRatio * 100).toFixed(1) + '%');
+    }
     if (!desktopLayout.matches) {
       const card = surface.getBoundingClientRect();
       surface.style.setProperty('--surface-x', (x - card.left) + 'px');
@@ -826,10 +836,16 @@ function paintPointer() {
   }
 }
 
+function resetSatinTilt(card) {
+  card.style.removeProperty('--satin-tilt-x');
+  card.style.removeProperty('--satin-tilt-y');
+}
+
 function clearPointer() {
   if (pointerFrame !== undefined) cancelAnimationFrame(pointerFrame);
   pointerFrame = undefined;
   pointerSection?.classList.remove('pointer-in');
+  if (pointerSurface?.classList.contains('gift-paper-satin')) resetSatinTilt(pointerSurface);
   pointerSurface?.classList.remove('pointer-lit');
   pointerSection = undefined;
   pointerSurface = undefined;
