@@ -648,6 +648,7 @@ document.querySelectorAll(surfaces).forEach(surface => {
 });
 
 const heroScene = document.querySelector('.hero-scene');
+const heroSection = heroScene.closest('.hero');
 const heroLight = document.querySelector('#hero-pointer-light');
 const heroWarp = document.querySelector('#hero-ribbon-warp feDisplacementMap');
 const heroFlow = document.querySelector('#hero-ribbon-warp feTurbulence');
@@ -682,6 +683,7 @@ const silk = [
 });
 let silkFrame;
 let silkTick;
+let silkPointer;
 let bouquetActive = false;
 let bouquetDropAt = -Infinity;
 
@@ -743,6 +745,21 @@ function animateSilk(time) {
   if (silkFrame === undefined) silkTick = undefined;
 }
 
+function updateSilkTargets() {
+  if (!desktopLayout.matches || reduceMotion.matches || !heroScene.classList.contains('layers-ready')) return;
+  const bounds = heroSection.getBoundingClientRect();
+  const scroll = bounds.bottom > 0 ? limitedUnit(-bounds.top / bounds.height) : 0;
+  const { u, v } = silkPointer ?? { u: .5, v: .5 };
+  silk.forEach((ribbon, index) => {
+    ribbon.target = silkPointer ? 1 : Math.min(1, scroll * 3);
+    ribbon.targetCenter = limitedUnit(.18 + u * .64 + scroll * .16);
+    ribbon.targetLift = (v - .5) * 55 + scroll * (index ? 29 : -29);
+  });
+  if (silkFrame === undefined && silk.some(ribbon => ribbon.target || ribbon.strength)) {
+    silkFrame = requestAnimationFrame(animateSilk);
+  }
+}
+
 function dropPetals(y) {
   const blooms = [[1997,237], [2044,193], [2085,224], [1950,340], [2027,355], [2109,370], [2150,271]];
   blooms.sort((a, b) => Math.abs(a[1] - y) - Math.abs(b[1] - y)).slice(0, 5).forEach(([x, top], index) => {
@@ -762,32 +779,7 @@ function dropPetals(y) {
 
 function moveHeroLayers(x, y) {
   const point = new DOMPoint(x, y);
-  const active = [silk[1], silk[0]].find(ribbon => {
-    if (ribbon.surface.isPointInFill(point)) return true;
-    const next = ribbon.anchors.findIndex(([anchor]) => anchor >= x);
-    if (next < 1) return false;
-    const [left, top, bottom] = ribbon.anchors[next - 1];
-    const [right, nextTop, nextBottom] = ribbon.anchors[next];
-    const ratio = (x - left) / (right - left);
-    const padding = ribbon.target ? 32 : 16;
-    return y >= top + (nextTop - top) * ratio - padding && y <= bottom + (nextBottom - bottom) * ratio + padding;
-  });
-  silk.forEach(ribbon => {
-    ribbon.target = Number(ribbon === active);
-    if (ribbon !== active) return;
-    const [start] = ribbon.anchors[0];
-    const [end] = ribbon.anchors.at(-1);
-    ribbon.targetCenter = limitedUnit((x - start) / (end - start));
-    const next = Math.max(1, ribbon.anchors.findIndex(([anchor]) => anchor >= Math.min(end, x)));
-    const [left, top, bottom] = ribbon.anchors[next - 1];
-    const [right, nextTop, nextBottom] = ribbon.anchors[next];
-    const ratio = limitedUnit((x - left) / (right - left));
-    const middle = ((top + bottom) * (1 - ratio) + (nextTop + nextBottom) * ratio) / 2;
-    ribbon.targetLift = Math.max(-36, Math.min(36, (y - middle) * .9));
-  });
-  if (silkFrame === undefined && silk.some(ribbon => ribbon.target !== ribbon.strength || ribbon === active)) {
-    silkFrame = requestAnimationFrame(animateSilk);
-  }
+  const active = silk.some(ribbon => ribbon.surface.isPointInFill(point));
   const onMarble = !active && marbleEdge.isPointInFill(point);
   heroScene.classList.toggle('marble-lit', onMarble);
   if (onMarble) {
@@ -855,7 +847,11 @@ function paintPointer() {
     heroLight.setAttribute('cx', (artX * 2172).toFixed(1));
     heroLight.setAttribute('cy', (artY * 724).toFixed(1));
     if (desktopLayout.matches) {
-      if (heroScene.classList.contains('layers-ready')) moveHeroLayers(artX * 2172, artY * 724);
+      if (heroScene.classList.contains('layers-ready')) {
+        silkPointer = { u, v };
+        updateSilkTargets();
+        moveHeroLayers(artX * 2172, artY * 724);
+      }
     }
     else {
       heroWarp.setAttribute('scale', (6 + 10 * u + 7 * v).toFixed(1));
@@ -877,7 +873,9 @@ function clearPointer() {
   pointerSurface?.classList.remove('pointer-lit');
   pointerSection = undefined;
   pointerSurface = undefined;
+  silkPointer = undefined;
   silk.forEach(ribbon => { ribbon.target = 0; });
+  updateSilkTargets();
   if (silkFrame === undefined && silk.some(ribbon => ribbon.strength)) silkFrame = requestAnimationFrame(animateSilk);
   heroScene.classList.remove('marble-lit');
   bouquetActive = false;
@@ -901,3 +899,4 @@ pointerInput.addEventListener('change', clearPointer);
 reduceMotion.addEventListener('change', clearPointer);
 desktopLayout.addEventListener('change', clearPointer);
 desktopLayout.addEventListener('change', loadDesktopArt);
+window.addEventListener('scroll', updateSilkTargets, { passive: true });

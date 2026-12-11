@@ -347,6 +347,7 @@ body:has(.review-dialog[open]) .review-track { animation-play-state: paused; }
 
 @media (min-width: 691px) {
   .layers-ready .hero-layered-scene { display: inline; }
+  .layers-ready .hero-optics > .hero-metal-light { display: none; }
   .hero-ribbon-response { display: none; }
   .hero-satin { filter: drop-shadow(0 8px 7px #973f5132); }
   .hero-satin-edges, .hero-satin-fold { fill: none; stroke-linecap: round; }
