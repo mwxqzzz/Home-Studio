@@ -447,6 +447,33 @@ let activeTeamGallery;
 let teamPhoto = 0;
 let teamPhotoRequest = 0;
 
+function swapTeamPhoto(slot, image, direction) {
+  const previous = slot.lastElementChild;
+  const frame = document.createElement('div');
+  frame.className = 'team-photo-frame';
+  frame.append(image);
+  const isCenter = slot === teamViewerStage;
+  if (isCenter) frame.style.setProperty('--team-work', 'url("' + image.src + '")');
+  slot.replaceChildren(frame);
+  if (!previous || !direction || reduceMotion.matches) return;
+
+  previous.setAttribute('aria-hidden', 'true');
+  slot.prepend(previous);
+  const travel = isCenter ? 10 : 7;
+  const options = { duration: 560, easing: 'cubic-bezier(.22, 1, .36, 1)' };
+  const from = { opacity: 0, transform: 'translateX(' + direction * travel + '%) scale(.97)' };
+  const to = { opacity: 1, transform: 'translateX(0) scale(1)' };
+  if (isCenter) {
+    from.filter = 'blur(4px)';
+    to.filter = 'blur(0px)';
+  }
+  frame.animate([from, to], options);
+  previous.animate([
+    { opacity: 1, transform: 'translateX(0) scale(1)' },
+    { opacity: 0, transform: 'translateX(' + -direction * travel + '%) scale(.97)' }
+  ], options).finished.then(() => previous.remove(), () => previous.remove());
+}
+
 async function renderTeamPhoto(offset = 0) {
   const trigger = activeTeamGallery;
   const gallery = trigger.dataset.teamGallery;
@@ -460,15 +487,27 @@ async function renderTeamPhoto(offset = 0) {
   teamPhoto = indexAt(teamPhoto + offset);
   const index = teamPhoto;
   const request = ++teamPhotoRequest;
-  const image = new Image();
+  async function loadPhoto(photoIndex) {
+    const photo = new Image();
+    photo.src = source(photoIndex);
+    try { await photo.decode(); } catch { return null; }
+    return photo;
+  }
+  const [image, ...neighbors] = await Promise.all([
+    loadPhoto(index),
+    ...Array.from(teamViewerPreviews, slot => loadPhoto(index + Number(slot.dataset.teamPreview)))
+  ]);
+  if (!image || request !== teamPhotoRequest || activeTeamGallery !== trigger) return;
   image.alt = teamViewerTitle.textContent + ', фото ' + (index + 1);
-  image.src = source(index);
-  try { await image.decode(); } catch { return; }
-  if (request !== teamPhotoRequest || activeTeamGallery !== trigger) return;
-  teamViewerStage.style.setProperty('--team-work', 'url("' + image.src + '")');
-  teamViewerStage.replaceChildren(image);
+  const direction = Math.sign(offset);
+  swapTeamPhoto(teamViewerStage, image, direction);
   teamViewerCount.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(photos.length).padStart(2, '0');
-  teamViewerPreviews.forEach(preview => { preview.src = source(index + Number(preview.dataset.teamPreview)); });
+  teamViewerPreviews.forEach((slot, i) => {
+    const neighbor = neighbors[i];
+    if (!neighbor) { slot.replaceChildren(); return; }
+    neighbor.alt = '';
+    swapTeamPhoto(slot, neighbor, direction);
+  });
 }
 
 function closeTeamViewer(restoreFocus) {
@@ -495,7 +534,7 @@ teamTrack.querySelectorAll('[data-team-gallery]').forEach(trigger => {
     trigger.setAttribute('aria-expanded', 'true');
     teamViewerTitle.textContent = card.querySelector('h3').textContent;
     teamViewerStage.replaceChildren();
-    teamViewerPreviews.forEach(preview => preview.removeAttribute('src'));
+    teamViewerPreviews.forEach(preview => preview.replaceChildren());
     teamViewerCount.textContent = '';
     teamViewer.inert = false;
     renderTeamPhoto();

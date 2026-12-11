@@ -9,8 +9,8 @@
   <link rel="icon" href="assets/logo.png">
   <link rel="stylesheet" href="styles.css?v=cohesive-hover">
   <link rel="stylesheet" href="studio-design.css?v=cohesive-hover">
-  <link rel="stylesheet" href="studio-interactions.css?v=team-preview-blur">
-  <script src="site.js?v=team-card-gallery" defer></script>
+  <link rel="stylesheet" href="studio-interactions.css?v=team-gallery-depth">
+  <script src="site.js?v=team-gallery-depth" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">К содержанию</a>
@@ -445,9 +445,9 @@
                 <button class="icon-button team-viewer-close" type="button" aria-label="Закрыть галерею"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
               </div>
               <div class="team-viewer-photos">
-                <img class="team-viewer-neighbor" alt="" data-team-preview="-1">
+                <div class="team-viewer-neighbor" data-team-preview="-1" aria-hidden="true"></div>
                 <figure class="team-viewer-stage"></figure>
-                <img class="team-viewer-neighbor" alt="" data-team-preview="1">
+                <div class="team-viewer-neighbor" data-team-preview="1" aria-hidden="true"></div>
                 <button type="button" class="icon-button team-viewer-step" data-team-photo="-1" aria-label="Предыдущая фотография"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
                 <button type="button" class="icon-button team-viewer-step" data-team-photo="1" aria-label="Следующая фотография"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
               </div>
