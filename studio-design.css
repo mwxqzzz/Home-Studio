@@ -58,7 +58,12 @@ main .hero-content > .hero-label { color: var(--accent); margin-top: 0; }
 main .hero-content > .hero-description { max-width: 38ch; margin-top: clamp(13px, 1.3vw, 24px); }
 main .hero-actions { gap: 8px clamp(14px, 2.2vw, 34px); margin-top: clamp(17px, 2vw, 35px); }
 main .hero-actions .secondary { padding-inline: 1px; border-color: transparent; background: transparent; color: #6c2030; text-decoration: underline; text-underline-offset: .23em; }
-main .hero-actions .secondary:hover { color: var(--accent-hover); box-shadow: none; }
+main .hero-actions .button.secondary:is(:hover, :focus-visible) {
+  background: #f5d4d1;
+  border-color: #f5d4d1;
+  color: #6c2030;
+  box-shadow: none;
+}
 main .hero-facts { width: fit-content; border: 0; padding-block: 14px 18px; font-size: .76rem; }
 
 #services { padding-top: clamp(12px, 1.2vw, 22px); }
