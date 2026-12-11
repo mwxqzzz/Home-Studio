@@ -684,8 +684,8 @@ const silk = [
 let silkFrame;
 let silkTick;
 let silkPointer;
-let bouquetActive = false;
-let bouquetDropAt = -Infinity;
+let bouquetVisible = false;
+let petalTimer;
 
 function silkCurve(points) {
   return points.slice(1).map(([x, y], index) => {
@@ -762,7 +762,7 @@ function updateSilkTargets() {
 
 function dropPetals(y) {
   const blooms = [[1997,237], [2044,193], [2085,224], [1950,340], [2027,355], [2109,370], [2150,271]];
-  blooms.sort((a, b) => Math.abs(a[1] - y) - Math.abs(b[1] - y)).slice(0, 5).forEach(([x, top], index) => {
+  blooms.sort((a, b) => Math.abs(a[1] - y) - Math.abs(b[1] - y)).slice(0, 2).forEach(([x, top], index) => {
     const petal = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     petal.setAttribute('d', 'M0 0C-3 -2 -5 1 -3 4S3 7 5 3C4 0 2 -1 0 0Z');
     petal.setAttribute('fill', ['#fff4df', '#f9e3cd', '#ffe8d9'][index % 3]);
@@ -777,6 +777,27 @@ function dropPetals(y) {
   });
 }
 
+function syncPetals() {
+  const play = bouquetVisible && desktopLayout.matches && !reduceMotion.matches && !document.hidden;
+  if (play && petalTimer === undefined) {
+    petalTimer = window.setInterval(() => {
+      if (heroScene.classList.contains('layers-ready')) dropPetals(175 + Math.random() * 210);
+    }, 2400);
+  } else if (!play && petalTimer !== undefined) {
+    window.clearInterval(petalTimer);
+    petalTimer = undefined;
+    petals.replaceChildren();
+  }
+}
+
+new IntersectionObserver(([entry]) => {
+  bouquetVisible = entry.isIntersecting;
+  syncPetals();
+}).observe(heroScene);
+document.addEventListener('visibilitychange', syncPetals);
+desktopLayout.addEventListener('change', syncPetals);
+reduceMotion.addEventListener('change', syncPetals);
+
 function moveHeroLayers(x, y) {
   const point = new DOMPoint(x, y);
   const active = silk.some(ribbon => ribbon.surface.isPointInFill(point));
@@ -787,12 +808,7 @@ function moveHeroLayers(x, y) {
     marbleGlint.setAttribute('cy', y.toFixed(1));
     marbleGlint.setAttribute('gradientTransform', 'matrix(1 0 0 .4 0 ' + (y * .6).toFixed(1) + ')');
   }
-  const onBouquet = !active && x > 1875 && x < 2172 && y > 155 && y < 452;
-  if (onBouquet && !bouquetActive && performance.now() - bouquetDropAt > 1050) {
-    bouquetDropAt = performance.now();
-    dropPetals(y);
-  }
-  bouquetActive = onBouquet;
+  heroScene.classList.toggle('bouquet-hover', x > 1875 && x < 2172 && y > 155 && y < 452);
 }
 
 silk.forEach((ribbon, index) => drawSilk(ribbon, index === 1));
@@ -878,7 +894,7 @@ function clearPointer() {
   updateSilkTargets();
   if (silkFrame === undefined && silk.some(ribbon => ribbon.strength)) silkFrame = requestAnimationFrame(animateSilk);
   heroScene.classList.remove('marble-lit');
-  bouquetActive = false;
+  heroScene.classList.remove('bouquet-hover');
 }
 
 document.querySelectorAll('main > section').forEach(section => {
