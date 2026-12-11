@@ -88,7 +88,21 @@
                 <stop offset=".45" stop-color="#ffead5" stop-opacity=".16"/>
                 <stop offset="1" stop-color="#ffd2ac" stop-opacity="0"/>
               </radialGradient>
-              <rect id="hero-metal-highlight" width="2172" height="724" fill="url(#hero-pointer-light)" mask="url(#hero-metal-cut)"/>
+              <radialGradient id="hero-edge-light" href="#hero-pointer-light">
+                <stop stop-color="#fff7e4" stop-opacity=".96"/>
+                <stop offset=".34" stop-color="#ffe1aa" stop-opacity=".78"/>
+                <stop offset=".72" stop-color="#ffc78c" stop-opacity=".26"/>
+                <stop offset="1" stop-color="#ffc78c" stop-opacity="0"/>
+              </radialGradient>
+              <g id="hero-metal-highlight" mask="url(#hero-metal-cut)">
+                <rect width="2172" height="724" fill="url(#hero-pointer-light)" opacity=".35"/>
+                <g fill="none" stroke="url(#hero-edge-light)" stroke-linecap="round" stroke-linejoin="round">
+                  <path stroke-width="8" opacity=".44" d="M1279 190L1367 186Q1338 193 1338 226V330Q1338 346 1354 346L1457 344Q1471 344 1471 328V218Q1471 188 1447 181L1541 175M1354 359Q1338 359 1338 378V512Q1338 535 1369 540M1494 195V511Q1494 536 1522 544"/>
+                  <path stroke-width="2.7" d="M1279 189L1369 185M1365 189Q1333 193 1333 222V337Q1333 346 1343 346L1463 344Q1471 344 1471 334V213Q1471 187 1447 181L1543 174M1345 360L1454 358Q1469 358 1469 373V513Q1469 535 1446 543M1344 359Q1333 363 1333 377V514Q1333 536 1368 541M1300 495Q1300 531 1279 538M1504 510Q1504 536 1542 544"/>
+                  <path stroke-width="9" opacity=".42" d="M1757 250C1735 177 1665 159 1621 186C1582 209 1569 262 1599 293C1642 335 1715 329 1759 378C1800 423 1785 486 1745 521C1700 560 1605 556 1553 447"/>
+                  <path stroke-width="2.8" d="M1761 248C1740 179 1670 151 1617 181C1577 204 1561 248 1579 278C1604 319 1663 321 1717 344C1776 369 1800 420 1779 478C1756 538 1701 558 1653 549C1603 540 1561 501 1543 443M1736 442C1738 506 1700 536 1658 537C1614 537 1578 502 1559 457"/>
+                </g>
+              </g>
             </defs>
             <g class="hero-layered-scene">
               <image data-desktop-art="assets/hero-clean-plate.jpg" width="2172" height="724"/>
