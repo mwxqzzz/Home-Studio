@@ -827,7 +827,7 @@ function paintPointer() {
     pointerSection = section;
   }
   if (pointerSurface !== surface) {
-    if (pointerSurface?.classList.contains('gift-paper-satin')) resetSatinTilt(pointerSurface);
+    if (pointerSurface?.classList.contains('gift-paper')) resetSatinTilt(pointerSurface);
     pointerSurface?.classList.remove('pointer-lit');
     pointerSurface = surface;
   }
@@ -840,7 +840,7 @@ function paintPointer() {
   section.style.setProperty('--drift-y', ((v - .5) * 24).toFixed(2) + 'px');
   section.classList.add('pointer-in');
   if (surface) {
-    if (surface.classList.contains('gift-paper-satin')) {
+    if (surface.classList.contains('gift-paper')) {
       const card = surface.getBoundingClientRect();
       const xRatio = limitedUnit((x - card.left) / card.width);
       const yRatio = limitedUnit((y - card.top) / card.height);
@@ -885,7 +885,7 @@ function clearPointer() {
   if (pointerFrame !== undefined) cancelAnimationFrame(pointerFrame);
   pointerFrame = undefined;
   pointerSection?.classList.remove('pointer-in');
-  if (pointerSurface?.classList.contains('gift-paper-satin')) resetSatinTilt(pointerSurface);
+  if (pointerSurface?.classList.contains('gift-paper')) resetSatinTilt(pointerSurface);
   pointerSurface?.classList.remove('pointer-lit');
   pointerSection = undefined;
   pointerSurface = undefined;

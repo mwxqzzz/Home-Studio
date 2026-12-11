@@ -173,9 +173,15 @@ main #certificate::before {
   border-radius: clamp(17px, 2vw, 33px);
   border-color: #fff3e191 #ffe1cc89 #ffcaaa;
   box-shadow: inset 0 0 0 1px #fff5de52, inset 0 2px 3px #fff6eace, 0 13px 18px #85402f35, 0 24px 29px #86473522;
-  transition: translate .35s var(--ease), rotate .35s var(--ease), box-shadow .35s ease;
+  transform: perspective(800px) rotateX(var(--satin-tilt-x, 0deg)) rotateY(var(--satin-tilt-y, 0deg));
+  transition: transform .33s var(--ease), translate .33s var(--ease), box-shadow .36s ease;
 }
-.gift .gift-paper:hover { transform: none; translate: 0 -5px; rotate: -.4deg; box-shadow: inset 0 0 0 1px #fff5dea5, inset 0 2px 6px #fff6ea, 0 17px 29px #63303942; }
+.gift .gift-paper:hover {
+  transform: perspective(800px) rotateX(var(--satin-tilt-x, 0deg)) rotateY(var(--satin-tilt-y, 0deg));
+  translate: 0 -4px;
+  rotate: none;
+  box-shadow: inset 0 0 0 1px #fff5dea5, inset 0 2px 6px #fff6ea, 0 17px 29px #63303942;
+}
 .gift .gift-paper .gift-logo { width: 35%; aspect-ratio: 2; mask: url("assets/logo.png") center / contain no-repeat; background: linear-gradient(155deg, #55311b 19%, #b16d45 29%, #f1c9a0 46%, #7e4024 61%, #4d2216 75%, #a36a40); }
 .gift .gift-paper:nth-child(n+3) .gift-logo { background: linear-gradient(150deg, #e8aa75 17%, #fff3c8 39%, #b07444 60%, #ffddad 77%); }
 .gift-brand { color: #5d2920; font-size: clamp(.46rem, .89vw, .96rem); line-height: 1.2; letter-spacing: .25em; }
@@ -189,10 +195,8 @@ main #certificate::before {
               radial-gradient(ellipse at 49% 100%, #762638, transparent 61%),
               linear-gradient(144deg, #7e132a, #460816 77%);
   box-shadow: inset 0 1px 2px #ffe4bc92, inset 0 -2px 3px #ee8e7859, 0 3px 0 #4f111e, 0 14px 17px #63252550, 0 24px 28px #71332926;
-  transform: perspective(800px) rotateX(var(--satin-tilt-x, 0deg)) rotateY(var(--satin-tilt-y, 0deg));
-  transition: transform .33s var(--ease), translate .33s var(--ease), box-shadow .36s ease;
 }
-.gift .gift-paper.gift-paper-satin::before {
+.gift .gift-paper::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -200,17 +204,17 @@ main #certificate::before {
   z-index: 0;
   pointer-events: none;
   background: radial-gradient(ellipse at var(--satin-x, 50%) var(--satin-y, 50%), #ffab8f27, transparent 66%);
-  box-shadow: inset 0 0 10px #1a000757;
   opacity: .45;
   transition: opacity .3s ease;
 }
+.gift .gift-paper.gift-paper-satin::before { box-shadow: inset 0 0 10px #1a000757; }
 .gift .gift-paper.gift-paper-satin:hover {
   rotate: none;
   translate: 0 -4px;
   box-shadow: inset 0 1px 2px #ffe4bcb3, inset 0 -2px 3px #ee8e7880, 0 3px 0 #4f111e, 0 19px 22px #63252556, 0 29px 36px #7133292f;
 }
-.gift-paper.gift-paper-satin:hover::before { opacity: 1; }
-.gift-paper-satin > .pointer-sheen { display: none; }
+.gift .gift-paper:hover::before { opacity: 1; }
+.gift-paper > .pointer-sheen { display: none; }
 .gift-satin-print {
   position: absolute;
   inset: 29% 25% 13% 9%;
@@ -229,8 +233,7 @@ main #certificate::before {
 .gift-satin-loops { filter: drop-shadow(1px 5px 3px #35000e9c); }
 .gift-satin-knot { filter: drop-shadow(0 3px 2px #27000cbf); }
 @media (prefers-reduced-motion: reduce) {
-  .gift .gift-paper.gift-paper-satin { transform: none; transition: none; }
-  .gift .gift-paper.gift-paper-satin:hover { translate: none; }
+  .gift .gift-paper, .gift .gift-paper:hover { transform: none; translate: none; transition: none; }
 }
 .gift-ornament { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: clamp(32px, 4.5vw, 76px); color: #a0203d; }
 .gift-ornament::before, .gift-ornament::after { content: ""; width: clamp(28px, 4vw, 68px); height: 1px; background: linear-gradient(90deg, transparent, currentColor); }
