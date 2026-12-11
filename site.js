@@ -672,12 +672,13 @@ async function loadDesktopArt() {
 }
 
 const silk = [
-  [[982,529,530],[1001,384,470],[1084,327,407],[1184,312,390],[1300,349,417],[1415,368,430],[1515,345,419],[1607,291,385],[1643,253,328]],
-  [[1437,640,641],[1517,608,638],[1619,588,620],[1736,549,598],[1841,490,565],[1936,476,557],[2034,500,581],[2114,551,552]]
+  [[982,529,529],[1001,384,463],[1084,327,407],[1184,312,390],[1300,349,417],[1415,368,430],[1515,345,415],[1550,330,396],[1578,316,318]],
+  [[1437,640,640],[1517,608,638],[1619,580,622],[1736,522,587],[1841,480,557],[1936,476,550],[2034,502,578],[2085,538,576],[2114,551,551]]
 ].map((anchors, index) => {
   const group = document.querySelector(index ? '.hero-satin-front' : '.hero-satin-back');
   return { anchors, group, surface: group.querySelector('path'), weave: group.querySelector('.hero-satin-weave'),
-    fold: group.querySelector('.hero-satin-fold'), edges: group.querySelector('.hero-satin-edges'), strength: 0, target: 0, center: .5 };
+    fold: group.querySelector('.hero-satin-fold'), edges: group.querySelector('.hero-satin-edges'),
+    strength: 0, target: 0, center: .5, targetCenter: .5, lift: 0, targetLift: 0 };
 });
 let silkFrame;
 let silkTick;
@@ -693,21 +694,22 @@ function silkCurve(points) {
   }).join('');
 }
 
-function drawSilk(ribbon, time, front) {
+function drawSilk(ribbon, front) {
   const top = [];
   const bottom = [];
   const fold = [];
   ribbon.anchors.forEach(([x, high, low], index) => {
     const u = index / (ribbon.anchors.length - 1);
-    const loose = front ? u ** 1.2 : Math.pow(1 - u, .7);
-    const local = .5 + .5 * Math.exp(-Math.pow((u - ribbon.center) * 3, 2));
-    const phase = time * .006 - (front ? u : 1 - u) * 5.9;
-    const bend = ribbon.strength * loose * local * (39 * Math.sin(phase) + 9 * Math.sin(phase * .61));
-    const drift = ribbon.strength * loose * 13 * Math.sin(phase + .66);
-    const spread = ribbon.strength * loose * (low - high) * .18 * Math.cos(phase);
+    const loose = front ? .35 + .65 * u : Math.pow(1 - u, 1.6);
+    const distance = u - ribbon.center;
+    const local = Math.exp(-Math.pow(distance * 3.4, 2));
+    const bend = ribbon.strength * loose * local * (ribbon.lift + 20 * Math.sin(distance * 5));
+    const drift = ribbon.strength * loose * local * 18 * (ribbon.center - .5);
+    const twist = ribbon.strength * loose * local * Math.sin(distance * 6);
+    const spread = (low - high) * .16 * twist;
     top.push([x + drift, high + bend - spread]);
     bottom.push([x + drift, low + bend + spread]);
-    fold.push([x + drift, high + bend + (low - high) * (.37 + ribbon.strength * .14 * Math.cos(phase))]);
+    fold.push([x + drift, high + bend + (low - high) * (.37 + .16 * twist)]);
   });
   const reverse = bottom.slice().reverse();
   const upper = 'M' + top[0].join(' ') + silkCurve(top);
@@ -722,12 +724,22 @@ function drawSilk(ribbon, time, front) {
 function animateSilk(time) {
   const dt = silkTick === undefined ? 16 : Math.min(40, time - silkTick);
   silkTick = time;
+  let moving = false;
   silk.forEach((ribbon, index) => {
-    ribbon.strength += (ribbon.target - ribbon.strength) * (1 - Math.exp(-dt / (ribbon.target ? 110 : 240)));
-    if (!ribbon.target && ribbon.strength < .006) ribbon.strength = 0;
-    drawSilk(ribbon, time, index === 1);
+    const ease = 1 - Math.exp(-dt / (ribbon.target ? 85 : 170));
+    for (const [key, target, tolerance] of [
+      ['strength', ribbon.target, .004], ['center', ribbon.targetCenter, .002], ['lift', ribbon.targetLift, .15]
+    ]) {
+      const delta = target - ribbon[key];
+      if (Math.abs(delta) <= tolerance) ribbon[key] = target;
+      else {
+        ribbon[key] += delta * ease;
+        moving = true;
+      }
+    }
+    drawSilk(ribbon, index === 1);
   });
-  silkFrame = silk.some(ribbon => ribbon.target || ribbon.strength) ? requestAnimationFrame(animateSilk) : undefined;
+  silkFrame = moving ? requestAnimationFrame(animateSilk) : undefined;
   if (silkFrame === undefined) silkTick = undefined;
 }
 
@@ -762,9 +774,20 @@ function moveHeroLayers(x, y) {
   });
   silk.forEach(ribbon => {
     ribbon.target = Number(ribbon === active);
-    if (ribbon === active) ribbon.center = Math.min(1, Math.max(0, (x - ribbon.anchors[0][0]) / (ribbon.anchors.at(-1)[0] - ribbon.anchors[0][0])));
+    if (ribbon !== active) return;
+    const [start] = ribbon.anchors[0];
+    const [end] = ribbon.anchors.at(-1);
+    ribbon.targetCenter = limitedUnit((x - start) / (end - start));
+    const next = Math.max(1, ribbon.anchors.findIndex(([anchor]) => anchor >= Math.min(end, x)));
+    const [left, top, bottom] = ribbon.anchors[next - 1];
+    const [right, nextTop, nextBottom] = ribbon.anchors[next];
+    const ratio = limitedUnit((x - left) / (right - left));
+    const middle = ((top + bottom) * (1 - ratio) + (nextTop + nextBottom) * ratio) / 2;
+    ribbon.targetLift = Math.max(-36, Math.min(36, (y - middle) * .9));
   });
-  if (active && silkFrame === undefined) silkFrame = requestAnimationFrame(animateSilk);
+  if (silkFrame === undefined && silk.some(ribbon => ribbon.target !== ribbon.strength || ribbon === active)) {
+    silkFrame = requestAnimationFrame(animateSilk);
+  }
   const onMarble = !active && marbleEdge.isPointInFill(point);
   heroScene.classList.toggle('marble-lit', onMarble);
   if (onMarble) {
@@ -780,7 +803,7 @@ function moveHeroLayers(x, y) {
   bouquetActive = onBouquet;
 }
 
-silk.forEach((ribbon, index) => drawSilk(ribbon, 0, index === 1));
+silk.forEach((ribbon, index) => drawSilk(ribbon, index === 1));
 loadDesktopArt();
 const limitedUnit = value => Math.min(1, Math.max(0, value));
 let pointerSection;
@@ -855,6 +878,7 @@ function clearPointer() {
   pointerSection = undefined;
   pointerSurface = undefined;
   silk.forEach(ribbon => { ribbon.target = 0; });
+  if (silkFrame === undefined && silk.some(ribbon => ribbon.strength)) silkFrame = requestAnimationFrame(animateSilk);
   heroScene.classList.remove('marble-lit');
   bouquetActive = false;
 }
