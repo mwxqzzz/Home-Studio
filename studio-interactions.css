@@ -323,7 +323,6 @@ main .review-carousel { width: 100%; display: block; }
 .review-rows.moving::before, .review-rows.moving::after { content: ""; z-index: 2; position: absolute; top: 0; bottom: 0; width: var(--review-edge); backdrop-filter: blur(7px); pointer-events: none; }
 .review-rows.moving::before { left: 0; mask-image: linear-gradient(to right, #000, transparent); }
 .review-rows.moving::after { right: 0; mask-image: linear-gradient(to left, #000, transparent); }
-body:has(.review-dialog[open]) .review-track { animation-play-state: paused; }
 .review-rows:not(.moving) .review-row { justify-items: start; }
 .review-rows:not(.moving) { width: min(1320px, calc(100% - 30px)); margin-inline: auto; }
 
@@ -404,9 +403,6 @@ body:has(.review-dialog[open]) .review-track { animation-play-state: paused; }
   .moving .review-track { width: max-content; animation-name: desktop-review-flow; will-change: transform; }
   .moving .review-group { flex: none; width: max-content; }
   .moving .review-card { width: max(clamp(228px, 23vw, 420px), 13vw); flex: none; }
-  .review-carousel .moving .review-row:is(:hover, :focus-within) .review-track { animation-play-state: running; }
-  .review-carousel .moving .review-row:has(:focus-visible) .review-track,
-  body:has(.review-dialog[open]) .review-carousel .moving .review-row .review-track { animation-play-state: paused; }
   .review-card {
     backdrop-filter: none;
     background: #fcebe5ed;

@@ -177,7 +177,6 @@ dialog::backdrop { background: #38271e91; backdrop-filter: blur(5px); }
 .moving .review-group { min-width: 100vw; }
 .moving .review-track { animation: reviews-flow 43s linear infinite; }
 .moving .reverse .review-track { animation-direction: reverse; animation-duration: 49s; }
-.moving .review-row:hover .review-track,.moving .review-row:focus-within .review-track { animation-play-state: paused; }
 @keyframes reviews-flow { to { transform: translateX(-50%); } }
 .contact-section { background: var(--ink); margin-top: 24px; padding-block: clamp(31px,5vw,65px); }
 .contact { align-items: center; grid-template-columns: .8fr 1.2fr; }
@@ -722,7 +721,6 @@ main img:is([src$="room-1.jpg"], [src$="room-2.jpg"], [src$="room-3.jpg"], [src$
 .review-card { align-content: stretch; min-height: 160px; background: #fff2f108; color: #fff5f2; border-color: #e1b5bb52; padding: 17px; }
 .review-card:hover,.review-card:focus-visible { background: #fff2f114; border-color: #e1b5bb; }
 .review-card .initials { width: 34px; height: 34px; }
-.review-rating { margin-left: auto; color: #f1c3cb; font-size: .8rem; }
 .review-source { display: block; color: #f0cdcd; }
 .review-quote { align-self: center; font: 500 1.2rem/1.3 var(--display); margin: 7px 0; }
 .review-read { font-size: .8rem; color: #f1c3cb; align-self: end; }

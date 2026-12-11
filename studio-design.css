@@ -260,7 +260,6 @@ main .studio-copy h2 { font-size: clamp(2.35rem, 4.7vw, 5.4rem); }
 .review-dialog .viewer-header { justify-content: flex-start; gap: clamp(8px, 2vw, 14px); }
 .review-dialog .viewer-header h2 { font-family: Golos, Arial, sans-serif; font-size: clamp(.98rem, 4vw, 1.42rem); font-weight: 700; }
 .review-dialog .review-close { margin-inline-start: auto; }
-.review-dialog .review-rating:not([hidden]) + .review-close { margin-inline-start: 0; }
 .review-dialog .review-close {
   flex: none;
   border-radius: 50%;
@@ -297,11 +296,10 @@ main .studio-copy h2 { font-size: clamp(2.35rem, 4.7vw, 5.4rem); }
 :is(.review-card, .review-dialog) .initials { background: #ebc0c4; color: #79102d; opacity: 1; }
 .review-quote { color: #381d1a; font: 500 clamp(.87rem, 1vw, 1.1rem)/1.32 Golos, Arial, sans-serif; }
 .review-source { color: #674a46; }
-.review-rating, .review-read { color: #8e1534; }
+.review-read { color: #8e1534; }
 .review-step { position: absolute; z-index: 1; top: 50%; translate: 0 -50%; font-size: 1.7rem; }
 .review-step:first-child { right: calc(100% + 9px); }
 .review-step:last-child { left: calc(100% + 9px); }
-.moving:focus-within .review-track { animation-play-state: paused; }
 
 #faq .faq { gap: clamp(7px, .85vw, 13px) clamp(12px, 3.75vw, 57px); }
 #faq .faq-column { display: grid; gap: clamp(7px, .85vw, 13px); min-width: 0; }

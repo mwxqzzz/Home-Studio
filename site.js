@@ -631,9 +631,6 @@ reviewRows.addEventListener('click', event => {
   reviewDialog.querySelector('#review-title').textContent = card.querySelector('strong').textContent;
   reviewDialog.querySelector('.initials').textContent = card.querySelector('.initials').textContent;
   reviewDialog.querySelector('.review-dialog-source').textContent = card.querySelector('.review-source').textContent;
-  const rating = reviewDialog.querySelector('.review-rating');
-  rating.textContent = card.querySelector('.review-rating')?.textContent ?? '';
-  rating.hidden = !rating.textContent;
   reviewDialog.querySelector('blockquote').textContent = card.querySelector('.review-quote').textContent;
   reviewDialog.querySelector('.review-context').textContent = card.dataset.review;
   reviewDialog.showModal();
