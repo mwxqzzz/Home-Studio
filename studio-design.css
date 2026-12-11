@@ -81,7 +81,7 @@ main .hero-facts { width: fit-content; border: 0; padding-block: 14px 18px; font
 .service-tab::before { inset: 0; }
 .service-tab[aria-selected="true"]::before { background: linear-gradient(105deg, #f5d4d1, #f7e1dc); box-shadow: none; }
 .service-tab span { display: grid; place-items: center; width: 26px; height: 26px; line-height: .8; }
-.service-tab[aria-selected="true"] span { border: 1px solid #b650687d; border-radius: 50%; }
+.service-tab > .pointer-sheen { display: none; }
 .service-panel {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
