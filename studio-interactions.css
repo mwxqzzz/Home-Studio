@@ -84,8 +84,6 @@ main .studio { background: radial-gradient(ellipse 73% 34% at 88% 66%, #f2d7d288
 main .team-section { background: radial-gradient(ellipse 78% 45% at 16% 55%, #f4d9d2a6, transparent), linear-gradient(transparent, #fcf0eb 42%, #f6e1dc 80%, transparent); }
 main .review-section {
   padding-block: clamp(90px, 14vh, 160px);
-  background-image: linear-gradient(transparent calc(100% - var(--section-fade)), var(--studio-shell)),
-                    linear-gradient(106deg, #81132a3d, #4e0a20a0), url("assets/burgundy-silk.jpg");
 }
 main .review-section::before {
   content: ""; position: absolute; z-index: -1; inset: 0;
