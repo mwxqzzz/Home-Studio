@@ -49,10 +49,15 @@
                 <path d="M983 539C947 479 946 403 1000 366C1062 312 1167 294 1283 328L1270 396C1150 372 1019 393 983 539Z"/>
                 <path d="M1440 636C1558 596 1654 498 1781 480C1916 449 2054 486 2117 545C2042 611 1942 553 1852 567C1653 602 1576 653 1440 636Z"/>
               </clipPath>
-              <clipPath id="hero-metal-cut">
-                <path id="hero-metal-h" d="M1273 184L1379 178L1383 193L1346 204L1345 343L1482 337L1483 199L1440 194L1438 178L1552 169L1555 183L1525 194L1524 535L1551 547L1548 556L1438 553L1437 542L1468 530L1478 371L1340 375L1340 532L1381 538L1376 550L1275 552L1271 540L1296 533L1298 207L1272 196Z"/>
+              <mask id="hero-metal-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="2172" height="724">
+                <g fill="white" filter="url(#hero-metal-feather)">
+                <path id="hero-metal-h" d="M1275 188Q1314 183 1368 184Q1380 184 1380 191C1364 193 1358 205 1358 228V334Q1358 342 1367 342L1450 340Q1462 340 1462 329V212Q1462 187 1442 184L1441 179L1547 173L1550 180Q1527 185 1527 210V512Q1527 535 1548 541V548L1441 549V543Q1462 538 1462 513V374Q1462 363 1452 363L1368 366Q1358 366 1358 375V516Q1358 534 1379 538V544L1276 543V537Q1299 531 1299 510V222Q1299 195 1275 194Z"/>
                 <path id="hero-metal-s" d="M1778 163L1780 254L1768 258C1727 166 1659 174 1624 195C1568 225 1563 272 1608 291C1661 319 1747 325 1787 378C1825 440 1793 515 1751 541C1682 581 1596 555 1560 523L1546 548L1536 548L1534 442L1548 440C1577 536 1668 563 1727 520C1774 488 1781 434 1748 405C1711 371 1653 366 1593 340C1523 310 1516 256 1545 212C1576 162 1639 147 1694 165C1728 175 1743 191 1758 160Z"/>
-              </clipPath>
+                </g>
+              </mask>
+              <filter id="hero-metal-feather" x="-5%" y="-5%" width="110%" height="110%">
+                <feGaussianBlur stdDeviation="3"/>
+              </filter>
               <clipPath id="hero-satin-occlusion">
                 <path d="M1299 290H1359V335Q1359 339 1367 339H1459V290H1527V460H1459V369Q1459 365 1454 365H1365Q1359 365 1359 372V460H1299Z"/>
                 <path d="M1532 263C1531 306 1543 330 1579 353C1611 373 1668 382 1704 403L1731 365C1683 338 1616 336 1580 296L1576 263Z"/>
@@ -74,11 +79,11 @@
                 <feDisplacementMap in="SourceGraphic" in2="flow" scale="0" xChannelSelector="R" yChannelSelector="G"/>
               </filter>
               <radialGradient id="hero-pointer-light" gradientUnits="userSpaceOnUse" cx="1410" cy="280" r="205">
-                <stop stop-color="#fff7df" stop-opacity=".78"/>
-                <stop offset=".45" stop-color="#ffead5" stop-opacity=".24"/>
+                <stop stop-color="#fff7df" stop-opacity=".46"/>
+                <stop offset=".45" stop-color="#ffead5" stop-opacity=".16"/>
                 <stop offset="1" stop-color="#ffd2ac" stop-opacity="0"/>
               </radialGradient>
-              <rect id="hero-metal-highlight" width="2172" height="724" fill="url(#hero-pointer-light)" clip-path="url(#hero-metal-cut)"/>
+              <rect id="hero-metal-highlight" width="2172" height="724" fill="url(#hero-pointer-light)" mask="url(#hero-metal-cut)"/>
             </defs>
             <g class="hero-layered-scene">
               <image data-desktop-art="assets/hero-clean-plate.jpg" width="2172" height="724"/>
