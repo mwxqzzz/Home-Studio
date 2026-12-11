@@ -307,19 +307,24 @@ main .studio-copy h2 { font-size: clamp(2.35rem, 4.7vw, 5.4rem); }
 #faq .faq-card button { display: grid; grid-template-columns: auto 1fr auto; padding: 9px 12px; border-radius: 11px; }
 #faq .faq-card button .design-icon { width: 30px; height: 30px; padding: 4px; border-radius: 8px; background: #f7ddd9; }
 @media (prefers-reduced-motion: no-preference) {
-  #faq button[aria-expanded="true"] [data-faq-icon] g {
+  #faq button:is(:hover, :focus-visible) [data-faq-icon] g {
     transform-box: fill-box;
     transform-origin: center;
     animation: faq-icon-motion .56s var(--ease) both;
   }
   [data-faq-icon="photo"] { --faq-motion: scale(1.15); }
   [data-faq-icon="tag"] { --faq-motion: rotate(13deg); }
+  #faq button [data-faq-icon="tag"] g { transform-origin: 25% 25%; }
   [data-faq-icon="ruler"] { --faq-motion: translate(1px, -1px); }
   [data-faq-icon="polish"] { --faq-motion: translateY(-2px) rotate(-9deg); }
   [data-faq-icon="brow"] { --faq-motion: translateY(-1.4px) scaleX(1.07); }
   [data-faq-icon="person"] { --faq-motion: scale(1.28); }
-  [data-faq-icon="chat"] { --faq-motion: translateY(-1.5px); }
+  #faq button:is(:hover, :focus-visible) [data-faq-icon="chat"] g { animation: none; }
+  #faq button:is(:hover, :focus-visible) [data-faq-icon="chat"] circle { animation: faq-typing .46s var(--ease) both; }
+  #faq button:is(:hover, :focus-visible) [data-faq-icon="chat"] circle:nth-child(2) { animation-delay: .09s; }
+  #faq button:is(:hover, :focus-visible) [data-faq-icon="chat"] circle:nth-child(3) { animation-delay: .18s; }
   @keyframes faq-icon-motion { 50% { transform: var(--faq-motion); } }
+  @keyframes faq-typing { 45% { transform: translateY(-1.6px); fill: currentColor; } }
 }
 #faq .faq-card button[aria-expanded="true"] { background: #f6dbd7; }
 #faq .faq-answer p { padding: 10px 14px 13px 53px; }
