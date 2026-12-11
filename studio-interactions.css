@@ -111,13 +111,16 @@ main .contact-section { background: radial-gradient(ellipse 70% 40% at 18% 60%, 
 main .contact-section::before { background: radial-gradient(ellipse 50% 40% at 50% 50%, #fcf1ec, transparent); }
 
 /* Keep fill layers stable so a hover cannot uncover a white frame. */
-body :is(button, .button, .service-book, .price-pdf) {
+body :is(button, .button, .service-book, .price-pdf, .faq-card, .team > .person) {
   -webkit-tap-highlight-color: transparent;
-  transition: background-color .26s ease, border-color .26s ease, color .26s ease, box-shadow .3s ease, transform .28s var(--ease), translate .3s var(--ease), scale .23s var(--ease), text-decoration-color .25s ease;
+  transition: background-color .28s var(--ease), border-color .28s var(--ease), color .28s var(--ease), box-shadow .28s var(--ease), transform .28s var(--ease), opacity .58s var(--ease), translate .58s var(--ease), scale .23s var(--ease);
 }
+.service-tab { --hover-lift: -1px; --hover-scale: 1.006; }
+.faq-card, .team > .person { --hover-scale: 1.012; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  body :is(button, .button, .service-book, .price-pdf):not(:disabled):is(:hover, :focus-visible) {
-    transform: translateY(-2px) scale(1.025);
+  body :is(button, .button, .service-book, .price-pdf):not(:disabled, .faq-card button, .team .gallery-toggle):is(:hover, :focus-visible),
+  body :is(.faq-card, .team > .person):is(:hover, :has(:focus-visible)) {
+    transform: translateY(var(--hover-lift, -2px)) scale(var(--hover-scale, 1.025));
   }
 }
 .header .button, main .button:not(.outline):not(.secondary):not(.gallery-toggle) { background: #951234; }
@@ -126,7 +129,7 @@ main .service-panel .service-summary .service-actions .button { background: tran
 main .service-panel .service-summary .service-actions .button:hover { background: #f6ddda; }
 .button:hover, .icon-button:hover { transform: none; }
 main .button:active, main .icon-button:active, .header .button:active { scale: .97; }
-.service-tab:is(:hover,:focus-visible), .studio-thumb:is(:hover,:focus-visible), .price-filter:is(:hover,:focus-visible) { translate: 0 -1px; }
+.team .gallery-toggle:active { scale: none; }
 
 .pointer-surface { position: relative; }
 .pointer-sheen {
@@ -314,7 +317,7 @@ main .team-viewer-photos img.team-viewer-neighbor { width: 100%; height: 77%; ma
 
 main .review-carousel { width: 100%; display: block; }
 .review-rows { position: relative; --review-edge: clamp(28px, 9vw, 155px); }
-.review-row { display: grid; justify-items: center; }
+.review-row { display: grid; justify-items: center; padding-block: 10px 12px; }
 .moving .review-row { display: block; mask-image: linear-gradient(90deg, transparent, #000 var(--review-edge), #000 calc(100% - var(--review-edge)), transparent); }
 .review-track { gap: 0; }
 .moving .review-group { flex: none; padding-right: var(--review-gap); }
@@ -388,11 +391,10 @@ main .review-carousel { width: 100%; display: block; }
 
   main .section-filament { background: none; }
   .pointer-sheen { background: none; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--surface-tint) 42%, transparent); }
-  .pointer-surface:not(.price-results, .price-sub li, .studio-view, .map-card, .team-viewer-card, .gift-paper) {
-    transition: translate .25s ease, box-shadow .25s ease, background-color .25s ease, border-color .25s ease, color .25s ease;
+  :where(.pointer-surface:not(.price-results, .price-sub li, .studio-view, .map-card, .team-viewer-card, .gift-paper)) {
+    transition: box-shadow .28s var(--ease), background-color .28s var(--ease), border-color .28s var(--ease), color .28s var(--ease);
   }
   .pointer-lit:not(.price-results, .price-sub li, .studio-view, .map-card, .team-viewer-card, .gift-paper) {
-    translate: 0 -3px;
     box-shadow: 0 0 0 1px #9e665e20, 0 16px 32px -16px #612c365e;
   }
 
@@ -406,10 +408,8 @@ main .review-carousel { width: 100%; display: block; }
   .review-card {
     backdrop-filter: none;
     background: #fcebe5ed;
-    transition: transform .28s var(--ease), translate .25s ease, box-shadow .25s ease, border-color .25s ease, background-color .25s ease;
   }
   .review-card:is(:hover, :focus-visible) {
-    translate: 0 -3px;
     background: #fff1eb;
     border-color: #edb9b5;
     box-shadow: 0 0 0 1px #f4cbc6, 0 16px 28px -13px #3b081eb3;

@@ -121,7 +121,6 @@ let priceExpanded = false;
 const priceAnimations = [];
 const priceQuery = document.querySelector('#price-query');
 const priceFilters = document.querySelectorAll('[data-price-filter]');
-const priceIndicator = document.querySelector('.price-indicator');
 let priceCategory = 'all';
 const priceGroups = Array.from(document.querySelectorAll('[data-price-group]'));
 const priceEmpty = document.querySelector('.price-empty');
@@ -233,25 +232,10 @@ priceClear.addEventListener('click', () => {
 });
 filterPrice();
 priceQuery.addEventListener('input', resetPricePreview);
-function positionPriceIndicator() {
-  const active = Array.from(priceFilters).find(button => button.dataset.priceFilter === priceCategory);
-  priceIndicator.style.setProperty('--pill-x', active.offsetLeft + 'px');
-  priceIndicator.style.setProperty('--pill-y', active.offsetTop + 'px');
-  priceIndicator.style.setProperty('--pill-width', active.offsetWidth + 'px');
-  priceIndicator.style.setProperty('--pill-height', active.offsetHeight + 'px');
-  priceIndicator.parentElement.classList.add('has-indicator');
-}
 function selectPriceCategory(category) {
   priceCategory = category;
   priceFilters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.priceFilter === category)));
-  positionPriceIndicator();
   resetPricePreview();
-}
-positionPriceIndicator();
-if ('ResizeObserver' in window) {
-  const priceFilterResize = new ResizeObserver(positionPriceIndicator);
-  priceFilters.forEach(button => priceFilterResize.observe(button));
-  priceFilterResize.observe(priceIndicator.parentElement);
 }
 priceFilters.forEach(button => {
   button.addEventListener('click', () => {

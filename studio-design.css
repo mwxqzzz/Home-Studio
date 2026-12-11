@@ -71,7 +71,7 @@ main .hero-facts { width: fit-content; border: 0; padding-block: 14px 18px; font
 #services .section-head, .price-layout .section-head { display: block; }
 .services { grid-template-columns: minmax(0, .42fr) minmax(0, 1fr); gap: clamp(12px, 2vw, 36px); }
 #services h2 em, #prices-title em, #booking-title em { font-style: italic; }
-.service-tabs { gap: 5px; }
+.service-tabs { gap: 7px; }
 .service-tab {
   display: grid;
   grid-template-columns: auto 1fr auto;
@@ -123,8 +123,8 @@ main .service-panel .service-summary .service-actions .button:hover { background
 .price-search > .design-icon { position: absolute; top: 50%; left: 13px; width: 19px; height: 19px; transform: translateY(-50%); pointer-events: none; }
 .price-search input { padding-left: 41px; border: 1px solid #efd9d2; border-radius: 999px; background: #fff9f5; box-shadow: var(--studio-shadow); }
 .price-filter { border-color: #ecd6cf; background: #fff5ef9e; box-shadow: 0 2px 4px #7a312816; }
-.price-content .price-filter[aria-pressed="true"] { color: white; border-color: transparent; background: transparent; }
-.price-indicator { background: #981235; border-color: #981235; box-shadow: none; }
+.price-content .price-filter[aria-pressed="true"] { color: white; border-color: #981235; background: #981235; }
+.price-content .price-filter[aria-pressed="true"]:hover { background: #a61b3d; border-color: #a61b3d; }
 .price-results {
   padding: clamp(11px, 1.4vw, 23px);
   border: 1px solid #efd9d1;
@@ -307,7 +307,7 @@ main .studio-copy h2 { font-size: clamp(2.35rem, 4.7vw, 5.4rem); }
 #faq .faq-card button { display: grid; grid-template-columns: auto 1fr auto; padding: 9px 12px; border-radius: 11px; }
 #faq .faq-card button .design-icon { width: 30px; height: 30px; padding: 4px; border-radius: 8px; background: #f7ddd9; }
 @media (prefers-reduced-motion: no-preference) {
-  #faq button:is(:hover, :focus-visible, [aria-expanded="true"]) [data-faq-icon] g {
+  #faq button[aria-expanded="true"] [data-faq-icon] g {
     transform-box: fill-box;
     transform-origin: center;
     animation: faq-icon-motion .56s var(--ease) both;
