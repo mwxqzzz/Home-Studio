@@ -652,8 +652,7 @@ const heroSection = heroScene.closest('.hero');
 const heroLight = document.querySelector('#hero-pointer-light');
 const heroWarp = document.querySelector('#hero-ribbon-warp feDisplacementMap');
 const heroFlow = document.querySelector('#hero-ribbon-warp feTurbulence');
-const marbleGlint = document.querySelector('#hero-marble-glint');
-const marbleEdge = document.querySelector('#hero-marble-cut path');
+const heroLetters = heroScene.querySelectorAll('#hero-metal-cut path');
 const petals = document.querySelector('.hero-petals');
 const desktopArt = heroScene.querySelectorAll('[data-desktop-art]');
 let loadingDesktopArt = false;
@@ -800,13 +799,12 @@ reduceMotion.addEventListener('change', syncPetals);
 
 function moveHeroLayers(x, y) {
   const point = new DOMPoint(x, y);
-  const active = silk.some(ribbon => ribbon.surface.isPointInFill(point));
-  const onMarble = !active && marbleEdge.isPointInFill(point);
-  heroScene.classList.toggle('marble-lit', onMarble);
-  if (onMarble) {
-    marbleGlint.setAttribute('cx', x.toFixed(1));
-    marbleGlint.setAttribute('cy', y.toFixed(1));
-    marbleGlint.setAttribute('gradientTransform', 'matrix(1 0 0 .4 0 ' + (y * .6).toFixed(1) + ')');
+  const onMetal = !silk[1].surface.isPointInFill(point) &&
+    [...heroLetters].some(letter => letter.isPointInFill(point));
+  heroScene.classList.toggle('metal-hover', onMetal);
+  if (onMetal) {
+    heroLight.setAttribute('cx', x.toFixed(1));
+    heroLight.setAttribute('cy', y.toFixed(1));
   }
   heroScene.classList.toggle('bouquet-hover', x > 1875 && x < 2172 && y > 155 && y < 452);
 }
@@ -860,8 +858,6 @@ function paintPointer() {
     const art = heroScene.getBoundingClientRect();
     const artX = (x - art.left) / art.width;
     const artY = (y - art.top) / art.height;
-    heroLight.setAttribute('cx', (artX * 2172).toFixed(1));
-    heroLight.setAttribute('cy', (artY * 724).toFixed(1));
     if (desktopLayout.matches) {
       if (heroScene.classList.contains('layers-ready')) {
         silkPointer = { u, v };
@@ -893,7 +889,7 @@ function clearPointer() {
   silk.forEach(ribbon => { ribbon.target = 0; });
   updateSilkTargets();
   if (silkFrame === undefined && silk.some(ribbon => ribbon.strength)) silkFrame = requestAnimationFrame(animateSilk);
-  heroScene.classList.remove('marble-lit');
+  heroScene.classList.remove('metal-hover');
   heroScene.classList.remove('bouquet-hover');
 }
 
