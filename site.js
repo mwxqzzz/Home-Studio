@@ -465,7 +465,12 @@ let teamPhotoRequest = 0;
 
 async function renderTeamPhoto(offset = 0) {
   const trigger = activeTeamGallery;
-  const photos = galleries[trigger.dataset.teamGallery];
+  const gallery = trigger.dataset.teamGallery;
+  const works = galleries[gallery];
+  const previews = Array.from(trigger.closest('.person').querySelectorAll('.person-sample img'), image => {
+    return image.getAttribute('src').split('/').at(-1).replace(/\.jpg$/, '');
+  }).filter(photo => works.includes(photo));
+  const photos = [...new Set([...previews, ...works])];
   const indexAt = index => (index + photos.length) % photos.length;
   const source = index => 'assets/gallery/' + photos[indexAt(index)] + '.jpg';
   teamPhoto = indexAt(teamPhoto + offset);
