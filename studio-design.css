@@ -229,6 +229,35 @@ main .studio-copy h2 { font-size: clamp(2.35rem, 4.7vw, 5.4rem); }
 }
 .review-section h2 { font-size: clamp(1.95rem, 3.4vw, 3.8rem); }
 .review-section h2 em { color: inherit; }
+.review-dialog {
+  box-sizing: border-box;
+  width: min(580px, calc(100% - 28px));
+  max-height: calc(100dvh - 28px);
+  padding: clamp(18px, 4vw, 34px);
+  border: 1px solid #eac7c3;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at top right, #f7dfdb, transparent 65%), #fff8f4;
+  color: #462717;
+  box-shadow: 0 20px 65px #420b2440;
+}
+.review-dialog::backdrop { background: #39121e59; backdrop-filter: none; }
+.review-dialog .viewer-header { gap: 12px; }
+.review-dialog .review-close {
+  flex: none;
+  border-radius: 50%;
+  border-color: #eac7c3;
+  background: #fff6f2;
+  color: #951234;
+}
+.review-dialog .review-close:is(:hover, :focus-visible) { background: #f5d4d1; }
+.review-dialog-source { color: #8c3a50; }
+.review-dialog blockquote {
+  margin: 20px 0 14px;
+  padding: 12px 0 12px clamp(13px, 3vw, 20px);
+  border-inline-start: 2px solid #c67b89;
+  font-size: clamp(1.3rem, 4vw, 1.8rem);
+  color: #731d37;
+}
 .review-carousel { position: relative; }
 .review-rows { --review-gap: clamp(8px, 1.05vw, 17px); gap: var(--review-gap); }
 .review-row { container-type: inline-size; }
