@@ -481,7 +481,10 @@ function closeTeamViewer(restoreFocus) {
 }
 
 teamTrack.querySelectorAll('[data-team-gallery]').forEach(trigger => {
-  trigger.addEventListener('click', () => {
+  const card = trigger.closest('.person');
+  card.addEventListener('click', event => {
+    const control = event.target.closest('button, a');
+    if (control && control !== trigger) return;
     if (activeTeamGallery === trigger) {
       closeTeamViewer(false);
       return;
@@ -490,7 +493,7 @@ teamTrack.querySelectorAll('[data-team-gallery]').forEach(trigger => {
     activeTeamGallery = trigger;
     teamPhoto = 0;
     trigger.setAttribute('aria-expanded', 'true');
-    teamViewerTitle.textContent = trigger.closest('.person').querySelector('h3').textContent;
+    teamViewerTitle.textContent = card.querySelector('h3').textContent;
     teamViewerStage.replaceChildren();
     teamViewerPreviews.forEach(preview => preview.removeAttribute('src'));
     teamViewerCount.textContent = '';

@@ -263,7 +263,7 @@ main #certificate::before {
   .team { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .team:has(.gallery-toggle[aria-expanded="true"]) { align-items: stretch; }
-.team .person { justify-content: space-between; }
+.team .person { justify-content: space-between; cursor: pointer; }
 .person-avatar {
   flex: none;
   width: clamp(51px, 5.5vw, 86px);
