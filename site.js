@@ -609,6 +609,9 @@ reviewRows.querySelectorAll('.review-group').forEach(group => {
   duplicate.querySelectorAll('button').forEach(button => { button.tabIndex = -1; });
   duplicate.classList.add('review-duplicate');
   group.after(duplicate);
+  const reserve = duplicate.cloneNode(true);
+  reserve.classList.add('review-duplicate-extra');
+  duplicate.after(reserve);
 });
 function updateReviewMotion() {
   const moving = !reduceMotion.matches;
@@ -629,6 +632,7 @@ reviewRows.addEventListener('click', event => {
 reviewDialog.querySelector('.review-close').addEventListener('click', () => reviewDialog.close());
 
 const pointerInput = matchMedia('(hover: hover) and (pointer: fine)');
+const desktopLayout = matchMedia('(min-width: 691px)');
 const surfaces = '.service-tab, .service-panel, .price-results, .price-sub li, .gift-paper, .person, .team-viewer-card, .faq-card, .studio-thumb, .map-card, .studio-view';
 document.querySelectorAll(surfaces).forEach(surface => {
   surface.classList.add('pointer-surface');
@@ -642,6 +646,137 @@ const heroScene = document.querySelector('.hero-scene');
 const heroLight = document.querySelector('#hero-pointer-light');
 const heroWarp = document.querySelector('#hero-ribbon-warp feDisplacementMap');
 const heroFlow = document.querySelector('#hero-ribbon-warp feTurbulence');
+const marbleGlint = document.querySelector('#hero-marble-glint');
+const marbleEdge = document.querySelector('#hero-marble-cut path');
+const petals = document.querySelector('.hero-petals');
+const desktopArt = heroScene.querySelectorAll('[data-desktop-art]');
+let loadingDesktopArt = false;
+
+async function loadDesktopArt() {
+  if (!desktopLayout.matches || loadingDesktopArt) return;
+  loadingDesktopArt = true;
+  const image = new Image();
+  image.src = desktopArt[0].dataset.desktopArt;
+  try {
+    await image.decode();
+    desktopArt.forEach(layer => layer.setAttribute('href', image.src));
+    heroScene.classList.add('layers-ready');
+  } catch {
+    loadingDesktopArt = false;
+  }
+}
+
+const silk = [
+  [[982,529,530],[1001,384,470],[1084,327,407],[1184,312,390],[1300,349,417],[1415,368,430],[1515,345,419],[1607,291,385],[1643,253,328]],
+  [[1437,640,641],[1517,608,638],[1619,588,620],[1736,549,598],[1841,490,565],[1936,476,557],[2034,500,581],[2114,551,552]]
+].map((anchors, index) => {
+  const group = document.querySelector(index ? '.hero-satin-front' : '.hero-satin-back');
+  return { anchors, group, surface: group.querySelector('path'), weave: group.querySelector('.hero-satin-weave'),
+    fold: group.querySelector('.hero-satin-fold'), edges: group.querySelector('.hero-satin-edges'), strength: 0, target: 0, center: .5 };
+});
+let silkFrame;
+let silkTick;
+let bouquetActive = false;
+let bouquetDropAt = -Infinity;
+
+function silkCurve(points) {
+  return points.slice(1).map(([x, y], index) => {
+    const [xa, ya] = points[index];
+    const [xb, yb] = points[Math.max(0, index - 1)];
+    const [xc, yc] = points[Math.min(points.length - 1, index + 2)];
+    return 'C' + [xa + (x - xb) / 6, ya + (y - yb) / 6, x - (xc - xa) / 6, y - (yc - ya) / 6, x, y].map(n => n.toFixed(1)).join(' ');
+  }).join('');
+}
+
+function drawSilk(ribbon, time, front) {
+  const top = [];
+  const bottom = [];
+  const fold = [];
+  ribbon.anchors.forEach(([x, high, low], index) => {
+    const u = index / (ribbon.anchors.length - 1);
+    const loose = front ? u ** 1.2 : Math.pow(1 - u, .7);
+    const local = .5 + .5 * Math.exp(-Math.pow((u - ribbon.center) * 3, 2));
+    const phase = time * .006 - (front ? u : 1 - u) * 5.9;
+    const bend = ribbon.strength * loose * local * (39 * Math.sin(phase) + 9 * Math.sin(phase * .61));
+    const drift = ribbon.strength * loose * 13 * Math.sin(phase + .66);
+    const spread = ribbon.strength * loose * (low - high) * .18 * Math.cos(phase);
+    top.push([x + drift, high + bend - spread]);
+    bottom.push([x + drift, low + bend + spread]);
+    fold.push([x + drift, high + bend + (low - high) * (.37 + ribbon.strength * .14 * Math.cos(phase))]);
+  });
+  const reverse = bottom.slice().reverse();
+  const upper = 'M' + top[0].join(' ') + silkCurve(top);
+  const lower = 'M' + reverse[0].join(' ') + silkCurve(reverse);
+  const outline = upper + lower.replace('M', 'L') + 'Z';
+  ribbon.surface.setAttribute('d', outline);
+  ribbon.weave.setAttribute('d', outline);
+  ribbon.fold.setAttribute('d', 'M' + fold[0].join(' ') + silkCurve(fold));
+  ribbon.edges.setAttribute('d', upper + lower);
+}
+
+function animateSilk(time) {
+  const dt = silkTick === undefined ? 16 : Math.min(40, time - silkTick);
+  silkTick = time;
+  silk.forEach((ribbon, index) => {
+    ribbon.strength += (ribbon.target - ribbon.strength) * (1 - Math.exp(-dt / (ribbon.target ? 110 : 240)));
+    if (!ribbon.target && ribbon.strength < .006) ribbon.strength = 0;
+    drawSilk(ribbon, time, index === 1);
+  });
+  silkFrame = silk.some(ribbon => ribbon.target || ribbon.strength) ? requestAnimationFrame(animateSilk) : undefined;
+  if (silkFrame === undefined) silkTick = undefined;
+}
+
+function dropPetals(y) {
+  const blooms = [[1997,237], [2044,193], [2085,224], [1950,340], [2027,355], [2109,370], [2150,271]];
+  blooms.sort((a, b) => Math.abs(a[1] - y) - Math.abs(b[1] - y)).slice(0, 5).forEach(([x, top], index) => {
+    const petal = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    petal.setAttribute('d', 'M0 0C-3 -2 -5 1 -3 4S3 7 5 3C4 0 2 -1 0 0Z');
+    petal.setAttribute('fill', ['#fff4df', '#f9e3cd', '#ffe8d9'][index % 3]);
+    petal.style.transform = 'translate(' + x + 'px,' + top + 'px)';
+    petals.append(petal);
+    petal.animate([
+      { opacity: 0, transform: 'translate(' + x + 'px,' + top + 'px) rotate(0deg)' },
+      { opacity: .9, offset: .16 },
+      { opacity: .75, offset: .68, transform: 'translate(' + (x - 19 - index * 5) + 'px,' + (top + 82) + 'px) rotate(126deg)' },
+      { opacity: 0, transform: 'translate(' + (x + 12 - index * 6) + 'px,' + (top + 169 + index * 12) + 'px) rotate(255deg)' }
+    ], { duration: 2050 + index * 180, delay: index * 115, easing: 'linear' }).finished.then(() => petal.remove(), () => petal.remove());
+  });
+}
+
+function moveHeroLayers(x, y) {
+  const point = new DOMPoint(x, y);
+  const active = [silk[1], silk[0]].find(ribbon => {
+    if (ribbon.surface.isPointInFill(point)) return true;
+    const next = ribbon.anchors.findIndex(([anchor]) => anchor >= x);
+    if (next < 1) return false;
+    const [left, top, bottom] = ribbon.anchors[next - 1];
+    const [right, nextTop, nextBottom] = ribbon.anchors[next];
+    const ratio = (x - left) / (right - left);
+    const padding = ribbon.target ? 32 : 16;
+    return y >= top + (nextTop - top) * ratio - padding && y <= bottom + (nextBottom - bottom) * ratio + padding;
+  });
+  silk.forEach(ribbon => {
+    ribbon.target = Number(ribbon === active);
+    if (ribbon === active) ribbon.center = Math.min(1, Math.max(0, (x - ribbon.anchors[0][0]) / (ribbon.anchors.at(-1)[0] - ribbon.anchors[0][0])));
+  });
+  if (active && silkFrame === undefined) silkFrame = requestAnimationFrame(animateSilk);
+  const onMarble = !active && marbleEdge.isPointInFill(point);
+  heroScene.classList.toggle('marble-lit', onMarble);
+  if (onMarble) {
+    marbleGlint.setAttribute('cx', x.toFixed(1));
+    marbleGlint.setAttribute('cy', y.toFixed(1));
+    marbleGlint.setAttribute('gradientTransform', 'matrix(1 0 0 .4 0 ' + (y * .6).toFixed(1) + ')');
+  }
+  const onBouquet = !active && x > 1875 && x < 2172 && y > 155 && y < 452;
+  if (onBouquet && !bouquetActive && performance.now() - bouquetDropAt > 1050) {
+    bouquetDropAt = performance.now();
+    dropPetals(y);
+  }
+  bouquetActive = onBouquet;
+}
+
+silk.forEach((ribbon, index) => drawSilk(ribbon, 0, index === 1));
+loadDesktopArt();
 const limitedUnit = value => Math.min(1, Math.max(0, value));
 let pointerSection;
 let pointerSurface;
@@ -668,9 +803,11 @@ function paintPointer() {
   section.style.setProperty('--drift-y', ((v - .5) * 24).toFixed(2) + 'px');
   section.classList.add('pointer-in');
   if (surface) {
-    const card = surface.getBoundingClientRect();
-    surface.style.setProperty('--surface-x', (x - card.left) + 'px');
-    surface.style.setProperty('--surface-y', (y - card.top) + 'px');
+    if (!desktopLayout.matches) {
+      const card = surface.getBoundingClientRect();
+      surface.style.setProperty('--surface-x', (x - card.left) + 'px');
+      surface.style.setProperty('--surface-y', (y - card.top) + 'px');
+    }
     surface.classList.add('pointer-lit');
   }
   if (section.classList.contains('hero')) {
@@ -679,8 +816,13 @@ function paintPointer() {
     const artY = (y - art.top) / art.height;
     heroLight.setAttribute('cx', (artX * 2172).toFixed(1));
     heroLight.setAttribute('cy', (artY * 724).toFixed(1));
-    heroWarp.setAttribute('scale', (6 + 10 * u + 7 * v).toFixed(1));
-    heroFlow.setAttribute('baseFrequency', (.004 + u * .005).toFixed(4) + ' ' + (.012 + v * .005).toFixed(4));
+    if (desktopLayout.matches) {
+      if (heroScene.classList.contains('layers-ready')) moveHeroLayers(artX * 2172, artY * 724);
+    }
+    else {
+      heroWarp.setAttribute('scale', (6 + 10 * u + 7 * v).toFixed(1));
+      heroFlow.setAttribute('baseFrequency', (.004 + u * .005).toFixed(4) + ' ' + (.012 + v * .005).toFixed(4));
+    }
   }
 }
 
@@ -691,6 +833,9 @@ function clearPointer() {
   pointerSurface?.classList.remove('pointer-lit');
   pointerSection = undefined;
   pointerSurface = undefined;
+  silk.forEach(ribbon => { ribbon.target = 0; });
+  heroScene.classList.remove('marble-lit');
+  bouquetActive = false;
 }
 
 document.querySelectorAll('main > section').forEach(section => {
@@ -709,3 +854,5 @@ document.querySelectorAll('main > section').forEach(section => {
 });
 pointerInput.addEventListener('change', clearPointer);
 reduceMotion.addEventListener('change', clearPointer);
+desktopLayout.addEventListener('change', clearPointer);
+desktopLayout.addEventListener('change', loadDesktopArt);

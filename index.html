@@ -9,8 +9,8 @@
   <link rel="icon" href="assets/logo.png">
   <link rel="stylesheet" href="styles.css?v=booking-reference-layout">
   <link rel="stylesheet" href="studio-design.css?v=rose-gold">
-  <link rel="stylesheet" href="studio-interactions.css?v=certificates">
-  <script src="site.js?v=interactions" defer></script>
+  <link rel="stylesheet" href="studio-interactions.css?v=desktop-motion">
+  <script src="site.js?v=desktop-motion" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">К содержанию</a>
@@ -50,9 +50,26 @@
                 <path d="M1440 636C1558 596 1654 498 1781 480C1916 449 2054 486 2117 545C2042 611 1942 553 1852 567C1653 602 1576 653 1440 636Z"/>
               </clipPath>
               <clipPath id="hero-metal-cut">
-                <path d="M1273 184L1379 178L1383 193L1346 204L1345 343L1482 337L1483 199L1440 194L1438 178L1552 169L1555 183L1525 194L1524 535L1551 547L1548 556L1438 553L1437 542L1468 530L1478 371L1340 375L1340 532L1381 538L1376 550L1275 552L1271 540L1296 533L1298 207L1272 196Z"/>
-                <path d="M1778 163L1780 254L1768 258C1727 166 1659 174 1624 195C1568 225 1563 272 1608 291C1661 319 1747 325 1787 378C1825 440 1793 515 1751 541C1682 581 1596 555 1560 523L1546 548L1536 548L1534 442L1548 440C1577 536 1668 563 1727 520C1774 488 1781 434 1748 405C1711 371 1653 366 1593 340C1523 310 1516 256 1545 212C1576 162 1639 147 1694 165C1728 175 1743 191 1758 160Z"/>
+                <path id="hero-metal-h" d="M1273 184L1379 178L1383 193L1346 204L1345 343L1482 337L1483 199L1440 194L1438 178L1552 169L1555 183L1525 194L1524 535L1551 547L1548 556L1438 553L1437 542L1468 530L1478 371L1340 375L1340 532L1381 538L1376 550L1275 552L1271 540L1296 533L1298 207L1272 196Z"/>
+                <path id="hero-metal-s" d="M1778 163L1780 254L1768 258C1727 166 1659 174 1624 195C1568 225 1563 272 1608 291C1661 319 1747 325 1787 378C1825 440 1793 515 1751 541C1682 581 1596 555 1560 523L1546 548L1536 548L1534 442L1548 440C1577 536 1668 563 1727 520C1774 488 1781 434 1748 405C1711 371 1653 366 1593 340C1523 310 1516 256 1545 212C1576 162 1639 147 1694 165C1728 175 1743 191 1758 160Z"/>
               </clipPath>
+              <mask id="hero-satin-depth" maskUnits="userSpaceOnUse" x="0" y="0" width="2172" height="724">
+                <rect width="2172" height="724" fill="white"/>
+                <use href="#hero-metal-h" fill="black" stroke="black" stroke-width="7" stroke-linejoin="round"/>
+                <use href="#hero-metal-s" fill="black" stroke="black" stroke-width="15" stroke-linejoin="round"/>
+              </mask>
+              <clipPath id="hero-marble-cut"><path d="M1095 569C1095 539 1315 514 1625 515C1935 515 2172 532 2172 567V724H1095Z"/></clipPath>
+              <clipPath id="hero-bouquet-cut"><path d="M1855 129H2172V560C2100 527 2035 523 1965 519L1855 495Z"/></clipPath>
+              <linearGradient id="hero-satin-back" gradientUnits="userSpaceOnUse" x1="974" x2="1642" y1="509" y2="323">
+                <stop stop-color="#9b414d"/><stop offset=".19" stop-color="#db898d"/><stop offset=".37" stop-color="#ffe2dd"/><stop offset=".57" stop-color="#db9195"/><stop offset=".77" stop-color="#b9606a"/><stop offset=".9" stop-color="#f8b9b6"/><stop offset="1" stop-color="#c2767a"/>
+              </linearGradient>
+              <linearGradient id="hero-satin-front" gradientUnits="userSpaceOnUse" x1="1410" x2="2110" y1="655" y2="515">
+                <stop stop-color="#efb6b3"/><stop offset=".21" stop-color="#fce0d8"/><stop offset=".39" stop-color="#d98b90"/><stop offset=".56" stop-color="#b75e67"/><stop offset=".74" stop-color="#fce0db"/><stop offset=".88" stop-color="#e7a1a4"/><stop offset="1" stop-color="#bf7280"/>
+              </linearGradient>
+              <pattern id="hero-satin-weave" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(33)"><path d="M0 0V4M2.5 0V4" stroke="#fff1e4" stroke-opacity=".24" stroke-width=".48"/></pattern>
+              <radialGradient id="hero-marble-glint" gradientUnits="userSpaceOnUse" cx="1740" cy="605" r="140" gradientTransform="matrix(1 0 0 .4 0 363)">
+                <stop stop-color="#fff0db" stop-opacity=".63"/><stop offset="1" stop-color="#ffebd5" stop-opacity="0"/>
+              </radialGradient>
               <filter id="hero-ribbon-warp" x="-5%" y="-12%" width="110%" height="124%">
                 <feTurbulence type="fractalNoise" baseFrequency=".006 .014" numOctaves="1" seed="8" result="flow"/>
                 <feDisplacementMap in="SourceGraphic" in2="flow" scale="0" xChannelSelector="R" yChannelSelector="G"/>
@@ -63,6 +80,24 @@
                 <stop offset="1" stop-color="#ffd2ac" stop-opacity="0"/>
               </radialGradient>
             </defs>
+            <g class="hero-layered-scene">
+              <image data-desktop-art="assets/hero-clean-plate.jpg" width="2172" height="724"/>
+              <image class="hero-marble" data-desktop-art="assets/hero-clean-plate.jpg" width="2172" height="724" clip-path="url(#hero-marble-cut)"/>
+              <image class="hero-bouquet" data-desktop-art="assets/hero-clean-plate.jpg" width="2172" height="724" clip-path="url(#hero-bouquet-cut)"/>
+              <rect class="hero-marble-light" width="2172" height="724" fill="url(#hero-marble-glint)" clip-path="url(#hero-marble-cut)"/>
+              <g class="hero-satin hero-satin-back" mask="url(#hero-satin-depth)">
+                <path id="hero-satin-back-surface" fill="url(#hero-satin-back)"/>
+                <path class="hero-satin-weave" fill="url(#hero-satin-weave)"/>
+                <path class="hero-satin-fold"/><path class="hero-satin-edges"/>
+              </g>
+              <g class="hero-satin hero-satin-front" mask="url(#hero-satin-depth)">
+                <path id="hero-satin-front-surface" fill="url(#hero-satin-front)"/>
+                <path class="hero-satin-weave" fill="url(#hero-satin-weave)"/>
+                <path class="hero-satin-fold"/><path class="hero-satin-edges"/>
+              </g>
+              <image class="hero-metal-art" href="assets/rose-gold-hero.jpg" width="2172" height="724" clip-path="url(#hero-metal-cut)"/>
+              <g class="hero-petals"></g>
+            </g>
             <g class="hero-ribbon-response" clip-path="url(#hero-ribbon-cut)"><image href="assets/rose-gold-hero.jpg" width="2172" height="724" filter="url(#hero-ribbon-warp)"/></g>
             <rect class="hero-metal-light" width="2172" height="724" fill="url(#hero-pointer-light)" clip-path="url(#hero-metal-cut)"/>
           </svg>
