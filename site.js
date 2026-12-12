@@ -1,5 +1,6 @@
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const phoneLayout = matchMedia('(max-width: 690px)');
 if ('IntersectionObserver' in window && !reduceMotion.matches) {
   const observer = new IntersectionObserver(entries => {
     entries.forEach(({ isIntersecting, target }) => {
@@ -272,8 +273,15 @@ priceMore.addEventListener('click', () => {
     firstAdded.focus({ preventScroll: true });
     firstAdded.scrollIntoView({ behavior: reveal ? 'smooth' : 'instant', block: 'nearest' });
   } else {
-    priceQuery.focus({ preventScroll: true });
-    document.querySelector('#choose').scrollIntoView({ behavior: 'instant' });
+    const priceSection = document.querySelector('#choose');
+    if (phoneLayout.matches) {
+      priceSection.tabIndex = -1;
+      priceSection.focus({ preventScroll: true });
+      priceSection.scrollIntoView({ behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+    } else {
+      priceQuery.focus({ preventScroll: true });
+      priceSection.scrollIntoView({ behavior: 'instant' });
+    }
   }
 });
 document.querySelectorAll('[data-price-link]').forEach(link => {
@@ -296,7 +304,7 @@ function selectServiceTab(selected) {
 serviceTabs.forEach((tab, index) => {
   tab.addEventListener('click', event => {
     selectServiceTab(tab);
-    if (event.detail && matchMedia('(max-width: 690px)').matches) {
+    if (event.detail && phoneLayout.matches) {
       const panel = document.getElementById(tab.getAttribute('aria-controls'));
       panel.scrollIntoView({ behavior: reduceMotion.matches ? 'instant' : 'smooth', block: 'start' });
     }
@@ -516,7 +524,14 @@ function closeTeamViewer(restoreFocus) {
   teamViewer.inert = true;
   trigger.setAttribute('aria-expanded', 'false');
   activeTeamGallery = undefined;
-  if (restoreFocus) trigger.focus();
+  if (restoreFocus) {
+    if (phoneLayout.matches) {
+      trigger.focus({ preventScroll: true });
+      trigger.scrollIntoView({ behavior: reduceMotion.matches ? 'instant' : 'smooth', block: 'nearest' });
+    } else {
+      trigger.focus();
+    }
+  }
 }
 
 teamTrack.querySelectorAll('[data-team-gallery]').forEach(trigger => {

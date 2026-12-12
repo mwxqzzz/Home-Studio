@@ -1,5 +1,9 @@
 @media (max-width: 690px) {
-  html { scroll-padding-top: 8px; }
+  html { scroll-padding-top: 22px; }
+
+  /* Reserve the label's height even while its text changes. */
+  .header .mobile-section { min-height: 20px; }
+  .header .mobile-section[hidden] { display: block !important; visibility: hidden; }
 
   main > section:not(.hero), main > section#certificate {
     min-height: 0;
@@ -16,8 +20,42 @@
   .service-actions { margin-top: 10px; gap: 8px; }
 
   html.mobile-price-updating { overflow-anchor: none; }
-  @media (pointer: coarse) {
-    .motion main .reveal { opacity: 1; translate: none; transition: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .motion main .reveal {
+      opacity: .78;
+      translate: 0 5px;
+      transition: opacity .32s var(--ease), translate .32s var(--ease);
+    }
+    .motion main .reveal:is(.is-visible, :focus-within) { opacity: 1; translate: none; }
+    .motion main .stagger > .reveal { transition-delay: 0s; }
+
+    :is(main, .header, dialog, .footer) :is(.button, .icon-button, .service-tab, .price-filter, .studio-thumb, .faq-card button, .menu-open, .hero-scroll, .review-card) {
+      transition: scale .18s var(--ease), transform .22s var(--ease), background-color .22s ease,
+        border-color .22s ease, color .22s ease, box-shadow .22s ease;
+    }
+    :is(main, .header, dialog, .footer) :is(.button, .icon-button, .service-tab, .price-filter, .studio-thumb, .faq-card button, .menu-open, .hero-scroll, .review-card):active {
+      scale: .98;
+    }
+    #services .service-panel:not([hidden]) { animation: mobile-panel-in .28s var(--ease); }
+    @keyframes mobile-panel-in { from { opacity: .72; } }
+
+    @supports (transition-behavior: allow-discrete) {
+      .review-dialog, .review-dialog::backdrop {
+        opacity: 0;
+        transition: opacity .24s var(--ease), display .24s allow-discrete, overlay .24s allow-discrete;
+      }
+      .review-dialog {
+        translate: 0 6px;
+        transition: opacity .24s var(--ease), translate .24s var(--ease),
+          display .24s allow-discrete, overlay .24s allow-discrete;
+      }
+      .review-dialog[open], .review-dialog[open]::backdrop { opacity: 1; }
+      .review-dialog[open] { translate: none; }
+      @starting-style {
+        .review-dialog[open], .review-dialog[open]::backdrop { opacity: 0; }
+        .review-dialog[open] { translate: 0 6px; }
+      }
+    }
   }
   .mobile-offscreen :is(.hero-sunlight-beam, .hero-scroll path) {
     animation-play-state: paused;

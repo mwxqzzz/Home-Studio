@@ -12,6 +12,8 @@
   let reviewToggle;
   let reviewCards;
   let priceFrame;
+  let priceFade;
+  const priceResults = document.querySelector('#price-results');
 
   document.querySelector('.price-categories').addEventListener('click', event => {
     if (!mobile.matches || !event.target.closest('[data-price-filter]')) return;
@@ -20,6 +22,13 @@
     root.classList.add('mobile-price-updating');
     cancelAnimationFrame(priceFrame);
     priceFrame = requestAnimationFrame(() => {
+      priceFade?.cancel();
+      if (mobile.matches && !reduceMotion.matches) {
+        priceFade = priceResults.animate([{ opacity: .76 }, { opacity: 1 }], {
+          duration: 260,
+          easing: 'ease-out'
+        });
+      }
       priceFrame = requestAnimationFrame(() => root.classList.remove('mobile-price-updating'));
     });
   }, { capture: true });
@@ -56,6 +65,7 @@
 
   function syncMobileLayout() {
     if (!mobile.matches) {
+      priceFade?.cancel();
       visibility.disconnect();
       animatedSections.forEach(section => section.classList.remove('mobile-offscreen'));
       reviewCards?.forEach(({ card, originalGroup }) => originalGroup.append(card));
