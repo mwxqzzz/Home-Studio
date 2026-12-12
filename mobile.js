@@ -1,10 +1,28 @@
 (() => {
   const mobile = matchMedia('(max-width: 690px)');
   const reviewRows = document.querySelector('.review-rows');
+  const animatedSections = [document.querySelector('.hero'), reviewRows];
+  const visibility = new IntersectionObserver(entries => {
+    entries.forEach(({ target, isIntersecting }) => {
+      target.classList.toggle('mobile-offscreen', mobile.matches && !isIntersecting);
+    });
+  });
   let scrollLink;
   let reviewLane;
   let reviewToggle;
   let reviewCards;
+  let priceFrame;
+
+  document.querySelector('.price-categories').addEventListener('click', event => {
+    if (!mobile.matches || !event.target.closest('[data-price-filter]')) return;
+    const root = document.documentElement;
+    // Keep the browser from anchoring to content below the results while their height changes.
+    root.classList.add('mobile-price-updating');
+    cancelAnimationFrame(priceFrame);
+    priceFrame = requestAnimationFrame(() => {
+      priceFrame = requestAnimationFrame(() => root.classList.remove('mobile-price-updating'));
+    });
+  }, { capture: true });
 
   function createReviewLane() {
     reviewLane = document.createElement('div');
@@ -38,6 +56,8 @@
 
   function syncMobileLayout() {
     if (!mobile.matches) {
+      visibility.disconnect();
+      animatedSections.forEach(section => section.classList.remove('mobile-offscreen'));
       reviewCards?.forEach(({ card, originalGroup }) => originalGroup.append(card));
       scrollLink?.remove();
       reviewLane?.remove();
@@ -67,6 +87,7 @@
     document.querySelector('.hero-layout').append(scrollLink);
     reviewRows.append(reviewLane, reviewToggle);
     reviewRows.classList.add('mobile-reviews-ready');
+    animatedSections.forEach(section => visibility.observe(section));
   }
 
   const studioView = document.querySelector('#studio-view');
