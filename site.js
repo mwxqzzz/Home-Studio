@@ -960,3 +960,106 @@ reduceMotion.addEventListener('change', clearPointer);
 desktopLayout.addEventListener('change', clearPointer);
 desktopLayout.addEventListener('change', loadDesktopArt);
 window.addEventListener('scroll', updateSilkTargets, { passive: true });
+
+function setupGiftCarousel() {
+  const slider = document.querySelector('.gift-slider');
+  if (!slider) return;
+
+  const track = slider.querySelector('.gift-track');
+  const slides = [...track.children];
+  const previous = slider.querySelector('.gift-arrow-prev');
+  const next = slider.querySelector('.gift-arrow-next');
+  const pagination = document.querySelector('.gift-dots');
+  let visible = 0;
+  let active = 0;
+  let pending;
+  let stops = [];
+
+  function selectStop(index) {
+    active = index;
+    [...pagination.children].forEach((dot, dotIndex) => {
+      if (dotIndex === active) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+    });
+    previous.setAttribute('aria-disabled', String(active === 0));
+    next.setAttribute('aria-disabled', String(active === stops.length - 1));
+  }
+
+  function goTo(index) {
+    const target = Math.max(0, Math.min(index, stops.length - 1));
+    const left = stops[target];
+    if (target === pending) return;
+    if (reduceMotion.matches || Math.abs(track.scrollLeft - left) < 1) {
+      track.scrollTo({ left, behavior: 'instant' });
+      pending = undefined;
+      selectStop(target);
+      return;
+    }
+    pending = target;
+    track.scrollTo({ left, behavior: 'smooth' });
+  }
+
+  function updateLayout() {
+    const count = Number(getComputedStyle(track).getPropertyValue('--gift-visible'));
+    const start = visible === 0 && count === 1 ? 1 : pending ?? active;
+    pending = undefined;
+    const limit = track.scrollWidth - track.clientWidth;
+    const origin = slides[0].offsetLeft;
+    stops = slides.slice(0, slides.length - count + 1)
+      .map(slide => Math.min(limit, slide.offsetLeft - origin));
+
+    if (count !== visible) {
+      visible = count;
+      const focusedStop = [...pagination.children].indexOf(document.activeElement);
+      pagination.replaceChildren(...stops.map((_, index) => {
+        const dot = document.createElement('button');
+        const first = slides[index].querySelector('.gift-value').firstChild.textContent.trim();
+        const last = slides[index + visible - 1].querySelector('.gift-value').firstChild.textContent.trim();
+        dot.type = 'button';
+        dot.className = 'gift-dot';
+        dot.setAttribute('aria-label', visible === 1 ? `Сертификат ${first} BYN` : `Сертификаты от ${first} до ${last} BYN`);
+        dot.setAttribute('aria-controls', track.id);
+        dot.addEventListener('click', () => goTo(index));
+        return dot;
+      }));
+      if (focusedStop >= 0) pagination.children[Math.min(focusedStop, stops.length - 1)].focus({ preventScroll: true });
+    }
+
+    selectStop(Math.min(start, stops.length - 1));
+    track.scrollTo({ left: stops[active], behavior: 'instant' });
+  }
+
+  previous.addEventListener('click', () => goTo((pending ?? active) - 1));
+  next.addEventListener('click', () => goTo((pending ?? active) + 1));
+
+  function clearPending() {
+    pending = undefined;
+  }
+
+  track.addEventListener('pointerdown', clearPending, { passive: true });
+  track.addEventListener('wheel', clearPending, { passive: true });
+  track.addEventListener('scrollend', clearPending);
+  track.addEventListener('scroll', () => {
+    const left = track.scrollLeft;
+    const index = stops.reduce((closest, stop, candidate) =>
+      Math.abs(left - stop) < Math.abs(left - stops[closest]) ? candidate : closest, 0);
+    if (index !== active) selectStop(index);
+    if (pending !== undefined && Math.abs(left - stops[pending]) < 1) clearPending();
+  }, { passive: true });
+  track.addEventListener('keydown', event => {
+    const current = pending ?? active;
+    const destinations = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: stops.length - 1 };
+    if (!Object.hasOwn(destinations, event.key)) return;
+    event.preventDefault();
+    goTo(destinations[event.key]);
+  });
+
+  slider.classList.add('is-ready');
+  previous.hidden = false;
+  next.hidden = false;
+  pagination.hidden = false;
+  updateLayout();
+  new ResizeObserver(updateLayout).observe(track);
+}
+
+setupGiftCarousel();

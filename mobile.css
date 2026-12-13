@@ -5,7 +5,7 @@
   .header .mobile-section { min-height: 20px; }
   .header .mobile-section[hidden] { display: block !important; visibility: hidden; }
 
-  main > section:not(.hero), main > section#certificate {
+  main > section:not(.hero) {
     min-height: 0;
     padding-block: clamp(25px, 6.5vw, 42px);
     scroll-margin-top: 62px;
@@ -142,18 +142,6 @@
   .team-arrows .icon-button { border-radius: 50%; color: var(--accent); }
   .team-arrows button:disabled { opacity: .42; }
   .team-viewer-card { padding: 12px; }
-
-  #certificate .gift-heading {
-    margin-inline: 0;
-    padding: 12px 6px;
-    border-radius: 14px;
-    background: #fff4eea8;
-    text-align: center;
-  }
-  #certificate .gift-heading .design-eyebrow { justify-content: center; }
-  #certificate .gift-heading .design-eyebrow::after { content: none; }
-  #certificate .gift-heading h2 { font-size: clamp(1.85rem, 7.6vw, 3rem); }
-  #certificate .gift-status { justify-content: center; }
 
   main > #reviews { padding-block: clamp(33px, 8vw, 48px); }
   main .review-carousel.wrap { width: 100%; }
