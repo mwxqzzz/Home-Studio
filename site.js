@@ -332,8 +332,8 @@ const galleries = {
   pedicure: [4, 6, 7, 8].map(index => 'natalia-' + index),
   brows: ['olga-1'],
   elena: series('elena', 5),
-  natalia: series('natalia', 10),
-  olga: series('olga', 5),
+  natalia: series('natalia', 22),
+  olga: series('olga', 22),
   tomasheva: series('tomasheva', 7)
 };
 
