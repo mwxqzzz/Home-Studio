@@ -19,7 +19,7 @@ function loadDependencies() {
   return dependencies;
 }
 
-export async function downloadPricePdf() {
+export async function createPricePdf() {
   const [PDF, font] = await loadDependencies();
   const pdf = new PDF({ unit: 'mm', format: 'a4', compress: true, putOnlyUsedFonts: true });
   pdf.addFileToVFS('NotoSans-Regular.ttf', font);
@@ -103,5 +103,5 @@ export async function downloadPricePdf() {
     pdf.setTextColor(93, 70, 64);
     pdf.text(index + ' / ' + pages, right, 287, { align: 'right' });
   }
-  pdf.save('Home-Studio-price-list.pdf');
+  return pdf;
 }

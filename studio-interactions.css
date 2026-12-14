@@ -472,6 +472,7 @@ main #certificate::before, #certificate .section-filament { display: none; }
 .team-viewer-neighbor .team-photo-frame:has(span) { background: #ead5cc; color: var(--brown); filter: none; }
 .person-phone { display: inline-block; margin-top: 4px; color: var(--brown); }
 button.price-pdf { background: none; border: 0; padding: 0; font-family: inherit; cursor: pointer; }
+.price-actions:has([data-preview-price]) { flex-wrap: wrap; }
 #price-pdf-status:empty { display: none; }
 #price-pdf-status { margin-top: 8px; font-size: .85rem; }
 .team-viewer-neighbor { position: relative; width: 100%; height: 77%; max-height: 270px; min-height: 0; overflow: hidden; border-radius: 23px; }

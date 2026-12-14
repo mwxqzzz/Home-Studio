@@ -2,23 +2,35 @@ import { isVideo, loadCmsContent } from './cms-content.js';
 import { setupMobile } from './mobile.js?v=cms-1';
 
 const { works: cmsWorks, priceReady } = await loadCmsContent();
-const pricePdf = document.querySelector('[data-download-price]');
+const pricePdfButtons = document.querySelectorAll('[data-preview-price], [data-download-price]');
 const pricePdfStatus = document.querySelector('#price-pdf-status');
-pricePdf.disabled = !priceReady;
 if (!priceReady) pricePdfStatus.textContent = 'Прайс в PDF временно недоступен. Обновите страницу.';
-pricePdf.addEventListener('click', async () => {
-  pricePdf.disabled = true;
-  pricePdfStatus.textContent = 'Готовим PDF…';
-  try {
-    const { downloadPricePdf } = await import('./price-pdf.js');
-    await downloadPricePdf();
-    pricePdfStatus.textContent = '';
-  } catch (error) {
-    console.error(error);
-    pricePdfStatus.textContent = 'Не удалось скачать PDF. Попробуйте ещё раз.';
-  } finally {
-    pricePdf.disabled = false;
-  }
+pricePdfButtons.forEach(button => {
+  button.disabled = !priceReady;
+  button.addEventListener('click', async () => {
+    const preview = button.hasAttribute('data-preview-price');
+    const tab = preview ? window.open('about:blank', '_blank') : null;
+    if (preview && !tab) {
+      pricePdfStatus.textContent = 'Разрешите открытие новой вкладки или скачайте PDF.';
+      return;
+    }
+    if (tab) tab.opener = null;
+    pricePdfButtons.forEach(control => { control.disabled = true; });
+    pricePdfStatus.textContent = 'Готовим PDF…';
+    try {
+      const { createPricePdf } = await import('./price-pdf.js?v=2');
+      const pdf = await createPricePdf();
+      if (tab && !tab.closed) tab.location.replace(pdf.output('bloburl'));
+      if (!preview) pdf.save('Home-Studio-price-list.pdf');
+      pricePdfStatus.textContent = '';
+    } catch (error) {
+      tab?.close();
+      console.error(error);
+      pricePdfStatus.textContent = 'Не удалось подготовить PDF. Попробуйте ещё раз.';
+    } finally {
+      pricePdfButtons.forEach(control => { control.disabled = false; });
+    }
+  });
 });
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
