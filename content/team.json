@@ -151,6 +151,9 @@
       "specialty": "Парикмахер",
       "works": [
         {
+          "file": "/Home-Studio/assets/gallery/tomasheva-17.jpg"
+        },
+        {
           "file": "/Home-Studio/assets/gallery/tomasheva-3.jpg"
         },
         {
@@ -190,16 +193,10 @@
           "file": "/Home-Studio/assets/gallery/tomasheva-13.jpg"
         },
         {
-          "file": "/Home-Studio/assets/gallery/tomasheva-14.jpg"
-        },
-        {
           "file": "/Home-Studio/assets/gallery/tomasheva-15.jpg"
         },
         {
           "file": "/Home-Studio/assets/gallery/tomasheva-16.jpg"
-        },
-        {
-          "file": "/Home-Studio/assets/gallery/tomasheva-17.jpg"
         },
         {
           "file": "/Home-Studio/assets/gallery/tomasheva-18.jpg"
