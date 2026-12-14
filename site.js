@@ -334,7 +334,7 @@ const galleries = {
   elena: series('elena', 5),
   natalia: series('natalia', 22),
   olga: series('olga', 22),
-  tomasheva: series('tomasheva', 7)
+  tomasheva: series('tomasheva', 23)
 };
 
 document.querySelectorAll('.inline-gallery').forEach(root => {
