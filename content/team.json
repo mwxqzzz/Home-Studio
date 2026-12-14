@@ -2,10 +2,8 @@
   "staff": [
     {
       "firstName": "Наталия",
-      "lastName": "",
-      "specialty": "Маникюр и педикюр",
       "photo": "/Home-Studio/assets/avatar-natalia.jpg",
-      "phone": "",
+      "specialty": "Маникюр и педикюр",
       "works": [
         {
           "file": "/Home-Studio/assets/gallery/natalia-10.jpg"
@@ -78,9 +76,8 @@
     {
       "firstName": "Ольга",
       "lastName": "Качуро",
-      "specialty": "Парикмахер и бровист",
       "photo": "/Home-Studio/assets/avatar-olga.jpg",
-      "phone": "",
+      "specialty": "Парикмахер и бровист",
       "works": [
         {
           "file": "/Home-Studio/assets/gallery/olga-1.jpg"
@@ -153,9 +150,8 @@
     {
       "firstName": "Ольга",
       "lastName": "Томашева",
-      "specialty": "Парикмахер",
       "photo": "/Home-Studio/assets/avatar-tomasheva.jpg",
-      "phone": "",
+      "specialty": "Парикмахер",
       "works": [
         {
           "file": "/Home-Studio/assets/gallery/tomasheva-3.jpg"
@@ -225,6 +221,18 @@
         },
         {
           "file": "/Home-Studio/assets/gallery/tomasheva-23.jpg"
+        }
+      ]
+    },
+    {
+      "firstName": "тест",
+      "lastName": "тестов",
+      "photo": "/Home-Studio/assets/file.png",
+      "specialty": "описание тест",
+      "phone": "375 39 777 77 77 ",
+      "works": [
+        {
+          "file": "/Home-Studio/assets/gallery/file.png"
         }
       ]
     }
