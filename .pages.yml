@@ -1,0 +1,334 @@
+media:
+  - name: photos
+    label: Фотографии
+    input: assets
+    output: /Home-Studio/assets
+    extensions:
+      - jpg
+      - jpeg
+      - png
+      - webp
+      - avif
+      - gif
+    rename: safe
+    maxsize: 8MB
+  - name: works
+    label: Фото и видео работ
+    input: assets/gallery
+    output: /Home-Studio/assets/gallery
+    extensions:
+      - jpg
+      - jpeg
+      - png
+      - webp
+      - avif
+      - gif
+      - mp4
+      - webm
+    rename: safe
+    maxsize: 20MB
+components:
+  service:
+    label: Услуга
+    type: object
+    fields:
+      - name: name
+        label: Название
+        type: string
+        required: true
+      - name: description
+        label: Описание
+        type: text
+        description: Оставьте пустым, если описание не нужно.
+      - name: price
+        label: Цена
+        type: string
+        description: Укажите цену с валютой, например «от 35 BYN», или оставьте поле пустым.
+content:
+  - name: team
+    label: Специалисты
+    type: file
+    path: content/team.json
+    fields:
+      - name: staff
+        label: Карточки мастеров
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{firstName} {lastName}"
+        description: Порядок карточек здесь совпадает с порядком на сайте.
+        fields:
+          - name: firstName
+            label: Имя
+            type: string
+            required: true
+          - name: lastName
+            label: Фамилия
+            type: string
+          - name: photo
+            label: Фотография мастера
+            type: image
+            required: true
+            options:
+              media: photos
+          - name: specialty
+            label: Специализация
+            type: string
+            required: true
+          - name: phone
+            label: Телефон мастера
+            type: string
+            pattern:
+              regex: ^\+?[0-9 ()-]{5,25}$
+              message: Укажите номер телефона, например +375 29 123 45 67
+          - name: works
+            label: Примеры работ
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{index}. {file}"
+            description: Добавляйте фото и видео в том порядке, в котором они должны показываться. Для видео используйте MP4 или WebM.
+            fields:
+              - name: file
+                label: Фото или видео
+                type: file
+                required: true
+                options:
+                  media: works
+              - name: caption
+                label: Подпись для доступности
+                type: string
+  - name: prices
+    label: Услуги и прайс-лист
+    type: group
+    items:
+      - name: price-men
+        label: Мужские стрижки
+        type: file
+        path: content/price-men.json
+        fields:
+          - name: groups
+            label: Подразделы и услуги
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                label: Название подраздела
+                type: string
+                required: true
+              - name: services
+                label: Услуги
+                component: service
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{name}"
+      - name: price-women
+        label: Женские стрижки
+        type: file
+        path: content/price-women.json
+        fields:
+          - name: groups
+            label: Подразделы и услуги
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                label: Название подраздела
+                type: string
+                required: true
+              - name: services
+                label: Услуги
+                component: service
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{name}"
+      - name: price-color
+        label: Окрашивание
+        type: file
+        path: content/price-color.json
+        fields:
+          - name: groups
+            label: Подразделы и услуги
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                label: Название подраздела
+                type: string
+                required: true
+              - name: services
+                label: Услуги
+                component: service
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{name}"
+      - name: price-manicure
+        label: Маникюр
+        type: file
+        path: content/price-manicure.json
+        fields:
+          - name: groups
+            label: Подразделы и услуги
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                label: Название подраздела
+                type: string
+                required: true
+              - name: services
+                label: Услуги
+                component: service
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{name}"
+      - name: price-pedicure
+        label: Педикюр
+        type: file
+        path: content/price-pedicure.json
+        fields:
+          - name: groups
+            label: Подразделы и услуги
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                label: Название подраздела
+                type: string
+                required: true
+              - name: services
+                label: Услуги
+                component: service
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{name}"
+      - name: price-brows
+        label: Брови и ресницы
+        type: file
+        path: content/price-brows.json
+        fields:
+          - name: groups
+            label: Подразделы и услуги
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                label: Название подраздела
+                type: string
+                required: true
+              - name: services
+                label: Услуги
+                component: service
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{name}"
+  - name: interior
+    label: Интерьер
+    type: file
+    path: content/interior.json
+    fields:
+      - name: photos
+        label: Фотографии салона
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{caption}"
+        fields:
+          - name: photo
+            label: Фотография
+            type: image
+            required: true
+            options:
+              media: photos
+          - name: caption
+            label: Подпись
+            type: string
+            required: true
+  - name: contacts
+    label: Контакты
+    type: file
+    path: content/contacts.json
+    fields:
+      - name: phones
+        label: Телефоны студии
+        type: string
+        pattern:
+          regex: ^\+?[0-9 ()-]{5,25}$
+          message: Укажите номер телефона, например +375 29 123 45 67
+        list:
+          min: 1
+        description: Первый номер используется в кнопках звонка.
+      - name: address
+        label: Адрес
+        type: string
+        required: true
+      - name: hours
+        label: График работы
+        type: string
+        required: true
+      - name: note
+        label: Как найти вход
+        type: text
+      - name: email
+        label: Электронная почта
+        type: string
+        pattern:
+          regex: ^[^\s@]+@[^\s@]+\.[^\s@]+$
+          message: Введите адрес электронной почты
+      - name: map
+        label: Ссылка на карту
+        type: string
+        pattern:
+          regex: ^https://\S+$
+          message: Вставьте полную ссылку, начиная с https://
+      - name: directions
+        label: Ссылка на маршрут
+        type: string
+        pattern:
+          regex: ^https://\S+$
+          message: Вставьте полную ссылку, начиная с https://
+      - name: instagram
+        label: Instagram
+        type: string
+        pattern:
+          regex: ^https://\S+$
+          message: Вставьте полную ссылку, начиная с https://
+      - name: telegram
+        label: Telegram
+        type: string
+        pattern:
+          regex: ^https://\S+$
+          message: Вставьте полную ссылку, начиная с https://
+      - name: viber
+        label: Viber
+        type: string
+        pattern:
+          regex: ^https://\S+$
+          message: Вставьте полную ссылку, начиная с https://

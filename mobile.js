@@ -1,4 +1,4 @@
-(() => {
+export function setupMobile(reduceMotion, stepStudioPhoto) {
   const mobile = matchMedia('(max-width: 690px)');
   const reviewRows = document.querySelector('.review-rows');
   const animatedSections = [document.querySelector('.hero'), reviewRows];
@@ -124,4 +124,4 @@
 
   mobile.addEventListener('change', syncMobileLayout);
   syncMobileLayout();
-})();
+}

@@ -1,0 +1,232 @@
+{
+  "staff": [
+    {
+      "firstName": "Наталия",
+      "lastName": "",
+      "specialty": "Маникюр и педикюр",
+      "photo": "/Home-Studio/assets/avatar-natalia.jpg",
+      "phone": "",
+      "works": [
+        {
+          "file": "/Home-Studio/assets/gallery/natalia-10.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/natalia-8.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/natalia-1.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/natalia-2.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/natalia-3.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/natalia-4.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/natalia-5.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/natalia-6.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/natalia-7.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/natalia-9.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/natalia-11.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/natalia-12.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/natalia-13.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/natalia-14.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/natalia-15.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/natalia-16.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/natalia-17.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/natalia-18.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/natalia-19.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/natalia-20.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/natalia-21.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/natalia-22.jpg"
+        }
+      ]
+    },
+    {
+      "firstName": "Ольга",
+      "lastName": "Качуро",
+      "specialty": "Парикмахер и бровист",
+      "photo": "/Home-Studio/assets/avatar-olga.jpg",
+      "phone": "",
+      "works": [
+        {
+          "file": "/Home-Studio/assets/gallery/olga-1.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/olga-2.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/olga-3.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/olga-4.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/olga-5.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/olga-6.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/olga-7.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/olga-8.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/olga-9.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/olga-10.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/olga-11.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/olga-12.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/olga-13.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/olga-14.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/olga-15.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/olga-16.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/olga-17.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/olga-18.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/olga-19.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/olga-20.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/olga-21.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/olga-22.jpg"
+        }
+      ]
+    },
+    {
+      "firstName": "Ольга",
+      "lastName": "Томашева",
+      "specialty": "Парикмахер",
+      "photo": "/Home-Studio/assets/avatar-tomasheva.jpg",
+      "phone": "",
+      "works": [
+        {
+          "file": "/Home-Studio/assets/gallery/tomasheva-3.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/tomasheva-4.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/tomasheva-1.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/tomasheva-2.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/tomasheva-5.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/tomasheva-6.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/tomasheva-7.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/tomasheva-8.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/tomasheva-9.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/tomasheva-10.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/tomasheva-11.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/tomasheva-12.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/tomasheva-13.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/tomasheva-14.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/tomasheva-15.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/tomasheva-16.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/tomasheva-17.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/tomasheva-18.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/tomasheva-19.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/tomasheva-20.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/tomasheva-21.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/tomasheva-22.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/tomasheva-23.jpg"
+        }
+      ]
+    }
+  ]
+}

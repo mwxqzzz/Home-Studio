@@ -1,0 +1,34 @@
+{
+  "groups": [
+    {
+      "title": "Педикюр",
+      "services": [
+        {
+          "name": "Педикюр с замачиванием",
+          "description": "",
+          "price": "от 80 BYN"
+        },
+        {
+          "name": "Обработка пальцев ног",
+          "description": "",
+          "price": "от 50 BYN"
+        },
+        {
+          "name": "Аппаратный педикюр",
+          "description": "",
+          "price": "от 60 BYN"
+        },
+        {
+          "name": "Педикюр без покрытия",
+          "description": "",
+          "price": "от 60 BYN"
+        },
+        {
+          "name": "Педикюр с покрытием гель-лаком",
+          "description": "",
+          "price": "от 80 BYN"
+        }
+      ]
+    }
+  ]
+}

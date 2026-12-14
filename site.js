@@ -1,3 +1,25 @@
+import { isVideo, loadCmsContent } from './cms-content.js';
+import { setupMobile } from './mobile.js?v=cms-1';
+
+const { works: cmsWorks, priceReady } = await loadCmsContent();
+const pricePdf = document.querySelector('[data-download-price]');
+const pricePdfStatus = document.querySelector('#price-pdf-status');
+pricePdf.disabled = !priceReady;
+if (!priceReady) pricePdfStatus.textContent = 'Прайс в PDF временно недоступен. Обновите страницу.';
+pricePdf.addEventListener('click', async () => {
+  pricePdf.disabled = true;
+  pricePdfStatus.textContent = 'Готовим PDF…';
+  try {
+    const { downloadPricePdf } = await import('./price-pdf.js');
+    await downloadPricePdf();
+    pricePdfStatus.textContent = '';
+  } catch (error) {
+    console.error(error);
+    pricePdfStatus.textContent = 'Не удалось скачать PDF. Попробуйте ещё раз.';
+  } finally {
+    pricePdf.disabled = false;
+  }
+});
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const phoneLayout = matchMedia('(max-width: 690px)');
@@ -422,6 +444,7 @@ const teamArrows = document.querySelectorAll('[data-team-step]');
 let teamSlide = 0;
 
 function updateTeamSlide() {
+  if (!teamCards.length) return;
   const left = teamTrack.getBoundingClientRect().left;
   const distances = teamCards.map(card => Math.abs(card.getBoundingClientRect().left - left));
   const visibleSlide = distances.indexOf(Math.min(...distances));
@@ -435,6 +458,7 @@ function updateTeamSlide() {
 }
 
 function scrollToTeamCard(index) {
+  if (!teamCards[index]) return;
   teamTrack.scrollTo({
     left: teamTrack.scrollLeft + teamCards[index].getBoundingClientRect().left - teamTrack.getBoundingClientRect().left,
     behavior: reduceMotion.matches ? 'instant' : 'smooth'
@@ -457,11 +481,12 @@ let teamPhotoRequest = 0;
 
 function swapTeamPhoto(slot, image, direction) {
   const previous = slot.lastElementChild;
+  previous?.querySelector('video')?.pause();
   const frame = document.createElement('div');
   frame.className = 'team-photo-frame';
   frame.append(image);
   const isCenter = slot === teamViewerStage;
-  if (isCenter) frame.style.setProperty('--team-work', 'url("' + image.src + '")');
+  if (isCenter && image instanceof HTMLImageElement) frame.style.setProperty('--team-work', 'url("' + image.src + '")');
   slot.replaceChildren(frame);
   if (!previous || !direction || reduceMotion.matches) return;
 
@@ -484,43 +509,63 @@ function swapTeamPhoto(slot, image, direction) {
 
 async function renderTeamPhoto(offset = 0) {
   const trigger = activeTeamGallery;
+  if (!trigger) return;
   const gallery = trigger.dataset.teamGallery;
-  const works = galleries[gallery];
-  const previews = Array.from(trigger.closest('.person').querySelectorAll('.person-sample img'), image => {
-    return image.getAttribute('src').split('/').at(-1).replace(/\.jpg$/, '');
-  }).filter(photo => works.includes(photo));
-  const photos = [...new Set([...previews, ...works])];
+  const photos = cmsWorks?.get(gallery) ?? fallbackTeamWorks(trigger, gallery);
+  if (!photos.length) return;
   const indexAt = index => (index + photos.length) % photos.length;
-  const source = index => 'assets/gallery/' + photos[indexAt(index)] + '.jpg';
   teamPhoto = indexAt(teamPhoto + offset);
   const index = teamPhoto;
   const request = ++teamPhotoRequest;
-  async function loadPhoto(photoIndex) {
+  async function loadPhoto(photoIndex, active) {
+    const { src, caption } = photos[indexAt(photoIndex)];
+    if (isVideo(src)) {
+      if (!active) {
+        const preview = document.createElement('span');
+        preview.textContent = 'Видео';
+        return preview;
+      }
+      const video = document.createElement('video');
+      video.src = src;
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'metadata';
+      video.setAttribute('aria-label', caption || teamViewerTitle.textContent + ', видео');
+      return video;
+    }
     const photo = new Image();
-    photo.src = source(photoIndex);
+    photo.src = src;
+    photo.alt = active ? caption || teamViewerTitle.textContent + ', фото ' + (index + 1) : '';
     try { await photo.decode(); } catch { return null; }
     return photo;
   }
   const [image, ...neighbors] = await Promise.all([
-    loadPhoto(index),
+    loadPhoto(index, true),
     ...Array.from(teamViewerPreviews, slot => loadPhoto(index + Number(slot.dataset.teamPreview)))
   ]);
   if (!image || request !== teamPhotoRequest || activeTeamGallery !== trigger) return;
-  image.alt = teamViewerTitle.textContent + ', фото ' + (index + 1);
   const direction = Math.sign(offset);
   swapTeamPhoto(teamViewerStage, image, direction);
   teamViewerCount.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(photos.length).padStart(2, '0');
   teamViewerPreviews.forEach((slot, i) => {
     const neighbor = neighbors[i];
     if (!neighbor) { slot.replaceChildren(); return; }
-    neighbor.alt = '';
     swapTeamPhoto(slot, neighbor, direction);
   });
+}
+
+function fallbackTeamWorks(trigger, gallery) {
+  const works = galleries[gallery] ?? [];
+  const previews = [...trigger.closest('.person').querySelectorAll('.person-sample img')]
+    .map(image => image.src.split('/').at(-1).replace(/\.jpg$/, ''))
+    .filter(photo => works.includes(photo));
+  return [...new Set([...previews, ...works])].map(photo => ({ src: 'assets/gallery/' + photo + '.jpg' }));
 }
 
 function closeTeamViewer(restoreFocus) {
   const trigger = activeTeamGallery;
   if (!trigger) return;
+  teamViewerStage.querySelector('video')?.pause();
   teamViewer.inert = true;
   trigger.setAttribute('aria-expanded', 'false');
   activeTeamGallery = undefined;
@@ -564,7 +609,7 @@ teamViewer.querySelectorAll('[data-team-photo]').forEach(button => {
 teamViewer.addEventListener('keydown', event => {
   if (event.key === 'Escape') {
     closeTeamViewer(true);
-  } else if (['ArrowLeft', 'ArrowRight'].includes(event.key)) {
+  } else if (event.target.tagName !== 'VIDEO' && ['ArrowLeft', 'ArrowRight'].includes(event.key)) {
     event.preventDefault();
     renderTeamPhoto(event.key === 'ArrowLeft' ? -1 : 1);
   }
@@ -618,6 +663,7 @@ async function showStudioPhoto(index) {
 
 studioThumbs.forEach((thumb, index) => thumb.addEventListener('click', () => showStudioPhoto(index)));
 function stepStudioPhoto(offset) {
+  if (studioThumbs.length < 2) return;
   showStudioPhoto((studioPhotoIndex + offset + studioThumbs.length) % studioThumbs.length);
 }
 document.querySelectorAll('[data-studio-step]').forEach(button => {
@@ -1063,3 +1109,4 @@ function setupGiftCarousel() {
 }
 
 setupGiftCarousel();
+setupMobile(reduceMotion, stepStudioPhoto);

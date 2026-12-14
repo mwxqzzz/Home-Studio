@@ -9,10 +9,9 @@
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-hs-transparent.png">
   <link rel="stylesheet" href="styles.css?v=cohesive-hover">
   <link rel="stylesheet" href="studio-design.css?v=faq-icon-hover">
-  <link rel="stylesheet" href="studio-interactions.css?v=certificates">
-  <script src="site.js?v=brows-20261214" defer></script>
+  <link rel="stylesheet" href="studio-interactions.css?v=cms-1">
+  <script src="site.js?v=cms-1" type="module"></script>
   <link rel="stylesheet" href="mobile.css?v=4" media="(max-width: 690px)">
-  <script src="mobile.js?v=3" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">К содержанию</a>
@@ -250,8 +249,9 @@
         </div>
         <div class="price-actions">
           <button class="button" type="button" id="price-more" aria-controls="price-results" aria-expanded="false" hidden>Показать все услуги</button>
-          <a class="price-pdf" aria-label="Полный прайс в PDF" href="price-list.pdf" target="_blank" rel="noopener">Прайс в PDF</a>
+          <button type="button" class="price-pdf" data-download-price>Скачать прайс в PDF</button>
         </div>
+        <p id="price-pdf-status" role="status"></p>
       </div>
       </div>
     </section>

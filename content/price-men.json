@@ -1,0 +1,54 @@
+{
+  "groups": [
+    {
+      "title": "Мужские стрижки",
+      "services": [
+        {
+          "name": "Комплекс «стрижка +борода»",
+          "description": "",
+          "price": "от 45 BYN"
+        },
+        {
+          "name": "Мужская стрижка",
+          "description": "(машинка + ножницы)",
+          "price": "от 35 BYN"
+        },
+        {
+          "name": "Оформление бороды и усов",
+          "description": "",
+          "price": "от 20 BYN"
+        },
+        {
+          "name": "Подростковая стрижка",
+          "description": "(с 6 до 12 лет)",
+          "price": "от 30 BYN"
+        },
+        {
+          "name": "Стрижка «наголо»",
+          "description": "",
+          "price": "от 15 BYN"
+        },
+        {
+          "name": "Стрижка детская",
+          "description": "(до 5 лет)",
+          "price": "от 25 BYN"
+        },
+        {
+          "name": "Стрижка мужская две насадки",
+          "description": "",
+          "price": "от 25 BYN"
+        },
+        {
+          "name": "Стрижка удлиненная",
+          "description": "(ножницы + расчёска)",
+          "price": "от 40 BYN"
+        },
+        {
+          "name": "Укладка",
+          "description": "",
+          "price": "от 20 BYN"
+        }
+      ]
+    }
+  ]
+}

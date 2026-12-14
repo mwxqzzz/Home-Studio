@@ -1,0 +1,20 @@
+{
+  "photos": [
+    {
+      "photo": "/Home-Studio/assets/gallery/room-2.jpg",
+      "caption": "Рабочие места парикмахеров"
+    },
+    {
+      "photo": "/Home-Studio/assets/gallery/room-7.jpg",
+      "caption": "Зона маникюра"
+    },
+    {
+      "photo": "/Home-Studio/assets/gallery/room-1.jpg",
+      "caption": "Общий вид студии"
+    },
+    {
+      "photo": "/Home-Studio/assets/gallery/room-3.jpg",
+      "caption": "Вход и зона ожидания"
+    }
+  ]
+}

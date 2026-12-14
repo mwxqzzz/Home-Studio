@@ -1,0 +1,49 @@
+{
+  "groups": [
+    {
+      "title": "Маникюр",
+      "services": [
+        {
+          "name": "Маникюр без покрытия",
+          "description": "",
+          "price": "30 BYN"
+        },
+        {
+          "name": "Маникюр с долговременным покрытием и снятием",
+          "description": "",
+          "price": "от 60 BYN"
+        },
+        {
+          "name": "Маникюр мужской",
+          "description": "",
+          "price": "35 BYN"
+        },
+        {
+          "name": "Ремонт ногтика",
+          "description": "",
+          "price": "10 BYN"
+        },
+        {
+          "name": "Снятие + комбинированный маникюр",
+          "description": "",
+          "price": "40 BYN"
+        }
+      ]
+    },
+    {
+      "title": "Наращивание ногтей",
+      "services": [
+        {
+          "name": "Маникюр аппаратный с наращиванием",
+          "description": "",
+          "price": "от 80 BYN"
+        },
+        {
+          "name": "Наращивание длинных ногтей",
+          "description": "",
+          "price": "от 80 BYN"
+        }
+      ]
+    }
+  ]
+}
