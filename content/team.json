@@ -223,18 +223,6 @@
           "file": "/Home-Studio/assets/gallery/tomasheva-23.jpg"
         }
       ]
-    },
-    {
-      "firstName": "тест",
-      "lastName": "тестов",
-      "photo": "/Home-Studio/assets/file.png",
-      "specialty": "описание тест",
-      "phone": "375 39 777 77 77 ",
-      "works": [
-        {
-          "file": "/Home-Studio/assets/gallery/file.png"
-        }
-      ]
     }
   ]
 }
