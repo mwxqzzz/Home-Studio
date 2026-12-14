@@ -330,7 +330,7 @@ const galleries = {
   color: ['elena-5', ...series('elena', 4), 'olga-3', 'olga-5', 'tomasheva-2', 'tomasheva-3', 'tomasheva-4', 'tomasheva-7', ...series('map-color', 5)],
   manicure: ['natalia-10', ...[1, 2, 3, 5, 9].map(index => 'natalia-' + index), 'map-manicure-1'],
   pedicure: [4, 6, 7, 8].map(index => 'natalia-' + index),
-  brows: ['olga-1'],
+  brows: ['olga-1', ...series('brows', 10)],
   elena: series('elena', 5),
   natalia: series('natalia', 22),
   olga: series('olga', 22),
