@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Страница не найдена | Home Studio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="/Home-Studio/assets/favicon-hs-transparent.png">
+  <link rel="stylesheet" href="/Home-Studio/styles.css?v=cohesive-hover">
+  <link rel="stylesheet" href="/Home-Studio/studio-design.css?v=faq-icon-hover">
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100svh;
+    }
+    .error-header { position: static; }
+    .error-main {
+      display: grid;
+      align-items: center;
+      flex: 1;
+      padding-block: clamp(24px, 6vw, 84px);
+    }
+    .error-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      width: min(1080px, 100% - 72px);
+      margin-inline: auto;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--studio-panel);
+      box-shadow: var(--studio-shadow);
+    }
+    .error-copy { padding: clamp(28px, 5vw, 64px); }
+    .error-copy h1 { font-size: clamp(2.4rem, 4.65vw, 4.5rem); }
+    .error-description {
+      max-width: 34ch;
+      margin-block: 18px 26px;
+      color: var(--brown);
+    }
+    .error-art {
+      min-height: 100%;
+      background: #f0d1c7 url("/Home-Studio/assets/rose-gold-hero.jpg") 73% center / cover no-repeat;
+    }
+    @media (max-width: 690px) {
+      .error-card {
+        grid-template-columns: minmax(0, 1fr);
+        width: calc(100% - 30px);
+        border-radius: 18px;
+      }
+      .error-art { min-height: 0; aspect-ratio: 2 / 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .error-copy .button { transition: none; }
+      .error-copy .button:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header error-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/Home-Studio/" aria-label="Home Studio, на главную">
+        <img src="/Home-Studio/assets/logo.png" width="600" height="300" alt="">
+        <span>Home Studio</span>
+      </a>
+    </div>
+  </header>
+  <main class="error-main">
+    <section class="error-card" aria-labelledby="error-title">
+      <div class="error-copy">
+        <p class="design-eyebrow">Ошибка 404</p>
+        <h1 id="error-title">Страница <em>не найдена</em></h1>
+        <p class="error-description">Возможно, ссылка устарела или в адресе опечатка.</p>
+        <a class="button" href="/Home-Studio/">Вернуться на главную</a>
+      </div>
+      <div class="error-art" aria-hidden="true"></div>
+    </section>
+  </main>
+</body>
+</html>
