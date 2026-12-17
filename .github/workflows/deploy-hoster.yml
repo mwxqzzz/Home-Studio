@@ -1,0 +1,30 @@
+name: Deploy Home Studio to Hoster.by
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hoster-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out site
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Build site for home-studio.by
+        run: python3 scripts/build_hoster.py
+      - name: Publish over FTPS
+        env:
+          FTPS_HOST: ${{ secrets.FTPS_HOST }}
+          FTPS_USERNAME: ${{ secrets.FTPS_USERNAME }}
+          FTPS_PASSWORD: ${{ secrets.FTPS_PASSWORD }}
+          FTPS_DIRECTORY: ${{ secrets.FTPS_DIRECTORY }}
+          FTPS_PORT: ${{ secrets.FTPS_PORT || '21' }}
+        run: python3 scripts/deploy_ftps.py
