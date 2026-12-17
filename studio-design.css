@@ -405,3 +405,81 @@ main .contact-section { position: relative; isolation: isolate; overflow: hidden
 @media (max-width: 350px) {
   #services .service-tabs { grid-template-columns: 1fr; }
 }
+
+/* Акции, добавленные через Pages CMS. */
+main > .promotions-section {
+  min-height: 0;
+}
+.promotions-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 3vw, 36px);
+  margin-bottom: clamp(24px, 3.2vw, 44px);
+  color: var(--accent);
+  text-align: center;
+}
+.promotions-title::before,
+.promotions-title::after {
+  content: "";
+  flex: 1;
+  max-width: 250px;
+  height: 1px;
+  background: #c98695;
+}
+.promotions-grid {
+  --promotion-gap: clamp(12px, 2vw, 24px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--promotion-gap);
+}
+.promotion-card {
+  display: flex;
+  flex: 0 1 calc((100% - 2 * var(--promotion-gap)) / 3);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  max-width: 430px;
+  padding: clamp(18px, 2.4vw, 32px);
+  border: 1px solid #d59ba5;
+  border-radius: 20px;
+  background: #fff8f1;
+  overflow-wrap: anywhere;
+}
+.promotion-offer {
+  padding: 5px 16px;
+  max-width: 100%;
+  border-radius: 99px;
+  background: #f4d0c8;
+  color: var(--accent);
+  font-size: clamp(1.05rem, 2vw, 1.55rem);
+  font-weight: 700;
+}
+.promotion-name {
+  font-size: clamp(1.45rem, 2.6vw, 2.25rem);
+  color: var(--accent);
+}
+.promotion-description {
+  white-space: pre-line;
+  color: var(--ink);
+  line-height: 1.55;
+}
+.promotion-period {
+  margin-top: 4px;
+  color: var(--brown);
+  font-size: .9rem;
+}
+.promotion-card .promotion-book {
+  width: 100%;
+  margin-top: auto;
+  text-align: center;
+}
+@media (min-width: 691px) and (max-width: 980px) {
+  .promotion-card { flex-basis: calc((100% - var(--promotion-gap)) / 2); }
+}
+@media (max-width: 690px) {
+  .promotion-card { flex-basis: 100%; }
+  .promotions-title { gap: 8px; }
+}

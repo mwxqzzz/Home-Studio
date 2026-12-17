@@ -45,6 +45,42 @@ components:
         type: string
         description: Укажите цену с валютой, например «от 35 BYN», или оставьте поле пустым.
 content:
+  - name: promotions
+    label: Акции
+    type: file
+    path: content/promotions.json
+    fields:
+      - name: promotions
+        label: Карточки акций
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        description: Добавляйте, удаляйте и меняйте порядок карточек. Сайт покажет только включённые и действующие акции.
+        fields:
+          - name: active
+            label: Показывать на сайте
+            type: boolean
+            default: true
+          - name: title
+            label: Название акции
+            type: string
+            required: true
+          - name: offer
+            label: Скидка или предложение
+            type: string
+            description: Например «-15%», «1+1=3», «Подарок». Можно оставить пустым.
+          - name: description
+            label: Описание и условия акции
+            type: text
+          - name: endsOn
+            label: Действует до (включительно)
+            type: date
+            default: ""
+            options:
+              format: yyyy-MM-dd
+            description: После этой даты акция автоматически скроется. Оставьте пустым, если срока нет.
   - name: team
     label: Специалисты
     type: file

@@ -199,6 +199,51 @@ function updatePrice(key, { groups = [] }) {
   }));
 }
 
+function updatePromotions(data) {
+  const template = document.querySelector('#promotions-template');
+  if (!template || !Array.isArray(data?.promotions)) return;
+
+  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Minsk' }).format(new Date());
+  const dateFormatter = new Intl.DateTimeFormat('ru-BY', {
+    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
+  });
+  const cleanText = value => typeof value === 'string' ? value.trim() : '';
+
+  const section = template.content.firstElementChild.cloneNode(true);
+  const grid = section.querySelector('.promotions-grid');
+  for (const promotion of data.promotions) {
+    const title = cleanText(promotion?.title);
+    if (!title || promotion.active === false) continue;
+
+    const endsOn = cleanText(promotion.endsOn);
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(endsOn) ? new Date(endsOn + 'T00:00:00Z') : null;
+    const validDate = date && !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === endsOn;
+    if (validDate && endsOn < today) continue;
+
+    const card = element('article', 'promotion-card');
+    const offer = cleanText(promotion.offer);
+    if (offer) card.append(element('p', 'promotion-offer', offer));
+    card.append(element('h3', 'promotion-name', title));
+
+    const description = cleanText(promotion.description);
+    if (description) card.append(element('p', 'promotion-description', description));
+
+    if (validDate) {
+      const period = element('p', 'promotion-period', 'До ');
+      const time = element('time', '', dateFormatter.format(date));
+      time.dateTime = endsOn;
+      period.append(time);
+      card.append(period);
+    }
+
+    const booking = element('a', 'button promotion-book', 'Записаться');
+    booking.href = 'https://dikidi.ru/1066158';
+    card.append(booking);
+    grid.append(card);
+  }
+  if (grid.childElementCount) template.replaceWith(section);
+}
+
 async function load(name, apply) {
   try {
     const response = await fetch('content/' + name + '.json', {
@@ -213,10 +258,11 @@ async function load(name, apply) {
 }
 
 export async function loadCmsContent() {
-  const [works, , , ...prices] = await Promise.all([
+  const [works, , , , ...prices] = await Promise.all([
     load('team', updateTeam),
     load('interior', updateInterior),
     load('contacts', updateContacts),
+    load('promotions', updatePromotions),
     ...priceKeys.map(key => load('price-' + key, data => {
       updatePrice(key, data);
       return true;

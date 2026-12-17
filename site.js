@@ -1,4 +1,4 @@
-import { isVideo, loadCmsContent } from './cms-content.js';
+import { isVideo, loadCmsContent } from './cms-content.js?v=promotions-1';
 import { setupMobile } from './mobile.js?v=cms-1';
 
 const { works: cmsWorks, priceReady } = await loadCmsContent();
@@ -123,7 +123,7 @@ function updateActiveSection() {
   if (id === activeSection) return;
   activeSection = id;
   activeLink = null;
-  let name = id === 'booking' ? 'Онлайн-запись' : '';
+  let name = id === 'booking' ? 'Онлайн-запись' : id === 'promotions' ? 'Акции' : '';
   sectionLinks.forEach(link => {
     if (id && link.hash === '#' + id) {
       link.setAttribute('aria-current', 'location');
