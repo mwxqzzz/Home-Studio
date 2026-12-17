@@ -1,16 +1,1 @@
-{
-  "promotions": [
-    {
-      "active": true,
-      "title": "Тест",
-      "description": "тестовая акция для проверки",
-      "endsOn": "2026-12-31"
-    },
-    {
-      "active": true,
-      "title": "Тестовая 2",
-      "offer": "-45%",
-      "description": "тестовая с полем процента"
-    }
-  ]
-}
+{}
