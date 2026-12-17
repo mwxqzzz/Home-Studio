@@ -2,7 +2,7 @@
   "promotions": [
     {
       "active": true,
-      "title": "Тестовая",
+      "title": "Тест",
       "description": "тестовая акция для проверки",
       "endsOn": "2026-12-31"
     }
