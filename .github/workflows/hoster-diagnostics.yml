@@ -6,42 +6,68 @@ permissions:
   contents: read
 jobs:
   check:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
-      - name: Check FTPS identity without login and try HTTPS panel authentication
+      - name: Check host connectivity and verified panel credentials
+        shell: bash
         env:
           FTPS_HOST: ${{ secrets.FTPS_HOST }}
           FTPS_PORT: ${{ secrets.FTPS_PORT || '21' }}
           FTPS_USERNAME: ${{ secrets.FTPS_USERNAME }}
           FTPS_PASSWORD: ${{ secrets.FTPS_PASSWORD }}
         run: |
-          python3 - <<'PY'
-          import ftplib, hashlib, os, ssl, urllib.request, urllib.parse, xml.etree.ElementTree as ET
+          python - <<'PY'
+          import concurrent.futures, ftplib, hashlib, os, ssl, urllib.request, urllib.parse, xml.etree.ElementTree as ET
           host = os.environ["FTPS_HOST"]
           if host.lower() != "vh173.hoster.by":
               raise SystemExit("Configured host differs from verified hosting panel")
           class StopRedirects(urllib.request.HTTPRedirectHandler):
               def redirect_request(self, *args, **kwargs):
                   return None
-          # Inspect the certificate without ever sending FTP credentials.
-          cert = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
-          cert.check_hostname = False
-          cert.verify_mode = ssl.CERT_NONE
-          with ftplib.FTP_TLS(context=cert, timeout=15) as ftp:
-              ftp.connect(host, int(os.environ["FTPS_PORT"]))
-              ftp.auth()
-              fingerprint = hashlib.sha256(ftp.sock.getpeercert(binary_form=True)).hexdigest()
-          print("FTP certificate SHA-256:", fingerprint)
-          expected = "9fbdfd9751ece50513463959587e11e3a4b4e6750e0f338012bbd8f7968b6615"
-          print("Matches independent local observation:", fingerprint == expected)
-          # The HTTPS panel uses normal CA and hostname validation.
-          url = "https://vh173.hoster.by:1500/ispmgr"
-          data = urllib.parse.urlencode({"out":"xml","func":"auth","username":os.environ["FTPS_USERNAME"],"password":os.environ["FTPS_PASSWORD"]}).encode()
-          opener = urllib.request.build_opener(StopRedirects())
-          try:
-              with opener.open(url, data=data, timeout=20) as response:
-                  result = ET.fromstring(response.read())
-              print("HTTPS panel credentials accepted:", result.find("auth") is not None)
-          except Exception as exc:
-              print("HTTPS panel request failed:", type(exc).__name__)
+          def check_ftps():
+              context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+              context.load_verify_locations(cadata="""-----BEGIN CERTIFICATE-----
+          MIID4zCCAsugAwIBAgIUJvneOcIbln9rXHCZb9f3yiV0ovkwDQYJKoZIhvcNAQELBQAwgYAxCzAJ
+          BgNVBAYTAlhYMQswCQYDVQQIDAJYWDELMAkGA1UEBwwCWFgxCzAJBgNVBAoMAlhYMQswCQYDVQQL
+          DAJYWDEYMBYGA1UEAwwPdmgxNzMuaG9zdGVyLmJ5MSMwIQYJKoZIhvcNAQkBFhRyb290QHZoMTcz
+          Lmhvc3Rlci5ieTAeFw0yNjExMzAxNDEyMTBaFw0zNjExMjcxNDEyMTBaMIGAMQswCQYDVQQGEwJY
+          WDELMAkGA1UECAwCWFgxCzAJBgNVBAcMAlhYMQswCQYDVQQKDAJYWDELMAkGA1UECwwCWFgxGDAW
+          BgNVBAMMD3ZoMTczLmhvc3Rlci5ieTEjMCEGCSqGSIb3DQEJARYUcm9vdEB2aDE3My5ob3N0ZXIu
+          YnkwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCxsxNLeMpOfVb5do6MfI5/z/p0Z78M
+          EfEhe0Qsvy3VvFLJc0C6ykRaXFUegNW80SVpN27iXQJO7XJeoj8bKkYiQKkBF5cobmykZUbvfq+t
+          exLeEXczO21XfqlycfPn65Gim/YP388Hs9ImvoeVI8PvfBAljVNVMX6wsfzguoWPdU9YXg5ziES5
+          j6kA0+w3evXXI/Fqi83fk//s7o9Em8d9gL/RZH+V5CaitDiGGJ8fqFyuwFoBxjiVqDhWW/BWmbOM
+          fEUY2kR3rExTvzVoVPSHT6sjVdoGgFvmHTJqS9W32hzQmv1UD7y+LSKvxezQsb5scYSX3sY4DE2q
+          W6V36e/9AgMBAAGjUzBRMB0GA1UdDgQWBBTje73GL2h2BgfFjO7HvwlIBUQvzTAfBgNVHSMEGDAW
+          gBTje73GL2h2BgfFjO7HvwlIBUQvzTAPBgNVHRMBAf8EBTADAQH/MA0GCSqGSIb3DQEBCwUAA4IB
+          AQA7MfFeK4QTZGHs4n5QbocO/eX5HEEiywd/reqL2rLrLmiZlN9jGIsZuEhtZ5Vyn3mPf+7xh2Pa
+          JkyKLpOEc+ICyAfZ9tpBNNFvl2VDWqmyXDWItQyPO+PKk5EEymfBm44xSuEy5b6LyoWq43aXw1TX
+          cNUD+NgX0sK7RE3NnW7SARpYILvdb7YZIRh4H4khv7cGUVDp8xNXjUnrGxOHLjUZGP9aqz2lu9QZ
+          Vt2uBKXtzNjNy7VkJOoXrhIMB+huS0GswMQyJ9U1JXt/y3GDuogfQ8AK6g9LCIaDfEraG2njzW5X
+          5eCW1uaEQrlFwRUiTNa/bxjD5yeu8bCxWq+BcbpQ
+          -----END CERTIFICATE-----""")
+              try:
+                  with ftplib.FTP_TLS(context=context, timeout=30) as ftp:
+                      ftp.connect(host, int(os.environ["FTPS_PORT"]))
+                      ftp.auth()
+                      fingerprint = hashlib.sha256(ftp.sock.getpeercert(binary_form=True)).hexdigest()
+                      print("FTPS verified SHA-256:", fingerprint)
+              except Exception as exc:
+                  print("FTPS check failed:", type(exc).__name__, getattr(exc, "errno", None))
+          def check_panel():
+              url = "https://vh173.hoster.by:1500/ispmgr"
+              data = urllib.parse.urlencode({"out":"xml","func":"auth","username":os.environ["FTPS_USERNAME"],"password":os.environ["FTPS_PASSWORD"]}).encode()
+              opener = urllib.request.build_opener(StopRedirects())
+              try:
+                  with opener.open(url, data=data, timeout=30) as response:
+                      result = ET.fromstring(response.read())
+                  print("HTTPS panel credentials accepted:", result.find("auth") is not None)
+              except Exception as exc:
+                  print("HTTPS panel request failed:", type(exc).__name__)
+          with concurrent.futures.ThreadPoolExecutor() as pool:
+              list(pool.map(lambda f:f(), [check_ftps, check_panel]))
           PY
