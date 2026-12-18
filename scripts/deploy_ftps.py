@@ -68,13 +68,14 @@ with VerifiedFTP(context=context, timeout=60) as ftp:
     remote_index = hashlib.sha256()
     ftp.retrbinary("RETR index.html", remote_index.update)
     request = urllib.request.Request(
-        "https://home-studio.by/index.html",
+        "https://home-studio.by/index.html?deploy-check=" + uuid4().hex,
         headers={"Cache-Control": "no-cache", "Accept-Encoding": "identity"},
     )
     with urllib.request.urlopen(request, timeout=30) as response:
         public_index = hashlib.sha256(response.read()).digest()
     if remote_index.digest() != public_index:
-        raise SystemExit("FTPS directory does not match the live site; deployment stopped.")
+        raise SystemExit("FTPS directory does not match the live site; deployment stopped. "
+                         f"FTP SHA-256={remote_index.hexdigest()}; HTTPS SHA-256={public_index.hex()}")
     print("Verified FTPS server, login, protected data connection and live directory.", flush=True)
     if os.environ.get("FTPS_CHECK_ONLY") == "1":
         raise SystemExit(0)
