@@ -1,0 +1,47 @@
+name: Hoster TLS diagnostics
+on:
+  push:
+    branches: [hoster-diagnostics]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check FTPS identity without login and try HTTPS panel authentication
+        env:
+          FTPS_HOST: ${{ secrets.FTPS_HOST }}
+          FTPS_PORT: ${{ secrets.FTPS_PORT || '21' }}
+          FTPS_USERNAME: ${{ secrets.FTPS_USERNAME }}
+          FTPS_PASSWORD: ${{ secrets.FTPS_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          import ftplib, hashlib, os, ssl, urllib.request, urllib.parse, xml.etree.ElementTree as ET
+          host = os.environ["FTPS_HOST"]
+          if host.lower() != "vh173.hoster.by":
+              raise SystemExit("Configured host differs from verified hosting panel")
+          class StopRedirects(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          # Inspect the certificate without ever sending FTP credentials.
+          cert = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+          cert.check_hostname = False
+          cert.verify_mode = ssl.CERT_NONE
+          with ftplib.FTP_TLS(context=cert, timeout=15) as ftp:
+              ftp.connect(host, int(os.environ["FTPS_PORT"]))
+              ftp.auth()
+              fingerprint = hashlib.sha256(ftp.sock.getpeercert(binary_form=True)).hexdigest()
+          print("FTP certificate SHA-256:", fingerprint)
+          expected = "9fbdfd9751ece50513463959587e11e3a4b4e6750e0f338012bbd8f7968b6615"
+          print("Matches independent local observation:", fingerprint == expected)
+          # The HTTPS panel uses normal CA and hostname validation.
+          url = "https://vh173.hoster.by:1500/ispmgr"
+          data = urllib.parse.urlencode({"out":"xml","func":"auth","username":os.environ["FTPS_USERNAME"],"password":os.environ["FTPS_PASSWORD"]}).encode()
+          opener = urllib.request.build_opener(StopRedirects())
+          try:
+              with opener.open(url, data=data, timeout=20) as response:
+                  result = ET.fromstring(response.read())
+              print("HTTPS panel credentials accepted:", result.find("auth") is not None)
+          except Exception as exc:
+              print("HTTPS panel request failed:", type(exc).__name__)
+          PY
