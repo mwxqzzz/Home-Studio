@@ -15,12 +15,13 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Check out site
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Build site for home-studio.by
         run: python3 scripts/build_hoster.py
-      - name: Publish over FTPS
+      - name: Publish over verified FTPS
         env:
           FTPS_HOST: ${{ secrets.FTPS_HOST }}
           FTPS_USERNAME: ${{ secrets.FTPS_USERNAME }}
@@ -28,3 +29,28 @@ jobs:
           FTPS_DIRECTORY: ${{ secrets.FTPS_DIRECTORY }}
           FTPS_PORT: ${{ secrets.FTPS_PORT || '21' }}
         run: python3 scripts/deploy_ftps.py
+      - name: Verify published site and CMS content
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import os
+          from pathlib import Path
+          from urllib.parse import quote
+          from urllib.request import Request, urlopen
+
+          root = Path("build-site")
+          paths = sorted(path for path in root.iterdir() if path.is_file())
+          paths += sorted((root / "content").rglob("*.json"))
+          for path in paths:
+              relative = path.relative_to(root).as_posix()
+              url = "https://home-studio.by/" + quote(relative)
+              request = Request(
+                  url + "?deploy=" + os.environ["GITHUB_SHA"],
+                  headers={"Cache-Control": "no-cache", "Accept-Encoding": "identity"},
+              )
+              with urlopen(request, timeout=30) as response:
+                  actual = hashlib.sha256(response.read()).digest()
+              if actual != hashlib.sha256(path.read_bytes()).digest():
+                  raise RuntimeError("Published file differs from build: " + relative)
+              print("Verified", relative, flush=True)
+          PY
