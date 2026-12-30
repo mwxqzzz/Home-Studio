@@ -1,79 +1,6 @@
 {
   "staff": [
     {
-      "firstName": "Наталия",
-      "photo": "/Home-Studio/assets/avatar-natalia.jpg",
-      "specialty": "Маникюр и педикюр",
-      "works": [
-        {
-          "file": "/Home-Studio/assets/gallery/natalia-10.jpg"
-        },
-        {
-          "file": "/Home-Studio/assets/gallery/natalia-8.jpg"
-        },
-        {
-          "file": "/Home-Studio/assets/gallery/natalia-1.jpg"
-        },
-        {
-          "file": "/Home-Studio/assets/gallery/natalia-2.jpg"
-        },
-        {
-          "file": "/Home-Studio/assets/gallery/natalia-3.jpg"
-        },
-        {
-          "file": "/Home-Studio/assets/gallery/natalia-4.jpg"
-        },
-        {
-          "file": "/Home-Studio/assets/gallery/natalia-5.jpg"
-        },
-        {
-          "file": "/Home-Studio/assets/gallery/natalia-6.jpg"
-        },
-        {
-          "file": "/Home-Studio/assets/gallery/natalia-7.jpg"
-        },
-        {
-          "file": "/Home-Studio/assets/gallery/natalia-9.jpg"
-        },
-        {
-          "file": "/Home-Studio/assets/gallery/natalia-11.jpg"
-        },
-        {
-          "file": "/Home-Studio/assets/gallery/natalia-12.jpg"
-        },
-        {
-          "file": "/Home-Studio/assets/gallery/natalia-13.jpg"
-        },
-        {
-          "file": "/Home-Studio/assets/gallery/natalia-14.jpg"
-        },
-        {
-          "file": "/Home-Studio/assets/gallery/natalia-15.jpg"
-        },
-        {
-          "file": "/Home-Studio/assets/gallery/natalia-16.jpg"
-        },
-        {
-          "file": "/Home-Studio/assets/gallery/natalia-17.jpg"
-        },
-        {
-          "file": "/Home-Studio/assets/gallery/natalia-18.jpg"
-        },
-        {
-          "file": "/Home-Studio/assets/gallery/natalia-19.jpg"
-        },
-        {
-          "file": "/Home-Studio/assets/gallery/natalia-20.jpg"
-        },
-        {
-          "file": "/Home-Studio/assets/gallery/natalia-21.jpg"
-        },
-        {
-          "file": "/Home-Studio/assets/gallery/natalia-22.jpg"
-        }
-      ]
-    },
-    {
       "firstName": "Ольга",
       "lastName": "Качуро",
       "photo": "/Home-Studio/assets/avatar-olga.jpg",
@@ -215,6 +142,43 @@
         },
         {
           "file": "/Home-Studio/assets/gallery/tomasheva-23.jpg"
+        }
+      ]
+    },
+    {
+      "firstName": "Елена ",
+      "photo": "/Home-Studio/assets/1000040151.jpg",
+      "specialty": "Парикмахер универсал ",
+      "works": [
+        {
+          "file": "/Home-Studio/assets/gallery/img-20261227-213938-351.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/img-20261227-125503-675.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/img-20260304-212502-273.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/img-20260228-185018-581.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/img-20261130-230551-919.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/img-20260131-194839-260.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/img-20260117-163336-937.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/img-20260131-195758-584.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/img-20261214-144746-817.jpg"
+        },
+        {
+          "file": "/Home-Studio/assets/gallery/img-20261224-131122-715.jpg"
         }
       ]
     }
